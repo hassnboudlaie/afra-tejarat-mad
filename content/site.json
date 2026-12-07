@@ -14,8 +14,8 @@
     "image":"assets/photos/alternate-hero.webp",
     "imageAlt":{"fa":"شاول معدنی در حال بارگیری دامپتراک لیبهر در معدن روباز","en":"Mining shovel loading a Liebherr haul truck in an open-pit mine"},
     "eyebrow":{"fa":"تأمین بین‌المللی برای معدن و صنعت","en":"GLOBAL SOURCING. INDUSTRIAL FOCUS."},
-    "title":{"fa":"از منابع،\nبه پیشرفت.","en":"From resources.\nTo progress."},
-    "description":{"fa":"برای تأمین تجهیزات، قطعات یدکی و مواد صنعتی از بازارهای بین‌المللی، شمارهٔ فنی یا شرح نیاز و مقدار را بفرستید تا گزینه‌های تأمین را بررسی کنیم.","en":"We source equipment, spare parts and materials for mining and industry. Send the part number or a brief specification, along with the quantity, so we can review supply options."}
+    "title":{"fa":"تأمین بین‌المللی برای معدن و صنعت","en":"Global sourcing for mining and industry"},
+    "description":{"fa":"برای بررسی تأمین قطعه، تجهیزات یا مواد صنعتی، شمارهٔ فنی یا شرح نیاز و مقدار را بفرستید.","en":"Need a part, equipment or industrial materials? Send the part number or a brief specification, along with the quantity."}
   },
   "intro": {
     "title":{"fa":"پشت هر قطعه،\nیک نیاز مهم صنعتی است.","en":"Every part matters.\nEvery requirement is different."},

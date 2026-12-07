@@ -22,3 +22,28 @@ html[lang=fa] :where(button,input,textarea,select){font-family:Vazirmatn,Tahoma,
 @media(prefers-contrast:more){:root{--muted:#374d5c;--line:#8a9da3}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-width:4px!important}}
 @media(forced-colors:active){.button,.header-rfq,.menu-toggle,.site-header a{border:1px solid ButtonText}}
 @media(max-width:420px){.header-actions{min-width:0}.button,.header-rfq,.menu-toggle{min-height:44px}}
+
+/* Afra home: one priority action and a readable, short path to products. */
+body[data-page="home"] .hero{min-height:clamp(460px,63vh,630px);align-items:center}
+body[data-page="home"] .hero-content{padding-block:52px 68px}
+body[data-page="home"] .hero h1{max-width:750px;font-size:clamp(2rem,4.6vw,4.35rem);line-height:1.26;letter-spacing:normal}
+body[data-page="home"] .hero-description{max-width:540px;font-size:clamp(1.05rem,2vw,1.22rem);line-height:1.8;margin-block-end:24px}
+body[data-page="home"] .hero .button{min-height:48px;font-size:1rem}
+body[data-page="home"] .hero-photo-credit{font-size:.77rem;background:#061f2ed9;border-radius:4px;padding:3px 8px;max-width:calc(100% - 36px)}
+.home-categories,.home-markets{padding-block:clamp(36px,6vw,76px)}
+.home-categories h2,.home-markets h2{font-size:clamp(1.55rem,3vw,2.4rem);line-height:1.45;margin-block-end:22px}
+.home-categories .card-no,.home-categories .card-content .text-link{display:none}
+.home-categories .home-products .card-content h3{margin-block-end:7px;line-height:1.55;font-size:clamp(1.12rem,1.65vw,1.35rem)}
+.home-categories .home-products .card-content p{display:block;font-size:1rem;line-height:1.7;margin-block-end:0}
+.home-category-link{margin-block:18px 4px}
+.home-category-link a,.home-markets .text-link{min-height:44px;font-size:1rem;align-items:center}
+.home-markets p{font-size:1.08rem;margin-block:0 6px}
+@media(max-width:700px){
+ body[data-page="home"] .hero{min-height:390px}
+ body[data-page="home"] .hero-content{padding-block:38px 62px}
+ body[data-page="home"] .hero h1{margin-block-end:14px}
+ .home-categories .home-products{grid-template-columns:1fr;gap:12px}
+ .home-categories .home-products .product-card{display:grid;grid-template-columns:minmax(78px,29%) minmax(0,1fr)}
+ .home-categories .home-products .card-photo{height:auto;min-height:118px}
+ .home-categories .home-products .card-content{padding:14px 12px}
+}
