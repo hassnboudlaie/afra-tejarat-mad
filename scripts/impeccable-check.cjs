@@ -48,6 +48,22 @@ async function main(){
      assert.equal(high.length,0,"Serious/critical WCAG accessibility defects");
      console.log("PASS",repo,width,"local font; overflow="+metrics.overflow,"axe serious/critical="+high.length,"runtime warnings="+errors.length);
      if(metrics.overflow>20)throw Error("Severe horizontal overflow "+metrics.overflow+"px at "+width+"px");
+     if(repo==="afra-tejarat-mad"&&width===390){
+      for(const lang of ["","en/"]){
+       await page.goto("http://127.0.0.1:"+server.address().port+"/"+lang,{waitUntil:"domcontentloaded"});
+       await page.waitForFunction(()=>document.body.dataset.ready==="true");
+       const toggle=page.locator(".menu-toggle");
+       await toggle.press("Enter");
+       assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+       assert.equal(await page.locator("#main-nav a").first().evaluate(el=>el===document.activeElement),true,"Keyboard activation should focus the first navigation link");
+       await page.keyboard.press("Tab");
+       assert.equal(await page.locator("#main-nav a").nth(1).evaluate(el=>el===document.activeElement),true,"Tab should proceed to the next navigation link");
+       await page.keyboard.press("Escape");
+       assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+       assert.equal(await toggle.evaluate(el=>el===document.activeElement),true,"Escape should return focus to the toggle");
+      }
+      console.log("PASS FA/EN mobile menu keyboard navigation");
+     }
      if(width===390){
       await page.goto("http://127.0.0.1:"+server.address().port+"/request-quote/",{waitUntil:"domcontentloaded"});
       await page.waitForFunction(()=>document.body.dataset.ready==="true",{timeout:20000});

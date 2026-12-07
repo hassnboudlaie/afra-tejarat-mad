@@ -23,7 +23,12 @@ try{
 }catch(e){console.warn('Using the pre-rendered website.',e.message);site=JSON.parse(document.getElementById('site-fallback').textContent);}
 const menuButton=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
 function setMenu(open){nav.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?l.close:l.menu);}
-menuButton?.addEventListener('click',()=>setMenu(menuButton.getAttribute('aria-expanded')!=='true'));
+menuButton?.addEventListener('click',e=>{
+ const open=menuButton.getAttribute('aria-expanded')!=='true';
+ setMenu(open);
+ // In the mobile layout the nav precedes its toggle in DOM order.
+ if(open&&e.detail===0)nav.querySelector('a[href]')?.focus();
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuButton?.getAttribute('aria-expanded')==='true'){setMenu(false);menuButton.focus();}});
 document.addEventListener('click',e=>{if(menuButton?.getAttribute('aria-expanded')==='true'&&!nav.contains(e.target)&&!menuButton.contains(e.target))setMenu(false);});
 document.querySelector('[data-language-switch]')?.addEventListener('click',e=>{storage.set('afra-language',lang==='fa'?'en':'fa');const q=new URLSearchParams(location.search);q.delete('lang');if(q.size)e.currentTarget.search=q.toString();});
