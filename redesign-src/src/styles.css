@@ -26,14 +26,14 @@
   --radius-lg: 6px;
 }
 :root {
-  --background: oklch(0.97 0.008 88);
-  --foreground: oklch(0.23 0.025 257);
-  --primary: oklch(0.78 0.143 75);
+  --background: oklch(0.975 0.012 85);
+  --foreground: oklch(0.22 0.04 258);
+  --primary: oklch(0.79 0.155 72);
   --primary-foreground: oklch(0.18 0.025 255);
   --secondary: oklch(0.24 0.028 255);
   --secondary-foreground: oklch(0.97 0.008 88);
   --muted: oklch(0.925 0.01 88);
-  --muted-foreground: oklch(0.5 0.018 255);
+  --muted-foreground: oklch(0.45 0.025 255);
   --accent: oklch(0.9 0.045 80);
   --accent-foreground: var(--foreground);
   --border: oklch(0.84 0.012 88);
@@ -100,22 +100,6 @@ select {
 .skip-link:focus {
   top: 12px;
 }
-.utility-bar {
-  background: var(--secondary);
-  color: var(--secondary-foreground);
-  font-size: 11px;
-}
-.utility-inner {
-  display: flex;
-  justify-content: space-between;
-  padding-block: 10px;
-  gap: 20px;
-}
-.utility-inner a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .header {
   background: var(--background);
   position: sticky;
@@ -137,8 +121,9 @@ select {
   flex-shrink: 0;
 }
 .brand img {
-  width: 57px;
-  height: 57px;
+  width: auto;
+  height: 58px;
+  max-width: 150px;
   object-fit: contain;
 }
 .brand strong {
@@ -167,13 +152,22 @@ select {
   gap: 12px;
 }
 .hero {
-  position: relative;
-  min-height: 580px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: min(640px, calc(100vh - 88px));
+  border-bottom: 1px solid var(--border);
+}
+.hero-copy {
   display: flex;
-  align-items: center;
-  overflow: hidden;
-  color: var(--secondary-foreground);
-  background: var(--hero-surface);
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 64px;
+  padding-inline: max(48px, calc((100vw - 1320px) / 2)) 56px;
+}
+.hero-media {
+  position: relative;
+  min-height: 100%;
+  background: var(--muted);
 }
 .hero-photo {
   position: absolute;
@@ -183,85 +177,39 @@ select {
   object-fit: cover;
   object-position: center 55%;
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hero-shade);
-}
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  padding-block: 75px;
-}
-.hero-copy {
-  max-width: 660px;
-}
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  margin-bottom: 22px;
-}
-.eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: var(--primary);
-}
 .hero h1 {
-  font-size: 60px;
-  line-height: 1.18;
+  font-size: 50px;
+  line-height: 1.25;
   font-weight: 800;
-  margin: 0 0 20px;
-}
-.hero h2 {
-  font-size: 29px;
-  line-height: 1.7;
-  font-weight: 500;
-  max-width: 620px;
-  margin: 0 0 18px;
+  color: var(--foreground);
+  max-width: 560px;
+  margin: 0 0 22px;
 }
 .hero p {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.95;
-  max-width: 570px;
-  opacity: 0.85;
-  margin: 0 0 28px;
+  max-width: 520px;
+  color: var(--muted-foreground);
+  margin: 0 0 34px;
 }
 .hero-actions {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  gap: 28px;
   flex-wrap: wrap;
 }
-.hero-foot {
-  position: absolute;
-  bottom: 23px;
-  inset-inline-end: 48px;
-  z-index: 2;
-  font-size: 10px;
-  opacity: 0.75;
+.rfq-primary {
+  box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--primary) 80%, transparent);
 }
-.scope-strip {
-  border-bottom: 1px solid var(--border);
+.hero-browse {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground);
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 3px;
 }
-.scope-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-block: 24px;
-}
-.scope-inner strong {
-  font-size: 13px;
-}
-.scope-tags {
-  display: flex;
-  gap: 30px;
+.hero-browse:hover {
   color: var(--muted-foreground);
-  font-size: 12px;
 }
 .section {
   padding-block: 76px;
@@ -272,12 +220,6 @@ select {
   align-items: flex-end;
   gap: 32px;
   margin-bottom: 34px;
-}
-.kicker {
-  color: var(--muted-foreground);
-  font-size: 11px;
-  font-weight: 600;
-  margin-bottom: 13px;
 }
 .section h2 {
   font-size: 34px;
@@ -372,9 +314,6 @@ select {
 .capabilities {
   background: var(--secondary);
   color: var(--secondary-foreground);
-}
-.capabilities .kicker {
-  color: var(--primary);
 }
 .capability-layout {
   display: grid;
@@ -628,11 +567,6 @@ select {
 .mobile-menu-button {
   display: none;
 }
-@media (min-width: 1500px) {
-  .hero {
-    min-height: 620px;
-  }
-}
 @media (max-width: 1100px) {
   .container {
     width: calc(100% - 56px);
@@ -653,23 +587,24 @@ select {
     gap: 50px;
   }
   .hero h1 {
-    font-size: 52px;
+    font-size: 40px;
+  }
+  .hero-copy {
+    padding-inline: 28px 36px;
   }
 }
 @media (max-width: 800px) {
   .container {
     width: calc(100% - 40px);
   }
-  .utility-bar {
-    display: none;
-  }
-  .header-inner {
+    .header-inner {
     height: 76px;
     gap: 10px;
   }
   .brand img {
-    width: 44px;
-    height: 44px;
+    width: auto;
+    height: 42px;
+    max-width: 96px;
   }
   .brand {
     gap: 8px;
@@ -703,37 +638,23 @@ select {
     display: flex;
   }
   .hero {
-    min-height: 560px;
-  }
-  .hero-inner {
-    padding-block: 50px;
+    grid-template-columns: 1fr;
+    min-height: 0;
   }
   .hero-copy {
-    max-width: 560px;
+    padding: 28px 20px 32px;
+  }
+  .hero-media {
+    order: -1;
+    height: 200px;
   }
   .hero h1 {
-    font-size: 42px;
-  }
-  .hero h2 {
-    font-size: 25px;
+    font-size: 32px;
+    margin-bottom: 14px;
   }
   .hero p {
-    font-size: 13px;
-  }
-  .hero-foot {
-    inset-inline-end: 20px;
-    font-size: 9px;
-  }
-  .scope-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
-    padding-block: 20px;
-  }
-  .scope-tags {
-    gap: 18px;
-    flex-wrap: wrap;
-    font-size: 11px;
+    font-size: 14px;
+    margin-bottom: 24px;
   }
   .section {
     padding-block: 50px;
@@ -801,10 +722,7 @@ select {
 }
 @media (max-width: 420px) {
   .hero h1 {
-    font-size: 36px;
-  }
-  .hero h2 {
-    font-size: 23px;
+    font-size: 28px;
   }
   .hero-actions {
     gap: 10px;
@@ -834,9 +752,6 @@ select {
   }
   .section h2 {
     font-size: 25px;
-  }
-  .hero {
-    min-height: 565px;
   }
   .header-inner {
     gap: 4px;
