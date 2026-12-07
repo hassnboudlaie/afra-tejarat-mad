@@ -33,6 +33,7 @@ import {
 } from "@/lib/afra";
 import credits from "@/content/photo-credits.json";
 
+// Official Afra assets are served from the public GitHub Pages site; change only this base when migrating.
 const photoFor = (path: string) => `../${path}`;
 const logo = { url: "../assets/brand/afra-logo.png" };
 const hero = { url: photoFor(site.hero.image) };
@@ -188,23 +189,12 @@ export function AfraWebsite({
       <a className="skip-link" href="#main">
         {t("رفتن به محتوای اصلی", "Skip to content")}
       </a>
-      <div className="utility-bar">
-        <div className="container utility-inner">
-          <span>
-            {t("تأمین بین‌المللی برای معدن و صنعت", "INTERNATIONAL SOURCING FOR MINING & INDUSTRY")}
-          </span>
-          <a href="mailto:info@afratejaratmad.com" dir="ltr">
-            <Mail size={12} /> info@afratejaratmad.com
-          </a>
-        </div>
-      </div>
       <header className="header">
         <div className="container header-inner">
           <a className="brand" href="#main" aria-label={site.company.name[locale]}>
-            <img src={logo.url} alt="" width={57} height={57} />
+            <img src={logo.url} alt="" width={150} height={58} />
             <span>
               <strong>{site.company.name[locale]}</strong>
-              <small>{fa ? "AFRA TEJARAT MAD" : "INDUSTRIAL SOURCING & PROCUREMENT"}</small>
             </span>
           </a>
           <nav
@@ -250,60 +240,36 @@ export function AfraWebsite({
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="hero-title">
-          <img
-            className="hero-photo"
-            src={hero.url}
-            alt={site.hero.imageAlt[locale]}
-            fetchPriority="high"
-          />
-          <div className="container hero-inner">
-            <div className="hero-copy">
-              <div className="eyebrow">{site.hero.eyebrow[locale]}</div>
-              <h1 id="hero-title">{site.company.name[locale]}</h1>
-              <h2>
-                {t(
-                  "تأمین تجهیزات، قطعات یدکی و مواد صنعتی",
-                  "Industrial equipment, spare parts and materials sourcing",
-                )}
-              </h2>
-              <p>{site.hero.description[locale]}</p>
-              <div className="hero-actions">
-                <Button size="lg" onClick={() => startRfq()}>
-                  {t("درخواست استعلام قیمت", "Request a quote")}
-                  <Arrow />
-                </Button>
-                <Button size="lg" variant="heroOutline" asChild>
-                  <a href="#categories">
-                    {t("کاوش حوزه‌های تأمین", "Explore categories")}
-                    <ArrowUpRight />
-                  </a>
-                </Button>
-              </div>
+          <div className="hero-copy">
+            <h1 id="hero-title">
+              {t(
+                "تأمین تجهیزات، قطعات یدکی و مواد صنعتی",
+                "Equipment, spare parts and materials sourcing",
+              )}
+            </h1>
+            <p>{site.hero.description[locale]}</p>
+            <div className="hero-actions">
+              <Button size="lg" className="rfq-primary" onClick={() => startRfq()}>
+                {t("درخواست استعلام قیمت", "Request a quote")}
+                <Arrow />
+              </Button>
+              <a className="hero-browse" href="#categories">
+                {t("مشاهده حوزه‌های تأمین", "Browse categories")}
+              </a>
             </div>
           </div>
-          <div className="hero-foot">
-            {t("معدن و صنعت / تأمین و تدارکات", "MINING & INDUSTRY / SOURCING & PROCUREMENT")}
+          <div className="hero-media">
+            <img
+              className="hero-photo"
+              src={hero.url}
+              alt={site.hero.imageAlt[locale]}
+              fetchPriority="high"
+            />
           </div>
         </section>
-        <div className="scope-strip">
-          <div className="container scope-inner">
-            <strong>
-              {t(
-                "از نیاز فنی تا هماهنگی تحویل",
-                "From technical requirements to delivery coordination",
-              )}
-            </strong>
-            <div className="scope-tags">
-              <span>{t("تجهیزات و ماشین‌آلات", "Equipment & machinery")}</span>
-              <span>{t("قطعات یدکی", "Spare parts")}</span>
-              <span>{t("مواد صنعتی", "Industrial materials")}</span>
-            </div>
-          </div>
-        </div>
         <section id="categories" className="section container" aria-labelledby="categories-title">
           <div className="section-heading">
             <div>
-              <div className="kicker">{t("۰۱ / حوزه‌های تأمین", "01 / SOURCING CATEGORIES")}</div>
               <h2 id="categories-title">
                 {t(
                   "نیاز صنعتی شما، نقطه شروع ماست.",
@@ -387,7 +353,6 @@ export function AfraWebsite({
         <section id="capabilities" className="section capabilities">
           <div className="container capability-layout">
             <div className="capability-intro">
-              <div className="kicker">{t("۰۲ / توانمندی‌های افرا", "02 / AFRA CAPABILITIES")}</div>
               <h2>
                 {t(
                   "پیوند نیاز صنعتی با گزینه‌های تأمین.",
@@ -423,9 +388,6 @@ export function AfraWebsite({
         <section id="process" className="section container">
           <div className="section-heading">
             <div>
-              <div className="kicker">
-                {t("۰۳ / فرآیند همکاری", "03 / OUR PROCUREMENT PROCESS")}
-              </div>
               <h2>
                 {t("مسیر روشن از استعلام تا تحویل.", "A clear path from inquiry to delivery.")}
               </h2>
@@ -450,7 +412,6 @@ export function AfraWebsite({
         <section id="contact" className="section contact-band">
           <div className="container contact-inner">
             <div>
-              <div className="kicker">{t("۰۴ / تماس با افرا", "04 / CONTACT AFRA")}</div>
               <h2>
                 {t("درباره نیاز پروژه‌تان صحبت کنیم.", "Let’s discuss your project requirement.")}
               </h2>
