@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AfraWebsite } from "@/components/afra-website";
-import type { Locale } from "@/lib/afra";
+import { titleFor, type Locale } from "@/lib/afra";
+import { findCategory, findPart } from "@/lib/sourcing";
+import { pageCategory, pagePart } from "./catalogue-routing";
 import "./styles.css";
 
 const localeKey = "afra-redesign-locale";
@@ -30,8 +32,12 @@ function App() {
   const [locale, setLocale] = useState(getLocale);
 
   useEffect(() => {
-    document.title = metadata[locale].title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", metadata[locale].description);
+    const category = pageCategory ? findCategory(pageCategory) : undefined;
+    const part = pagePart ? findPart(pagePart) : undefined;
+    const title = part?.title[locale] ?? (category ? titleFor(category, locale) : undefined);
+    document.title = title ? `${title} | ${locale === "fa" ? "افرا تجارت ماد" : "Afra Tejarat Mad"}` : metadata[locale].title;
+    const description = part?.description[locale] ?? category?.description[locale] ?? metadata[locale].description;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
   }, [locale]);
 
   function onLocale(next: Locale) {
@@ -46,7 +52,7 @@ function App() {
     setLocale(next);
   }
 
-  return <AfraWebsite locale={locale} onLocale={onLocale} />;
+  return <AfraWebsite locale={locale} onLocale={onLocale} categoryId={pageCategory} partId={pagePart} />;
 }
 
 createRoot(document.getElementById("root")!).render(<App />);

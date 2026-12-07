@@ -1,6 +1,24 @@
 {
   "photos": [
     {
+      "file": "assets/photos/catalogue-crankshaft.webp",
+      "title": "Crankshaft",
+      "author": "Alex Kovach",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Crankshaft.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Resized and converted to WebP; display may crop."
+    },
+    {
+      "file": "assets/photos/catalogue-corebits.webp",
+      "title": "Core drill bits",
+      "author": "Mike wai",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlas_Copco_core_bits.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Resized and converted to WebP; display may crop."
+    },
+    {
       "file": "assets/photos/chemicals.webp",
       "title": "Industrial chemical-storage warehouse",
       "author": "PxHere contributor (not named on source page)",
