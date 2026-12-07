@@ -1,5 +1,5 @@
 import { z } from "zod";
-import content from "@/content/site.json";
+import content from "../content/site.json";
 
 export type Locale = "fa" | "en";
 export const site = content;

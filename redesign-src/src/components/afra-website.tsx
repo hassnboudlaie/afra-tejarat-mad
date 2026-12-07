@@ -1,4 +1,16 @@
 import { useEffect, useRef, useState } from "react";
+import { Link, catalogueBase, siteAssetsBase } from "@/catalogue-routing";
+import {
+  homepagePhoto,
+  partPhotos,
+  categoryPhoto,
+  featuredParts,
+  familyNotice,
+  findCategory,
+  findPart,
+  sourcingPrefill,
+  type FeaturedPart,
+} from "@/lib/sourcing";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -33,10 +45,9 @@ import {
 } from "@/lib/afra";
 import credits from "@/content/photo-credits.json";
 
-// Official Afra assets are served from the public GitHub Pages site; change only this base when migrating.
-const photoFor = (path: string) => `../${path}`;
-const logo = { url: "../assets/brand/afra-logo.png" };
-const hero = { url: photoFor(site.hero.image) };
+const photoFor = (path: string) => `${siteAssetsBase}/${path}`;
+const logo = { url: `${siteAssetsBase}/assets/brand/afra-logo.png` };
+const hero = { url: photoFor(homepagePhoto) };
 const serviceIcons = [Globe2, Search, Layers, FileCheck2, Truck];
 const optionalFields = new Set(["part", "model", "destination", "notes"]);
 const fieldMax: Partial<Record<keyof Rfq, number>> = {
@@ -53,15 +64,21 @@ const fieldMax: Partial<Record<keyof Rfq, number>> = {
 export function AfraWebsite({
   locale,
   onLocale,
+  categoryId,
+  partId,
 }: {
   locale: Locale;
   onLocale: (locale: Locale) => void;
+  categoryId?: string;
+  partId?: string;
 }) {
   const fa = locale === "fa";
   const t = (persian: string, english: string) => (fa ? persian : english);
   const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<Category | null>(null);
+  const detailPart = partId ? findPart(partId) : undefined;
+  const detailCategory = findCategory(detailPart?.category ?? categoryId ?? "");
+  const isDetail = Boolean(categoryId || partId);
   const [rfqOpen, setRfqOpen] = useState(false);
   const [review, setReview] = useState(false);
   const [draft, setDraft] = useState<Rfq>({ ...emptyRfq });
@@ -85,9 +102,11 @@ export function AfraWebsite({
       rfqPanelRef.current?.querySelector<HTMLElement>("[data-rfq-title]")?.focus();
     }
   }, [review, rfqOpen]);
-  const startRfq = (selected?: Category) => {
-    if (selected) setDraft((previous) => ({ ...previous, category: selected.id }));
-    setCategory(null);
+  const startRfq = (selected?: Category, part?: FeaturedPart) => {
+    if (selected) {
+      const prefill = sourcingPrefill(selected.id, part, locale);
+      setDraft((previous) => ({ ...previous, category: prefill.category, item: prefill.item }));
+    }
     setReview(false);
     setCopyStatus("");
     setRfqOpen(true);
@@ -191,12 +210,17 @@ export function AfraWebsite({
       </a>
       <header className="header">
         <div className="container header-inner">
-          <a className="brand" href="#main" aria-label={site.company.name[locale]}>
+          <Link
+            className="brand"
+            to="/"
+            search={{ lang: locale }}
+            aria-label={site.company.name[locale]}
+          >
             <img src={logo.url} alt="" width={150} height={58} />
             <span>
               <strong>{site.company.name[locale]}</strong>
             </span>
-          </a>
+          </Link>
           <nav
             aria-label={t("ناوبری اصلی", "Main navigation")}
             className={`nav ${menu ? "open" : ""}`}
@@ -207,7 +231,11 @@ export function AfraWebsite({
               ["process", t("فرآیند همکاری", "Our process")],
               ["contact", t("تماس با افرا", "Contact")],
             ].map(([id, label]) => (
-              <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>
+              <a
+                key={id}
+                href={isDetail ? `${catalogueBase}?lang=${locale}#${id}` : `#${id}`}
+                onClick={() => setMenu(false)}
+              >
                 {label}
               </a>
             ))}
@@ -221,7 +249,7 @@ export function AfraWebsite({
               <Globe2 size={15} />
               <span>{fa ? "EN" : "فا"}</span>
             </Button>
-            <Button className="header-quote" onClick={() => startRfq()}>
+            <Button className="header-quote" onClick={() => startRfq(detailCategory, detailPart)}>
               {t("استعلام قیمت", "Request a quote")}
               <Arrow size={14} />
             </Button>
@@ -239,206 +267,416 @@ export function AfraWebsite({
         </div>
       </header>
       <main id="main">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <h1 id="hero-title">
-              {t(
-                "تأمین تجهیزات، قطعات یدکی و مواد صنعتی",
-                "Equipment, spare parts and materials sourcing",
-              )}
-            </h1>
-            <p>{site.hero.description[locale]}</p>
-            <div className="hero-actions">
-              <Button size="lg" className="rfq-primary" onClick={() => startRfq()}>
-                {t("درخواست استعلام قیمت", "Request a quote")}
-                <Arrow />
-              </Button>
-              <a className="hero-browse" href="#categories">
-                {t("مشاهده حوزه‌های تأمین", "Browse categories")}
-              </a>
-            </div>
-          </div>
-          <div className="hero-media">
-            <img
-              className="hero-photo"
-              src={hero.url}
-              alt={site.hero.imageAlt[locale]}
-              fetchPriority="high"
-            />
-          </div>
-        </section>
-        <section id="categories" className="section container" aria-labelledby="categories-title">
-          <div className="section-heading">
-            <div>
-              <h2 id="categories-title">
-                {t(
-                  "نیاز صنعتی شما، نقطه شروع ماست.",
-                  "Your industrial requirement. Our starting point.",
-                )}
-              </h2>
-              <p>
-                {t(
-                  "حوزه موردنظر را انتخاب کنید؛ اقلام و مشخصات لازم برای استعلام را بررسی کنید.",
-                  "Explore a category, review typical items and define the specifications for your inquiry.",
-                )}
-              </p>
-            </div>
-            <div className="search">
-              <Search />
-              <label className="sr-only" htmlFor="category-search">
-                {t("جست‌وجوی دسته‌ها و قطعات", "Search categories and parts")}
-              </label>
-              <input
-                id="category-search"
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t(
-                  "جست‌وجوی کالا، قطعه یا کاربرد…",
-                  "Search items, parts or applications…",
-                )}
-                maxLength={150}
-              />
-            </div>
-          </div>
-          <div aria-live="polite" className="sr-only">
-            {categories.length} {t("دسته یافت شد", "categories found")}
-          </div>
-          {categories.length ? (
-            <div className="category-grid">
-              {categories.map((c) => (
-                <article className="category" key={c.id}>
-                  <img
-                    className="category-photo"
-                    src={photoFor(c.image)}
-                    alt={titleFor(c, locale)}
-                    loading="lazy"
-                    width={400}
-                    height={250}
-                  />
-                  <div className="category-top">
-                    <h3>{titleFor(c, locale)}</h3>
-                    <span className="category-number" dir="ltr">
-                      {String(site.categories.indexOf(c) + 1).padStart(2, "0")}
+        {isDetail ? (
+          detailCategory && (!partId || detailPart) ? (
+            <>
+              <div className="container detail-heading">
+                <nav className="breadcrumbs" aria-label={t("مسیر صفحه", "Breadcrumbs")}>
+                  <Link to="/" search={{ lang: locale }}>
+                    {t("افرا", "Afra")}
+                  </Link>
+                  <span aria-hidden="true">/</span>
+                  {detailPart ? (
+                    <>
+                      <Link
+                        to="/categories/$categoryId"
+                        params={{ categoryId: detailCategory.id }}
+                        search={{ lang: locale }}
+                      >
+                        {titleFor(detailCategory, locale)}
+                      </Link>
+                      <span aria-hidden="true">/</span>
+                    </>
+                  ) : null}
+                  <span aria-current="page">
+                    {detailPart?.title[locale] ?? titleFor(detailCategory, locale)}
+                  </span>
+                </nav>
+                <div className="detail-layout">
+                  <div className="detail-visual">
+                    {detailPart ? (
+                      <PartPhoto
+                        kind={detailPart.illustration}
+                        label={detailPart.title[locale]}
+                      />
+                    ) : (
+                      <CategoryVisual category={detailCategory} locale={locale} />
+                    )}
+                    <span className="visual-caption">
+                      {t("نمونه خانواده تأمین", "Illustrative sourcing family")}
                     </span>
                   </div>
-                  <p>{c.description[locale]}</p>
-                  <Button variant="ghost" className="category-link" onClick={() => setCategory(c)}>
-                    {t("جزئیات و استعلام", "Details & inquiry")}
+                  <div className="detail-copy">
+                    <span className="eyebrow">
+                      {t("بررسی نیاز و مشخصات", "REQUIREMENT & SPECIFICATION")}
+                    </span>
+                    <h1>{detailPart?.title[locale] ?? titleFor(detailCategory, locale)}</h1>
+                    <p>{detailPart?.description[locale] ?? detailCategory.description[locale]}</p>
+                    <p className="family-notice">{familyNotice[locale]}</p>
+                    <Button size="lg" onClick={() => startRfq(detailCategory, detailPart)}>
+                      {t("استعلام این خانواده", "Request a sourcing review")}
+                      <Arrow />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+              <section className="section specification-band">
+                <div className="container specification-layout">
+                  <div>
+                    <span className="eyebrow">
+                      {t("۰۱ / خانواده‌های مرتبط", "01 / COMPONENT FAMILIES")}
+                    </span>
+                    <h2>{t("از کاربرد تا قطعه", "From application to component")}</h2>
+                    <ul className="family-list">
+                      {(detailPart?.families[locale] ?? detailCategory.items[locale]).map(
+                        (item) => (
+                          <li key={item}>{item}</li>
+                        ),
+                      )}
+                    </ul>
+                  </div>
+                  <div>
+                    <span className="eyebrow">
+                      {t("۰۲ / مشخصات موردنیاز", "02 / TECHNICAL INPUT")}
+                    </span>
+                    <h2>{t("مبنای بررسی فنی", "A basis for technical review")}</h2>
+                    {detailPart ? (
+                      <ul className="family-list">
+                        {detailPart.requirements[locale].map((requirement) => (
+                          <li key={requirement}>{requirement}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="specification-text">{detailCategory.requirements[locale]}</p>
+                    )}
+                    <Button variant="outline" onClick={() => startRfq(detailCategory, detailPart)}>
+                      {t("آماده‌سازی استعلام", "Prepare an inquiry")}
+                      <Arrow />
+                    </Button>
+                  </div>
+                </div>
+              </section>
+              <section className="section container">
+                <div className="section-heading">
+                  <h2>{t("خانواده‌های مرتبط", "Related sourcing families")}</h2>
+                  <Link className="hero-browse" to="/" search={{ lang: locale }}>
+                    {t("همه حوزه‌ها", "All categories")}
+                    <Arrow size={16} />
+                  </Link>
+                </div>
+                <div className="related-grid">
+                  {featuredParts
+                    .filter(
+                      (part) =>
+                        part.id !== detailPart?.id &&
+                        (part.category === detailCategory.id || Boolean(detailPart)),
+                    )
+                    .map((part) => (
+                      <Link
+                        className="related-family"
+                        key={part.id}
+                        to="/parts/$partId"
+                        params={{ partId: part.id }}
+                        search={{ lang: locale }}
+                      >
+                        <PartPhoto kind={part.illustration} label={part.title[locale]} />
+                        <h3>
+                          {part.title[locale]}
+                          <Arrow size={18} />
+                        </h3>
+                      </Link>
+                    ))}
+                  {site.categories
+                    .filter((c) => c.id !== detailCategory.id)
+                    .slice(0, 3)
+                    .map((c) => (
+                      <Link
+                        className="related-family"
+                        key={c.id}
+                        to="/categories/$categoryId"
+                        params={{ categoryId: c.id }}
+                        search={{ lang: locale }}
+                      >
+                        <CategoryVisual category={c} locale={locale} />
+                        <h3>
+                          {titleFor(c, locale)}
+                          <Arrow size={18} />
+                        </h3>
+                      </Link>
+                    ))}
+                </div>
+              </section>
+            </>
+          ) : (
+            <section className="section container missing-family">
+              <h1>{t("این خانواده یافت نشد.", "Sourcing family not found.")}</h1>
+              <Button asChild>
+                <Link to="/" search={{ lang: locale }}>
+                  {t("بازگشت به افرا", "Return to Afra")}
+                </Link>
+              </Button>
+            </section>
+          )
+        ) : (
+          <>
+            <section className="hero" aria-labelledby="hero-title">
+              <div className="hero-copy">
+                <span className="eyebrow">
+                  {t("معدن · ریل · صنعت", "MINING · RAIL · INDUSTRY")}
+                </span>
+                <h1 id="hero-title">{t("افرا تجارت ماد", "Afra Tejarat Mad")}</h1>
+                <h2 className="hero-subtitle">
+                  {t(
+                    "تأمین تجهیزات، قطعات یدکی و مواد صنعتی",
+                    "Equipment, spare parts & industrial materials",
+                  )}
+                </h2>
+                <p>{site.hero.description[locale]}</p>
+                <div className="hero-actions">
+                  <Button size="lg" className="rfq-primary" onClick={() => startRfq()}>
+                    {t("درخواست استعلام قیمت", "Request a quote")}
                     <Arrow />
                   </Button>
-                </article>
-              ))}
-            </div>
-          ) : (
-            <div className="empty-state">
-              <h3>{t("دسته‌ای پیدا نشد.", "No matching categories.")}</h3>
-              <p className="form-note">
-                {t(
-                  "واژه دیگری جست‌وجو کنید یا نیاز خاص خود را برای ما شرح دهید.",
-                  "Try another term, or describe your specific requirement.",
-                )}
-              </p>
-              <div className="form-actions justify-center">
-                <Button variant="outline" onClick={() => setQuery("")}>
-                  {t("پاک‌کردن جست‌وجو", "Clear search")}
-                </Button>
-                <Button onClick={() => startRfq()}>
-                  {t("درخواست استعلام قیمت", "Request a quote")}
+                  <a className="hero-browse" href="#categories">
+                    {t("مشاهده حوزه‌های تأمین", "Browse categories")}
+                  </a>
+                </div>
+              </div>
+              <div className="hero-media">
+                <img
+                  className="hero-photo"
+                  src={hero.url}
+                  alt={t(
+                    "فرآیند ذوب فلز در کوره صنعتی؛ تصویر نمونه کاربرد",
+                    "Metal melting in an industrial furnace; illustrative application",
+                  )}
+                  fetchPriority="high"
+                />
+              </div>
+            </section>
+            <section
+              id="categories"
+              className="section container"
+              aria-labelledby="categories-title"
+            >
+              <div className="section-heading">
+                <div>
+                  <h2 id="categories-title">
+                    {t(
+                      "نیاز صنعتی شما، نقطه شروع ماست.",
+                      "Your industrial requirement. Our starting point.",
+                    )}
+                  </h2>
+                  <p>
+                    {t(
+                      "حوزه موردنظر را انتخاب کنید؛ اقلام و مشخصات لازم برای استعلام را بررسی کنید.",
+                      "Explore a category, review typical items and define the specifications for your inquiry.",
+                    )}
+                  </p>
+                </div>
+                <div className="search">
+                  <Search />
+                  <label className="sr-only" htmlFor="category-search">
+                    {t("جست‌وجوی دسته‌ها و قطعات", "Search categories and parts")}
+                  </label>
+                  <input
+                    id="category-search"
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t(
+                      "جست‌وجوی کالا، قطعه یا کاربرد…",
+                      "Search items, parts or applications…",
+                    )}
+                    maxLength={150}
+                  />
+                </div>
+              </div>
+              <div aria-live="polite" className="sr-only">
+                {categories.length} {t("دسته یافت شد", "categories found")}
+              </div>
+              {categories.length ? (
+                <div className="category-grid">
+                  {categories.map((c) => (
+                    <article className="category" key={c.id}>
+                      <Link
+                        className="category-card"
+                        to="/categories/$categoryId"
+                        params={{ categoryId: c.id }}
+                        search={{ lang: locale }}
+                      >
+                        <CategoryVisual category={c} locale={locale} />
+                        <div className="category-top">
+                          <h3>{titleFor(c, locale)}</h3>
+                          <span className="category-number" dir="ltr">
+                            {String(site.categories.indexOf(c) + 1).padStart(2, "0")}
+                          </span>
+                        </div>
+                        <p>{c.description[locale]}</p>
+                        <span className="category-link">
+                          {t("بررسی خانواده‌ها", "Explore families")}
+                          <Arrow size={17} />
+                        </span>
+                      </Link>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-state">
+                  <h3>{t("دسته‌ای پیدا نشد.", "No matching categories.")}</h3>
+                  <p className="form-note">
+                    {t(
+                      "واژه دیگری جست‌وجو کنید یا نیاز خاص خود را برای ما شرح دهید.",
+                      "Try another term, or describe your specific requirement.",
+                    )}
+                  </p>
+                  <div className="form-actions justify-center">
+                    <Button variant="outline" onClick={() => setQuery("")}>
+                      {t("پاک‌کردن جست‌وجو", "Clear search")}
+                    </Button>
+                    <Button onClick={() => startRfq()}>
+                      {t("درخواست استعلام قیمت", "Request a quote")}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </section>
+            <section id="featured-parts" className="section featured-section">
+              <div className="container">
+                <div className="section-heading">
+                  <div>
+                    <span className="eyebrow">
+                      {t("شناخت اجزا، بررسی دقیق‌تر", "COMPONENT FOCUS")}
+                    </span>
+                    <h2>{t("قطعه، در بستر کاربردش.", "The component. In context.")}</h2>
+                  </div>
+                  <p className="featured-note">{familyNotice[locale]}</p>
+                </div>
+                <div className="featured-grid">
+                  {featuredParts.map((part, index) => (
+                    <Link
+                      className="featured-part"
+                      key={part.id}
+                      to="/parts/$partId"
+                      params={{ partId: part.id }}
+                      search={{ lang: locale }}
+                    >
+                      <div className="part-art">
+                        <span className="part-index">0{index + 1}</span>
+                        <PartPhoto kind={part.illustration} label={part.title[locale]} />
+                      </div>
+                      <div className="featured-copy">
+                        <span className="eyebrow">
+                          {site.categories.find((category) => category.id === part.category)?.title[
+                            locale
+                          ] ?? part.category}
+                        </span>
+                        <h3>
+                          {part.title[locale]}
+                          <Arrow size={20} />
+                        </h3>
+                        <p>{part.description[locale]}</p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+                <p className="illustration-credit">{t("عکس‌ها برای شناخت خانوادهٔ قطعه‌اند. منابع و مجوزها در پایین صفحه آمده‌اند.", "Photos illustrate the part families. See sources and licenses in the footer.")}</p>
+              </div>
+            </section>
+            <section id="capabilities" className="section capabilities">
+              <div className="container capability-layout">
+                <div className="capability-intro">
+                  <h2>
+                    {t(
+                      "پیوند نیاز صنعتی با گزینه‌های تأمین.",
+                      "Connecting industrial needs with sourcing possibilities.",
+                    )}
+                  </h2>
+                  <p>{site.about.description[locale]}</p>
+                  <p>{site.about.approach[locale]}</p>
+                  <div className="markets">
+                    {site.markets.map((m) => (
+                      <span key={m.id} title={m.description[locale]}>
+                        {m.title[locale]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  {site.services.map((s, i) => {
+                    const Icon = serviceIcons[i] ?? Globe2;
+                    return (
+                      <div className="service" key={s.icon}>
+                        <Icon />
+                        <div>
+                          <h3>{s.title[locale]}</h3>
+                          <p>{s.description[locale]}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+            <section id="process" className="section container">
+              <div className="section-heading">
+                <div>
+                  <h2>
+                    {t("مسیر روشن از استعلام تا تحویل.", "A clear path from inquiry to delivery.")}
+                  </h2>
+                </div>
+                <Button variant="outline" onClick={() => startRfq()}>
+                  {t("شروع با یک استعلام", "Start with an inquiry")}
+                  <Arrow />
                 </Button>
               </div>
-            </div>
-          )}
-        </section>
-        <section id="capabilities" className="section capabilities">
-          <div className="container capability-layout">
-            <div className="capability-intro">
-              <h2>
-                {t(
-                  "پیوند نیاز صنعتی با گزینه‌های تأمین.",
-                  "Connecting industrial needs with sourcing possibilities.",
-                )}
-              </h2>
-              <p>{site.about.description[locale]}</p>
-              <p>{site.about.approach[locale]}</p>
-              <div className="markets">
-                {site.markets.map((m) => (
-                  <span key={m.id} title={m.description[locale]}>
-                    {m.title[locale]}
-                  </span>
+              <div className="process-grid">
+                {site.process.map((step, i) => (
+                  <article className="process-step" key={step.title.en}>
+                    <span className="step-num" dir="ltr">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3>{step.title[locale]}</h3>
+                    <p>{step.description[locale]}</p>
+                  </article>
                 ))}
               </div>
-            </div>
-            <div>
-              {site.services.map((s, i) => {
-                const Icon = serviceIcons[i] ?? Globe2;
-                return (
-                  <div className="service" key={s.icon}>
-                    <Icon />
-                    <div>
-                      <h3>{s.title[locale]}</h3>
-                      <p>{s.description[locale]}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-        <section id="process" className="section container">
-          <div className="section-heading">
-            <div>
-              <h2>
-                {t("مسیر روشن از استعلام تا تحویل.", "A clear path from inquiry to delivery.")}
-              </h2>
-            </div>
-            <Button variant="outline" onClick={() => startRfq()}>
-              {t("شروع با یک استعلام", "Start with an inquiry")}
-              <Arrow />
-            </Button>
-          </div>
-          <div className="process-grid">
-            {site.process.map((step, i) => (
-              <article className="process-step" key={step.title.en}>
-                <span className="step-num" dir="ltr">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3>{step.title[locale]}</h3>
-                <p>{step.description[locale]}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-        <section id="contact" className="section contact-band">
-          <div className="container contact-inner">
-            <div>
-              <h2>
-                {t("درباره نیاز پروژه‌تان صحبت کنیم.", "Let’s discuss your project requirement.")}
-              </h2>
-              <p className="form-note">
-                {t(
-                  "شرح کالا، مقدار و مشخصات فنی را آماده کنید.",
-                  "Prepare the item description, quantity and technical specifications.",
-                )}
-              </p>
-              <Button size="lg" onClick={() => startRfq()}>
-                {t("درخواست استعلام قیمت", "Request a quote")}
-                <Arrow />
-              </Button>
-            </div>
-            <div className="contact-details">
-              <a href="mailto:info@afratejaratmad.com" dir="ltr">
-                <Mail size={18} />
-                info@afratejaratmad.com
-              </a>
-              <a href="tel:+982166932283" dir="ltr">
-                <Phone size={18} />
-                +98 21 6693 2283
-              </a>
-              <p>{site.company.address[locale]}</p>
-            </div>
-          </div>
-        </section>
+            </section>
+            <section id="contact" className="section contact-band">
+              <div className="container contact-inner">
+                <div>
+                  <h2>
+                    {t(
+                      "درباره نیاز پروژه‌تان صحبت کنیم.",
+                      "Let’s discuss your project requirement.",
+                    )}
+                  </h2>
+                  <p className="form-note">
+                    {t(
+                      "شرح کالا، مقدار و مشخصات فنی را آماده کنید.",
+                      "Prepare the item description, quantity and technical specifications.",
+                    )}
+                  </p>
+                  <Button size="lg" onClick={() => startRfq()}>
+                    {t("درخواست استعلام قیمت", "Request a quote")}
+                    <Arrow />
+                  </Button>
+                </div>
+                <div className="contact-details">
+                  <a href="mailto:info@afratejaratmad.com" dir="ltr">
+                    <Mail size={18} />
+                    info@afratejaratmad.com
+                  </a>
+                  <a href="tel:+982166932283" dir="ltr">
+                    <Phone size={18} />
+                    +98 21 6693 2283
+                  </a>
+                  <p>{site.company.address[locale]}</p>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
       </main>
       <footer className="footer">
         <div className="container footer-inner">
@@ -453,54 +691,10 @@ export function AfraWebsite({
             <Button variant="ghost" size="sm" onClick={() => setShowCredits(true)}>
               {t("منابع تصاویر", "Photo credits")}
             </Button>
-            <a
-              href="../"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("سایت مرجع", "Original site")}
-            </a>
           </div>
         </div>
       </footer>
 
-      <Dialog
-        open={Boolean(category)}
-        onOpenChange={(open) => {
-          if (!open) setCategory(null);
-        }}
-      >
-        <DialogContent
-          className="dialog-panel"
-          closeLabel={t("بستن پنجره", "Close dialog")}
-          dir={fa ? "rtl" : "ltr"}
-        >
-          {category && (
-            <>
-              <img
-                className="detail-photo"
-                src={photoFor(category.image)}
-                alt={titleFor(category, locale)}
-              />
-              <DialogTitle>{titleFor(category, locale)}</DialogTitle>
-              <DialogDescription>{category.description[locale]}</DialogDescription>
-              <ul className="detail-list">
-                {category.items[locale].map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="requirements">
-                <h3>{t("راهنمای مشخصات موردنیاز", "What to include in your inquiry")}</h3>
-                <p>{category.requirements[locale]}</p>
-              </div>
-              <Button onClick={() => startRfq(category)}>
-                {t("استعلام این دسته", "Request a quote for this category")}
-                <Arrow />
-              </Button>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
       <Dialog open={rfqOpen} onOpenChange={setRfqOpen}>
         <DialogContent
           ref={rfqPanelRef}
@@ -685,7 +879,10 @@ export function AfraWebsite({
           </DialogDescription>
           {credits.photos
             .filter(
-              (p) => p.file === site.hero.image || site.categories.some((c) => c.image === p.file),
+              (p) =>
+                p.file === homepagePhoto ||
+                Object.values(partPhotos).some((photo) => photo === p.file) ||
+                site.categories.some((c) => categoryPhoto(c) === p.file),
             )
             .map((p) => (
               <div className="credit-row" key={p.file}>
@@ -705,5 +902,27 @@ export function AfraWebsite({
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+function CategoryVisual({ category, locale }: { category: Category; locale: Locale }) {
+  const photo = categoryPhoto(category);
+  if (!photo) return <PartPhoto kind="drill-bit" label={titleFor(category, locale)} />;
+  return (
+    <img
+      className="category-photo"
+      src={photoFor(photo)}
+      alt={titleFor(category, locale)}
+      loading="lazy"
+      width={1000}
+      height={670}
+    />
+  );
+}
+
+function PartPhoto({ kind, label }: { kind: FeaturedPart["illustration"]; label: string }) {
+  return (
+    <img className="part-illustration" src={photoFor(partPhotos[kind])} alt={label}
+      loading="lazy" decoding="async" width={960} height={640} />
   );
 }
