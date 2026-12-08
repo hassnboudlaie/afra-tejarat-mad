@@ -130,14 +130,17 @@ html[dir=rtl] .af-gallery-actions [data-gallery-action=prev] .icon { transform: 
 .af-catalog { background: #f5f2e9; padding-block: clamp(35px, 5vw, 72px) }
 .af-section-head { display: flex; flex-wrap: wrap; gap: 5px 24px; align-items: center; justify-content: space-between; margin-block-end: 19px }
 .af-section-head h2, .af-coverage h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.45; margin: 0 }
-.af-sector-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px }
+.af-sector-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px }
 .af-sector { display: flex; flex-direction: column; min-width: 0; background: #fff; color: var(--ink); text-decoration: none; border: 1px solid var(--line) }
 .af-sector:hover { border-color: var(--gold-dark) }
-.af-sector img { width: 100%; height: 170px; object-fit: cover; display: block }
+.af-sector:not(.af-sector--mining) { display: grid; grid-template-columns: clamp(95px, 13vw, 170px) minmax(0, 1fr) }
+.af-sector img { width: 100%; height: 100%; min-height: 108px; object-fit: cover; display: block }
+.af-sector--mining { grid-row: span 3 }
+.af-sector--mining img { flex: 1; min-height: 250px; height: auto; aspect-ratio: 1.73 }
 .af-sector-copy { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 4px 12px; padding: 15px 16px 17px }
 .af-sector h3 { margin: 0; font-size: 1.06rem; line-height: 1.5 }
 .af-sector p { margin: 0; grid-column: 1 / -1; color: var(--muted); line-height: 1.7 }
-.af-sector--mining .af-sector-copy { color: #fff; background: #0b2637; flex: 1 }
+.af-sector--mining .af-sector-copy { color: #fff; background: #0b2637 }
 .af-sector--mining .af-sector-copy p { color: #d3dee0 }
 .af-sector--mining .af-sector-arrow { color: #e2ba82 }
 .af-sector-arrow, .af-catalog-index .icon { color: var(--gold-dark) }
@@ -158,8 +161,8 @@ html[dir=rtl] :is(.af-sector-arrow, .af-catalog-index) .icon { transform: rotate
   .af-intro-copy h1 { font-size: clamp(2.12rem, 6vw, 3.65rem) }
   .af-gallery-slides img { aspect-ratio: 1.8 }
   .af-sector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .af-sector--mining { grid-column: 1 / -1 }
-  .af-sector--mining img { height: clamp(160px, 35vw, 290px) }
+  .af-sector--mining { grid-row: auto; grid-column: 1 / -1 }
+  .af-sector--mining img { min-height: 0; height: clamp(160px, 35vw, 290px) }
   .af-catalog-index { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
 @media (max-width: 480px) {

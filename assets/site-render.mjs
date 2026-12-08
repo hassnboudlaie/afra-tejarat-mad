@@ -26,7 +26,7 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  let body='';
  if(page==='home'){
   const isFa=lang==='fa';
-  const featureIds=['mining','heavy-equipment','piping'];
+  const featureIds=['mining','heavy-equipment','industrial','piping'];
   const sectorHref=c=>link('detail')+'?id='+encodeURIComponent(c.id);
   const featured=featureIds.flatMap(id=>d.categories.filter(c=>c.id===id)).map(c=>
    `<a class="af-sector af-sector--${esc(c.id)}" href="${sectorHref(c)}">${img(c.image,t(c.title))}<div class="af-sector-copy"><h3>${esc(t(c.title))}</h3><span class="af-sector-arrow">${arrow}</span><p>${esc(t(c.description))}</p></div></a>`

@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-industrial';
+import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-industrial2';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -62,6 +62,12 @@ if(gallery){
  pause.addEventListener('click',e=>{playing=!(e.detail>0&&wasPlaying!==undefined?wasPlaying:playing);wasPlaying=undefined;synchronize();});
  gallery.querySelector('[data-gallery-action="prev"]').addEventListener('click',()=>{stop();show(index-1);});
  gallery.querySelector('[data-gallery-action="next"]').addEventListener('click',()=>{stop();show(index+1);});
+ gallery.addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();
+  stop();
+  show(index+(e.key===(local?'ArrowLeft':'ArrowRight')?1:-1));
+ });
  motion.addEventListener?.('change',()=>{if(motion.matches)stop();});
  document.addEventListener('visibilitychange',synchronize);
  synchronize();
