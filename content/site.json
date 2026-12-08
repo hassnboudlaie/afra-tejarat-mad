@@ -494,20 +494,24 @@
       "https://www.reuters.com/business/retail-consumer/us-talks-with-glencore-first-quantum-build-copper-smelter-ft-reports-2026-12-08/",
       "refractories",
       "بازار فلزات",
-      "Metals"
+      "Metals",
+      "گفت‌وگو با گلنکور و فرست کوانتوم بر سر احداث واحد ذوب در آلاباما جریان دارد.",
+      "Discussions with Glencore and First Quantum concern a proposed smelter in Alabama."
     ],
     [
       "2026-12-07",
       "۱۶ آذر ۱۴۰۵",
       "7 Dec 2026",
-      "صدمین تعمیر دستگاه حفاری اپیراک در نامیبیا",
+      "صدمین تعمیر دریل سنگ در کارگاه اپیراک نامیبیا",
       "Epiroc Namibia completes its 100th rock drill repair",
       "اینترنشنال ماینینگ",
       "International Mining",
       "https://im-mining.com/2026/12/07/epiroc-namibia-marks-100th-rock-drill-repair-milestone/",
-      "drilling-rig",
+      "catalogue-corebits",
       "تجهیزات",
-      "Equipment"
+      "Equipment",
+      "این تعمیر در کارگاه ویندهوک انجام شد؛ مرکزی که اپیراک برای خدمات محلی ایجاد کرده است.",
+      "The repair was completed at Epiroc’s local service workshop in Windhoek."
     ],
     [
       "2026-12-07",
@@ -520,13 +524,15 @@
       "https://www.reuters.com/business/environment/chile-orders-new-water-measures-anglo-americans-los-bronces-mine-2026-12-07/",
       "industrial-piping",
       "آب و محیط‌زیست",
-      "Water & environment"
+      "Water & environment",
+      "موضوع خبر، الزامات مدیریت آب برای معدن لوس برونسس است.",
+      "The report concerns water-management requirements at the Los Bronces mine."
     ],
     [
       "2026-12-07",
       "۱۶ آذر ۱۴۰۵",
       "7 Dec 2026",
-      "گسترش حقوق سطحی پروژهٔ بازیابی باطلهٔ تک‌هیوز",
+      "گسترش محدودهٔ پروژهٔ بازیابی باطلهٔ تک‌هیوز",
       "Fulcrum expands surface rights at Teck-Hughes",
       "گلوبال ماینینگ ریویو",
       "Global Mining Review",
@@ -585,7 +591,9 @@
       "https://www.metso.com/corporate/media/news/2026/12/metso-to-expand-its-pumps-business-with-two-acquisitions-in-china/",
       "pipes",
       "پمپ و فرآوری",
-      "Pumps & processing"
+      "Pumps & processing",
+      "متسو برای خرید عملیات و دارایی‌های کلیدی دو شرکت فعال در پمپ‌های دوغاب در استان هِبِی توافق کرده است.",
+      "Metso has agreed to buy the operations and key assets of two slurry-pump businesses in Hebei."
     ],
     [
       "2026-11-30",
@@ -597,8 +605,8 @@
       "Tasnim, citing the industry minister",
       "https://www.tasnimnews.ir/fa/news/1405/09/09/3761688/%D8%A7%D8%A8%D9%84%D8%A7%D8%BA-%D8%B3%D9%86%D8%AF-%D8%B1%D8%A7%D9%87%D8%A8%D8%B1%D8%AF%DB%8C-%DA%A9%D8%A7%D8%B1%D8%A8%D8%B1%D8%AF-%D9%87%D9%88%D8%B4-%D9%85%D8%B5%D9%86%D9%88%D8%B9%DB%8C-%D8%AF%D8%B1-%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D8%B5%D9%85%D8%AA-%D8%A8%D8%A7-14-%D9%BE%D8%B1%D9%88%DA%98%D9%87-%D9%BE%DB%8C%D8%B4%D8%B1%D8%A7%D9%86",
       "components",
-      "بایگانی",
-      "Archive"
+      "فناوری و سیاست‌گذاری",
+      "Technology & policy"
     ],
     [
       "2026-11-19",
@@ -610,8 +618,8 @@
       "Donya-e Eqtesad, citing the ministry",
       "https://www.magiran.com/article/4717295",
       "refractories",
-      "بایگانی",
-      "Archive"
+      "سرمایه‌گذاری",
+      "Investment"
     ],
     [
       "2026-11-07",
@@ -623,8 +631,38 @@
       "Tasnim, citing the provincial ministry office",
       "https://www.tasnimnews.ir/fa/news/1405/08/16/3742400/%D9%86%D8%AE%D8%B3%D8%AA%DB%8C%D9%86-%D8%B3%D9%85%D9%BE%D9%88%D8%B2%DB%8C%D9%88%D9%85-%D8%A8%DB%8C%D9%86-%D8%A7%D9%84%D9%85%D9%84%D9%84%DB%8C-%D9%85%D8%B9%D8%AF%D9%86-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D8%B1%DA%AF%D8%B2%D8%A7%D8%B1-%D9%85%DB%8C-%D8%B4%D9%88%D8%AF",
       "catalogue-corebits",
-      "بایگانی",
-      "Archive"
+      "رویدادها",
+      "Events"
+    ],
+    [
+      "2026-12-03",
+      "۱۲ آذر ۱۴۰۵",
+      "3 Dec 2026",
+      "آغاز کار دامپتراک برقی لیبهر در معدن الیوانا",
+      "Liebherr battery-electric truck enters service at Eliwana",
+      "اطلاعیهٔ لیبهر",
+      "Liebherr press release",
+      "https://www.liebherr.com/en-int/n/liebherr-t-264-battery-electric-truck-enters-operational-deployment-302912-3935641",
+      "alternate-hero",
+      "ماشین‌آلات",
+      "Machinery",
+      "دامپتراک T 264 پس از آزمون‌های فنی، وارد عملیات معدن الیوانا در استرالیای غربی شد.",
+      "The T 264 entered operation at the Western Australian mine after testing."
+    ],
+    [
+      "2026-12-03",
+      "۱۲ آذر ۱۴۰۵",
+      "3 Dec 2026",
+      "توافق برای تأمین ناوگان معدن مس و طلای ترویلس در کبک",
+      "Fleet supply framework for Québec’s Troilus gold-copper project",
+      "اطلاعیهٔ ترویلس",
+      "Troilus press release",
+      "https://troilusmining.com/news-and-media/news-releases/troilus-hitachi-and-wajax-announce-mining-fleet-partnership-to-advance-qubec-gold-copper-project-toward-construction",
+      "hero-excavator",
+      "ماشین‌آلات",
+      "Machinery",
+      "ترویلس، هیتاچی و واجاک چارچوب تأمین و پشتیبانی بلندمدت ناوگان را اعلام کردند.",
+      "Troilus, Hitachi and Wajax announced a framework for fleet supply and long-term support."
     ]
   ]
 }
