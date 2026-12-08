@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
-import {renderSite,pages,routes,getLabels,safeAsset} from '../assets/site-render.mjs';
+import {renderSite,pages,routes,getLabels,safeAsset,d65Reference} from '../assets/site-render.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const data=JSON.parse(fs.readFileSync(path.join(root,'content/site.json'),'utf8'));
@@ -73,7 +73,7 @@ function checkPage(lang,page,category=''){
  for(const tag of html.match(/<img\b[^>]*>/g)||[]){
   const a=attributes(tag);counts.images++;
   ok('alt'in a,current.href+': image missing alt');
-  ok(Boolean(a.alt?.trim()),current.href+': image has empty alt');
+  ok(Boolean(a.alt?.trim())||a.role==='presentation',current.href+': image has empty alt without presentation role');
   const u=new URL(a.src,current);
   ok(u.origin===new URL(origin).origin,current.href+': hotlinked image '+a.src);
   ok(fs.existsSync(fileFor(u)),current.href+': image missing '+a.src);
@@ -139,7 +139,7 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
  const document={body:{dataset:{page:'quote',root:'../'}},documentElement:{lang},getElementById:node,
   querySelector:s=>s==='meta[name=description]'?meta:null,querySelectorAll:()=>[],addEventListener:()=>{},createElement:()=>({click(){}})};
  const localStorage={getItem(k){if(storageBlocked)throw Error('Storage blocked');return saved.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('Storage blocked');saved.set(k,v);},removeItem(k){if(storageBlocked)throw Error('Storage blocked');saved.delete(k);}};
- const context={renderSite,getLabels,routes,document,localStorage,location:{search:'?category=mining',replace:()=>{}},
+ const context={renderSite,getLabels,routes,d65Reference,document,localStorage,location:{search:'?category=mining',replace:()=>{}},
   fetch:async p=>({ok:true,json:async()=>p.includes('photo-credits')?{photos:credits}:structuredClone(data)}),
   FormData:class{constructor(){this.entries=keys.map(k=>[k,fields[k].value]);}[Symbol.iterator](){return this.entries[Symbol.iterator]();}},
   URL,URLSearchParams,Blob,console,matchMedia:()=>({matches:true}),setTimeout:()=>{},navigator:{clipboard:{writeText:async text=>{events.set('copied',text);}}}};

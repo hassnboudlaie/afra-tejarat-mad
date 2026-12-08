@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-editorial5';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=20261208-refine6';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -46,7 +46,7 @@ if(gallery){
  }
  function synchronize(){
   clearInterval(timer);
-  pause.innerHTML=playing?'<span aria-hidden="true">⏸</span>':'<span aria-hidden="true">▶</span>';
+  pause.dataset.playing=String(playing);
   pause.setAttribute('aria-label',playing?(local?'توقف نمایش خودکار':'Pause automatic rotation'):(local?'شروع نمایش خودکار':'Start automatic rotation'));
   box.setAttribute('aria-live',playing?'off':'polite');
   if(playing&&!hovering&&!document.hidden)timer=setInterval(()=>show(index+1),7000);
@@ -79,9 +79,10 @@ if(newsList&&newsList.children.length>1){
  let enabled=!motion.matches,hover=false,id;
  ctrl.hidden=false;
  function advance(){newsList.append(newsList.firstElementChild);}
+ function retreat(){newsList.prepend(newsList.lastElementChild);}
  function sync(){
-  clearInterval(id); pause.innerHTML=enabled?'<span aria-hidden="true">⏸</span>':'<span aria-hidden="true">▶</span>';
-  pause.setAttribute('aria-label',enabled?(local?'مکث فهرست اخبار':'Pause news rotation'):(local?'ادامهٔ حرکت اخبار':'Resume news rotation'));
+  clearInterval(id); pause.dataset.playing=String(enabled);
+  pause.setAttribute('aria-label',enabled?(local?'توقف نمایش خودکار اخبار':'Pause news rotation'):(local?'پخش خودکار اخبار':'Play news rotation'));
   if(enabled&&!hover&&!document.hidden)id=setInterval(advance,8500);
  }
  function stop(){if(enabled){enabled=false;sync();}}
@@ -93,27 +94,114 @@ if(newsList&&newsList.children.length>1){
  area.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;sync();}});
  pause.addEventListener('click',e=>{enabled=!(e.detail>0&&wasEnabled!==undefined?wasEnabled:enabled);wasEnabled=undefined;sync();});
  area.querySelector('[data-news-next]').addEventListener('click',()=>{stop();advance();});
+ area.querySelector('[data-news-prev]').addEventListener('click',()=>{stop();retreat();});
  motion.addEventListener?.('change',()=>{if(motion.matches)stop();});
  document.addEventListener('visibilitychange',sync);sync();
 }
+const matchesQuery=(value,term)=>{
+ const text=normalizeSearch(value);
+ return term.split(/\s+/).every(word=>text.includes(word));
+};
+
+if(page==='news'){
+ const filters=document.querySelector('[data-news-filters]');
+ const stories=[...document.querySelectorAll('[data-news-topic]')];
+ const status=document.querySelector('[data-news-status]');
+ const search=filters.querySelector('#news-search');
+ const topic=filters.querySelector('#news-topic');
+ const month=filters.querySelector('#news-month');
+ filters.hidden=false;
+ status.hidden=false;
+ const update=()=>{
+  const term=normalizeSearch(search.value);
+  let count=0;
+  for(const story of stories){
+   const topicMatches=!topic.value||story.dataset.newsTopic===topic.value;
+   const monthMatches=!month.value||story.dataset.newsMonth===month.value;
+   story.hidden=!(topicMatches&&monthMatches&&matchesQuery(story.dataset.newsText,term));
+   if(!story.hidden)count++;
+  }
+  const number=new Intl.NumberFormat(lang).format(count);
+  status.textContent=lang==='fa'?(count?`${number} خبر`:'خبری مطابق فیلترها پیدا نشد.'):(count?`${number} ${count===1?'story':'stories'}`:'No stories match these filters.');
+ };
+ filters.addEventListener('input',update);
+ filters.addEventListener('submit',e=>e.preventDefault());
+ filters.addEventListener('reset',()=>setTimeout(update,0));
+ update();
+}
 if(page==='products'){
- const search=document.getElementById('category-search'),clear=document.getElementById('clear-search'),cards=[...document.querySelectorAll('.product-card')],empty=document.getElementById('no-results'),status=document.getElementById('search-status');
- const normalize=s=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').toLocaleLowerCase().trim();
- const filter=()=>{const term=normalize(search.value);let count=0;for(const c of cards){c.hidden=!normalize(c.dataset.search).includes(term);if(!c.hidden)count++;}clear.hidden=!term;empty.hidden=count!==0;status.textContent=lang==='en'?`${count} categories shown`:`${count} حوزه نمایش داده می‌شود`;};
- search.addEventListener('input',filter);clear.addEventListener('click',()=>{search.value='';filter();search.focus();});
+ const search=document.getElementById('category-search');
+ const clear=document.getElementById('clear-search');
+ const empty=document.getElementById('no-results');
+ const status=document.getElementById('search-status');
+ const cards=[...document.querySelectorAll('.product-card')];
+ const reference=document.querySelector('[data-reference-result]');
+ const filter=()=>{
+  const term=normalizeSearch(search.value);
+  let count=0;
+  for(const card of cards){
+   card.hidden=!matchesQuery(card.dataset.search,term);
+   if(!card.hidden)count++;
+  }
+  if(reference)reference.hidden=!matchesQuery(reference.dataset.search,term);
+  const hasReference=reference&&!reference.hidden;
+  clear.hidden=!term;
+  empty.hidden=Boolean(count||hasReference);
+  const number=new Intl.NumberFormat(lang).format(count);
+  const referenceStatus=hasReference?(lang==='en'?' and one part reference':' و یک مرجع قطعه'):'';
+  status.textContent=lang==='en'?`${number} categor${count===1?'y':'ies'}${referenceStatus}`:`${number} حوزه${referenceStatus}`;
+ };
+ search.addEventListener('input',filter);
+ clear.addEventListener('click',()=>{search.value='';filter();search.focus();});
+ if(query.has('q'))search.value=query.get('q');
+ filter();
+}
+if(page==='contact'){
+ const form=document.getElementById('af-contact-form');
+ document.querySelector('.af-contact-fallback').hidden=true;
+ form.hidden=false;
+ const requiredKeys=['name','subject','message'];
+ const check=key=>{
+  const field=form.elements.namedItem(key);
+  field.setCustomValidity(field.value.trim()?'':l.valid);
+ };
+ for(const key of requiredKeys)form.elements.namedItem(key).addEventListener('input',()=>check(key));
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+  requiredKeys.forEach(check);
+  if(!form.reportValidity())return;
+  const fields=Object.fromEntries(new FormData(form));
+  const local=lang==='fa';
+  const lines=[
+   `${l.name}: ${fields.name.trim()}`,
+   `${l.contactEmail}: ${fields.email}`,
+   ...(fields.phone.trim()?[`${local?'شماره تماس':'Phone'}: ${fields.phone.trim()}`]:[]),
+   '',fields.message.trim()
+  ];
+  location.href=`mailto:${site.company.email}?subject=${encodeURIComponent(fields.subject.trim())}&body=${encodeURIComponent(lines.join('\n'))}`;
+ });
 }
 if(page==='quote'){
  const form=document.getElementById('rfq-form'),review=document.getElementById('rfq-review'),summary=document.getElementById('rfq-summary'),status=document.getElementById('form-status');
  let text='';
  const keys=['name','company','email','category','item','part','qty','notes'];
- function getDraft(){try{return JSON.parse(storage.get('afra-rfq-draft')||'{}')}catch{return {}}}
- function persist(){const data=Object.fromEntries(keys.map(k=>[k,form.elements.namedItem(k).value]));storage.set('afra-rfq-draft',JSON.stringify(data));}
+ const reference=query.get('reference')===d65Reference.id?d65Reference:null;
+ const draftKey=reference?`afra-rfq-draft-${reference.id}`:'afra-rfq-draft';
+ function applyReference(){
+  if(!reference)return;
+  form.elements.namedItem('category').value=reference.category;
+  form.elements.namedItem('item').value=reference.title[lang];
+ }
+ function getDraft(){try{return JSON.parse(storage.get(draftKey)||'{}')}catch{return {}}}
+ function persist(){const data=Object.fromEntries(keys.map(k=>[k,form.elements.namedItem(k).value]));storage.set(draftKey,JSON.stringify(data));}
  const draft=getDraft();for(const k of keys)if(typeof draft[k]==='string')form.elements.namedItem(k).value=draft[k];
  const restored=keys.some(k=>typeof draft[k]==='string'&&draft[k].trim());
  if(restored)status.textContent=lang==='en'?
   'Your previous draft was restored on this device. Nothing has been submitted.':
   'پیش‌نویس قبلی از همین دستگاه بازیابی شد؛ هنوز درخواستی ارسال نشده است.';
- const cat=query.get('category');if(site.categories.some(x=>x.id===cat))form.elements.namedItem('category').value=cat;
+ const cat=query.get('category');
+ if(reference&&!restored)applyReference();
+ if(!reference&&site.categories.some(x=>x.id===cat))form.elements.namedItem('category').value=cat;
  form.addEventListener('input',persist);form.addEventListener('change',persist);
  form.addEventListener('submit',e=>{
   e.preventDefault();for(const k of ['name','company','item','qty']){const field=form.elements.namedItem(k);field.value=field.value.trim();field.setCustomValidity(field.value?'':l.valid);}
@@ -127,7 +215,7 @@ if(page==='quote'){
  });
  for(const k of ['name','company','item','qty'])form.elements.namedItem(k).addEventListener('input',()=>form.elements.namedItem(k).setCustomValidity(''));
  document.getElementById('edit-rfq').addEventListener('click',()=>{review.hidden=true;form.hidden=false;form.elements.namedItem('name').focus();});
- document.getElementById('clear-draft').addEventListener('click',()=>{form.reset();storage.remove('afra-rfq-draft');status.textContent=l.draftCleared;});
+ document.getElementById('clear-draft').addEventListener('click',()=>{form.reset();applyReference();storage.remove(draftKey);status.textContent=l.draftCleared;});
  document.getElementById('copy-rfq').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);document.getElementById('copy-status').textContent=l.copied;}catch{document.getElementById('copy-status').textContent=l.copyFailed;}});
  document.getElementById('download-rfq').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Afra-RFQ-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
 }
