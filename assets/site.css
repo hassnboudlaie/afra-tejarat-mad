@@ -513,3 +513,20 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
   .af-gallery [data-gallery-action], .af-news-controls button { min-inline-size: 52px; min-block-size: 52px }
   .main-nav a { min-block-size: 58px }
 }
+
+/* Mobile quick navigation. */
+.afra-dock{display:none}
+@media (max-width:850px), (max-width:1024px) and (pointer:coarse) and (hover:none){
+ html{scroll-padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+ .site-footer{padding-block-end:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+ .afra-dock{position:fixed;z-index:35;inset-inline:0;inset-block-end:calc(10px + env(safe-area-inset-bottom,0px));margin-inline:auto;width:min(34rem,calc(100% - 20px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;box-sizing:border-box;padding:4px;border:1px solid #d6dddb;border-radius:32px;background:#fff;box-shadow:0 6px 26px #092c3e30;color:#18323c}
+ .afra-dock .afra-dock-link{min-inline-size:0;min-block-size:52px;padding:4px 1px;display:grid;align-content:center;justify-items:center;gap:3px;border-radius:26px;font-size:clamp(.72rem,3.8vw,.9rem);line-height:1.2;font-weight:750;color:#18323c;text-decoration:none;text-align:center;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+ .afra-dock-link svg{display:block;max-inline-size:100%}
+ .afra-dock .afra-dock-quote{color:#684007}
+ .afra-dock .afra-dock-link[aria-current]{background:#e8efee;color:#092c3e}
+ .afra-dock .afra-dock-quote[aria-current]{background:#f5e8cb;color:#573506}
+ .afra-dock-link:focus-visible{outline:2px solid #80571b;outline-offset:-2px}
+}
+@media (max-width:850px) and (max-height:420px) and (orientation:landscape){
+ .afra-dock{max-width:28rem}
+}
