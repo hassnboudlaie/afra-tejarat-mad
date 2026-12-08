@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-gallery2';
+import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-gallery3';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -65,6 +65,30 @@ if(gallery){
  motion.addEventListener?.('change',()=>{if(motion.matches)stop();});
  document.addEventListener('visibilitychange',synchronize);
  synchronize();
+}
+const newsList=document.querySelector('[data-news-list]');
+if(newsList&&newsList.children.length>1){
+ const area=newsList.closest('.af-news'), ctrl=area.querySelector('[data-news-controls]'), pause=area.querySelector('[data-news-pause]');
+ const local=lang==='fa', motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let enabled=!motion.matches,hover=false,id;
+ ctrl.hidden=false;
+ function advance(){newsList.append(newsList.firstElementChild);}
+ function sync(){
+  clearInterval(id); pause.textContent=enabled?(local?'مکث':'Pause'):(local?'پخش':'Play');
+  pause.setAttribute('aria-label',enabled?(local?'مکث فهرست اخبار':'Pause news rotation'):(local?'ادامهٔ حرکت اخبار':'Resume news rotation'));
+  if(enabled&&!hover&&!document.hidden)id=setInterval(advance,8500);
+ }
+ function stop(){if(enabled){enabled=false;sync();}}
+ let wasEnabled;
+ pause.addEventListener('pointerdown',()=>{wasEnabled=enabled;});
+ pause.addEventListener('pointercancel',()=>{wasEnabled=undefined;});
+ area.addEventListener('focusin',stop);
+ area.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync();}});
+ area.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;sync();}});
+ pause.addEventListener('click',e=>{enabled=!(e.detail>0&&wasEnabled!==undefined?wasEnabled:enabled);wasEnabled=undefined;sync();});
+ area.querySelector('[data-news-next]').addEventListener('click',()=>{stop();advance();});
+ motion.addEventListener?.('change',()=>{if(motion.matches)stop();});
+ document.addEventListener('visibilitychange',sync);sync();
 }
 if(page==='products'){
  const search=document.getElementById('category-search'),clear=document.getElementById('clear-search'),cards=[...document.querySelectorAll('.product-card')],empty=document.getElementById('no-results'),status=document.getElementById('search-status');

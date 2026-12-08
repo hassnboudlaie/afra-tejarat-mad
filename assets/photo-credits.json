@@ -239,6 +239,15 @@
       ],
       "verified_on": "2026-10-20",
       "representation_note": "Illustrative industry photography. Does not imply a manufacturer affiliation, project ownership or stocked inventory."
+    },
+    {
+      "file": "assets/photos/catalogue-corebits.webp",
+      "title": "Core drill bits",
+      "author": "Mike wai",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlas_Copco_core_bits.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Resized and converted to WebP; display may crop."
     }
   ],
   "license_verification": "Source pages checked with public web retrieval on 2026-10-20. PxHere sources publish their photos as CC0 and permit commercial use. Wikimedia drilling-rig source licenses that image as CC BY 4.0; alternate-hero is CC BY-SA 4.0.",
