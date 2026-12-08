@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-industrial3';
+import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-editorial5';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -46,7 +46,7 @@ if(gallery){
  }
  function synchronize(){
   clearInterval(timer);
-  pause.textContent=playing?(local?'مکث':'Pause'):(local?'پخش':'Play');
+  pause.innerHTML=playing?'<span aria-hidden="true">⏸</span>':'<span aria-hidden="true">▶</span>';
   pause.setAttribute('aria-label',playing?(local?'توقف نمایش خودکار':'Pause automatic rotation'):(local?'شروع نمایش خودکار':'Start automatic rotation'));
   box.setAttribute('aria-live',playing?'off':'polite');
   if(playing&&!hovering&&!document.hidden)timer=setInterval(()=>show(index+1),7000);
@@ -80,7 +80,7 @@ if(newsList&&newsList.children.length>1){
  ctrl.hidden=false;
  function advance(){newsList.append(newsList.firstElementChild);}
  function sync(){
-  clearInterval(id); pause.textContent=enabled?(local?'مکث':'Pause'):(local?'پخش':'Play');
+  clearInterval(id); pause.innerHTML=enabled?'<span aria-hidden="true">⏸</span>':'<span aria-hidden="true">▶</span>';
   pause.setAttribute('aria-label',enabled?(local?'مکث فهرست اخبار':'Pause news rotation'):(local?'ادامهٔ حرکت اخبار':'Resume news rotation'));
   if(enabled&&!hover&&!document.hidden)id=setInterval(advance,8500);
  }
