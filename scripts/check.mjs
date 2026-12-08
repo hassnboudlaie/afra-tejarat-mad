@@ -136,7 +136,7 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
  form.reportValidity=()=>keys.every(k=>!fields[k].error)&&['name','company','email','category','item','qty'].every(k=>fields[k].value);
  form.reset=()=>{for(const f of Object.values(fields))f.value='';};
  const meta={content:''};
- const document={body:{dataset:{page:'quote',root:'../'}},documentElement:{lang},getElementById:node,
+ const document={body:{dataset:{page:'quote',root:'../'}},documentElement:{lang,dataset:{}},getElementById:node,
   querySelector:s=>s==='meta[name=description]'?meta:null,querySelectorAll:()=>[],addEventListener:()=>{},createElement:()=>({click(){}})};
  const localStorage={getItem(k){if(storageBlocked)throw Error('Storage blocked');return saved.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('Storage blocked');saved.set(k,v);},removeItem(k){if(storageBlocked)throw Error('Storage blocked');saved.delete(k);}};
  const context={renderSite,getLabels,routes,d65Reference,document,localStorage,location:{search:'?category=mining',replace:()=>{}},
