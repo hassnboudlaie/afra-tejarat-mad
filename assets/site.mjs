@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-brand1';
+import {renderSite,getLabels,routes} from './site-render.mjs?v=20261208-gallery2';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -32,6 +32,40 @@ menuButton?.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuButton?.getAttribute('aria-expanded')==='true'){setMenu(false);menuButton.focus();}});
 document.addEventListener('click',e=>{if(menuButton?.getAttribute('aria-expanded')==='true'&&!nav.contains(e.target)&&!menuButton.contains(e.target))setMenu(false);});
 document.querySelector('[data-language-switch]')?.addEventListener('click',e=>{storage.set('afra-language',lang==='fa'?'en':'fa');const q=new URLSearchParams(location.search);q.delete('lang');if(q.size)e.currentTarget.search=q.toString();});
+const gallery=document.querySelector('[data-gallery]');
+if(gallery){
+ const box=gallery.querySelector('[data-gallery-slides]'), slides=[...gallery.querySelectorAll('[data-gallery-slide]')];
+ const pause=gallery.querySelector('[data-gallery-action="pause"]'), counter=gallery.querySelector('[data-gallery-count]');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const local=lang==='fa'; let index=0, playing=!motion.matches, hovering=false, timer;
+ pause.hidden=false; gallery.querySelector('[data-gallery-controls]').hidden=false;
+ function show(next){
+  index=(next+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{slide.hidden=i!==index;});
+  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ }
+ function synchronize(){
+  clearInterval(timer);
+  pause.textContent=playing?(local?'مکث':'Pause'):(local?'پخش':'Play');
+  pause.setAttribute('aria-label',playing?(local?'توقف نمایش خودکار':'Pause automatic rotation'):(local?'شروع نمایش خودکار':'Start automatic rotation'));
+  box.setAttribute('aria-live',playing?'off':'polite');
+  if(playing&&!hovering&&!document.hidden)timer=setInterval(()=>show(index+1),7000);
+ }
+ function stop(){if(playing){playing=false;synchronize();}}
+ // Remember playback state on press, before the button can receive focus.
+ let wasPlaying;
+ pause.addEventListener('pointerdown',()=>{wasPlaying=playing;});
+ pause.addEventListener('pointercancel',()=>{wasPlaying=undefined;});
+ gallery.addEventListener('focusin',stop);
+ gallery.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;synchronize();}});
+ gallery.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;synchronize();}});
+ pause.addEventListener('click',e=>{playing=!(e.detail>0&&wasPlaying!==undefined?wasPlaying:playing);wasPlaying=undefined;synchronize();});
+ gallery.querySelector('[data-gallery-action="prev"]').addEventListener('click',()=>{stop();show(index-1);});
+ gallery.querySelector('[data-gallery-action="next"]').addEventListener('click',()=>{stop();show(index+1);});
+ motion.addEventListener?.('change',()=>{if(motion.matches)stop();});
+ document.addEventListener('visibilitychange',synchronize);
+ synchronize();
+}
 if(page==='products'){
  const search=document.getElementById('category-search'),clear=document.getElementById('clear-search'),cards=[...document.querySelectorAll('.product-card')],empty=document.getElementById('no-results'),status=document.getElementById('search-status');
  const normalize=s=>s.normalize('NFKC').replace(/[يى]/g,'ی').replace(/ك/g,'ک').toLocaleLowerCase().trim();

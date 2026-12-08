@@ -101,3 +101,26 @@ html[dir=rtl] .af-sector-arrow .icon{transform:rotate(180deg)}
  body[data-page="process"] .timeline>li>div{min-inline-size:0}
  body[data-page="process"] .timeline p{font-size:1rem;line-height:1.75}
 }
+
+/* Editorial industry gallery. The photograph never sits behind body text. */
+.af-intro-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}
+.af-gallery{min-width:0;background:#fff;border:1px solid var(--line);border-block-start:3px solid #b98c45;box-shadow:0 12px 32px #241c1212}
+.af-gallery [hidden]{display:none!important}
+.af-gallery-top,.af-gallery-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;padding:2px 12px}
+.af-gallery-top h2{color:var(--ink);font-size:.87rem;font-weight:800;margin:0}
+.af-gallery-slides figure{margin:0}
+.af-gallery-slides img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center;background:#272626}
+.af-gallery-slides figcaption{font-size:.96rem;font-weight:750;color:var(--ink);padding:9px 12px 0}
+.af-gallery-bottom a{display:inline-flex;align-items:center;min-height:44px;font-size:.81rem;color:#615341;text-underline-offset:3px}
+.af-gallery-actions{display:flex;align-items:center;gap:5px;font-size:.75rem;color:#615341}
+.af-gallery button{cursor:pointer;min-height:44px;min-width:44px;background:transparent;color:var(--ink);border:0;font:inherit;font-weight:750}
+.af-gallery-pause{font-size:.8rem!important}
+.af-gallery-actions button{font-size:1.13rem}
+.af-gallery button:hover{background:#f6f0e2}
+.af-gallery button:focus-visible{outline-offset:-3px!important}
+@media(min-width:701px) and (max-width:980px){.af-intro-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){
+ .af-intro-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .af-gallery-top,.af-gallery-bottom{padding-inline:10px}
+ .af-gallery-slides img{aspect-ratio:2/1}
+}
