@@ -541,12 +541,12 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
  .header-inner .brand img{max-inline-size:100%;height:auto}
  .header-actions{gap:6px;flex-shrink:0}
  main,.site-footer{overflow-wrap:anywhere}
- main p:not(.eyebrow),main li,.site-footer p{font-size:clamp(21px,4vw,25px);line-height:1.55}
+ main p:not(.eyebrow),main li,.site-footer p,main .af-intro-copy > p:not(.eyebrow),main .af-quote-head p,main .af-contact-head p,main .page-hero p,main .af-news-head p{font-size:clamp(21px,4vw,25px);line-height:1.55}
  .afra-dock .afra-dock-link{font-size:clamp(14px,4vw,17px)}
  main :is(small,figcaption,.caption,.eyebrow,.af-gallery-credits,.af-gallery-actions span,.af-market-code,.af-reference-result small,.af-news-credits,.af-story-meta > span,.af-story-title,.af-catalog-index a,.text-link,label,.form-required,.form-notice,.form-status),.site-footer a,.footer-bottom{font-size:20px;line-height:1.45}
  main .af-news-list .af-story-meta time,main .af-story-source{font-size:20px!important}
  main .af-news-preview .af-news-list > li:first-child .af-story-title{font-size:25px}
- main :is(input,textarea,select){font-size:21px}
+ main :is(input,textarea,select),.rfq-box :is(input,textarea,select),.af-contact-form-panel :is(input,textarea,select){font-size:21px}
  .af-gallery-credits,.af-story-source{white-space:normal;overflow-wrap:anywhere}
 }
 @media (max-width:480px){
