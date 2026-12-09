@@ -611,8 +611,8 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
 
 /* Large floating dock: five evenly spaced, generous touch targets. */
 @media(max-width:850px),(max-width:1024px) and (pointer:coarse) and (hover:none){
- html{scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
- .site-footer{padding-block-end:calc(110px + env(safe-area-inset-bottom,0px))}
+ html{scroll-padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+ .site-footer{padding-block-end:calc(132px + env(safe-area-inset-bottom,0px))}
  .afra-dock{width:min(640px,calc(100% - 12px));max-width:none;padding:6px;gap:2px;border-radius:38px}
  .afra-dock .afra-dock-link{min-height:70px;font-size:clamp(15px,4.2vw,19px);font-weight:800;line-height:1.25;gap:5px;padding:5px 1px}
  .afra-dock-link svg{width:32px;height:32px}
