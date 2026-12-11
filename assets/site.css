@@ -621,3 +621,8 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
  .afra-dock .afra-dock-link{min-height:58px}
  .afra-dock-link svg{width:28px;height:28px}
 }
+
+.af-contact-shortcuts{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:18px}
+.af-contact-shortcuts .button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.af-contact-shortcuts .button:focus-visible{outline:3px solid #b3651f;outline-offset:3px}
+@media(max-width:700px){.af-contact-shortcuts{display:grid;grid-template-columns:1fr;gap:9px}.af-contact-shortcuts .button{width:100%;text-align:center}}
