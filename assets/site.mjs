@@ -1,10 +1,7 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=20261211-contact1';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=20261211-no-text-toggle';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
-const setReadingScale=large=>{document.documentElement.dataset.readingScale=large?'3':'1';document.querySelector('[data-text-scale]')?.setAttribute('aria-pressed',String(large));};
-setReadingScale(storage.get('afra-reading-scale')==='3');
-document.addEventListener('click',e=>{if(e.target.closest('[data-text-scale]')){const large=document.documentElement.dataset.readingScale!=='3';storage.set('afra-reading-scale',large?'3':'1');setReadingScale(large);}});
 const requestedLang=query.get('lang');
 if(requestedLang&&['fa','en'].includes(requestedLang)&&requestedLang!==lang){query.delete('lang');const q=query.toString();location.replace(root+(requestedLang==='en'?'en/':'')+routes[page]+(q?'?'+q:''));}
 storage.set('afra-language',lang);
@@ -24,7 +21,6 @@ try{
  document.getElementById('site').innerHTML=result.html;
  document.title=result.title; document.querySelector('meta[name=description]').content=result.description;
 }catch(e){console.warn('Using the pre-rendered website.',e.message);site=JSON.parse(document.getElementById('site-fallback').textContent);}
-setReadingScale(storage.get('afra-reading-scale')==='3');
 const menuButton=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
 function setMenu(open){nav.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?l.close:l.menu);}
 menuButton?.addEventListener('click',e=>{
