@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=20261211-no-text-toggle';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=20261214-rfq-cx';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -203,19 +203,26 @@ if(page==='quote'){
  if(reference&&!restored)applyReference();
  if(!reference&&site.categories.some(x=>x.id===cat))form.elements.namedItem('category').value=cat;
  form.addEventListener('input',persist);form.addEventListener('change',persist);
+ const extra=document.getElementById('rfq-extra');
+ if(draft.email||draft.notes)extra.open=true;
+ form.addEventListener('invalid',e=>{if(e.target.name==='email')extra.open=true;},true);
  form.addEventListener('submit',e=>{
-  e.preventDefault();for(const k of ['name','company','item','qty']){const field=form.elements.namedItem(k);field.value=field.value.trim();field.setCustomValidity(field.value?'':l.valid);}
+  e.preventDefault();for(const k of ['name','company','qty']){const field=form.elements.namedItem(k);field.value=field.value.trim();field.setCustomValidity(field.value?'':l.valid);}
+  const item=form.elements.namedItem('item'),part=form.elements.namedItem('part');
+  item.value=item.value.trim();part.value=part.value.trim();
+  item.setCustomValidity(item.value||part.value?'':lang==='fa'?'نام کالا یا شمارهٔ فنی را وارد کنید.':'Enter the item name or part number.');
   if(!form.reportValidity())return;
   persist();const f=Object.fromEntries(new FormData(form));const c=site.categories.find(x=>x.id===f.category);
-  text=[l.quoteSubject,'',`${l.name}: ${f.name}`,`${l.company}: ${f.company}`,`${l.contactEmail}: ${f.email}`,`${l.category}: ${c?.title[lang]||f.category}`,`${l.item}: ${f.item}`,`${l.part}: ${f.part||'—'}`,`${l.qty}: ${f.qty}`,`${l.notes}: ${f.notes||'—'}`].join('\n');
+  text=[l.quoteSubject,'',`${l.name}: ${f.name}`,`${l.company}: ${f.company}`,...(f.email.trim()?[`${l.contactEmail}: ${f.email.trim()}`]:[]),`${l.category}: ${c?.title[lang]||f.category}`,...(f.item?[`${l.item}: ${f.item}`]:[]),`${l.part}: ${f.part||'—'}`,`${l.qty}: ${f.qty}`,`${l.notes}: ${f.notes||'—'}`].join('\n');
   summary.textContent=text;
   const wa=document.getElementById('send-whatsapp');wa.href=`https://wa.me/${site.company.whatsapp}?text=${encodeURIComponent(text)}`;
-  document.getElementById('send-email').href=`mailto:${site.company.email}?subject=${encodeURIComponent(l.quoteSubject+' — '+f.item)}&body=${encodeURIComponent(text)}`;
+  document.getElementById('send-email').href=`mailto:${site.company.email}?subject=${encodeURIComponent(l.quoteSubject+' — '+(f.item||f.part))}&body=${encodeURIComponent(text)}`;
   form.hidden=true;review.hidden=false;review.focus();review.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  });
- for(const k of ['name','company','item','qty'])form.elements.namedItem(k).addEventListener('input',()=>form.elements.namedItem(k).setCustomValidity(''));
- document.getElementById('edit-rfq').addEventListener('click',()=>{review.hidden=true;form.hidden=false;form.elements.namedItem('name').focus();});
- document.getElementById('clear-draft').addEventListener('click',()=>{form.reset();applyReference();storage.remove(draftKey);status.textContent=l.draftCleared;});
+ for(const k of ['name','company','item','part','qty'])form.elements.namedItem(k).addEventListener('input',()=>form.elements.namedItem(k==='part'?'item':k).setCustomValidity(''));
+ document.getElementById('rfq-preview').disabled=false;
+ document.getElementById('edit-rfq').addEventListener('click',()=>{review.hidden=true;form.hidden=false;form.elements.namedItem('category').focus();});
+ document.getElementById('clear-draft').addEventListener('click',()=>{form.reset();for(const k of keys)form.elements.namedItem(k).setCustomValidity('');applyReference();if(!reference&&site.categories.some(x=>x.id===cat))form.elements.namedItem('category').value=cat;extra.open=false;storage.remove(draftKey);status.textContent=l.draftCleared;});
  document.getElementById('copy-rfq').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);document.getElementById('copy-status').textContent=l.copied;}catch{document.getElementById('copy-status').textContent=l.copyFailed;}});
  document.getElementById('download-rfq').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Afra-RFQ-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
 }

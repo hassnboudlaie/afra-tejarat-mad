@@ -133,7 +133,7 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
  const keys=['name','company','email','category','item','part','qty','notes'];
  const fields=Object.fromEntries(keys.map(k=>[k,{value:'',error:'',listeners:new Map(),setCustomValidity(message){this.error=message;},addEventListener(type,fn){this.listeners.set(type,fn);},focus(){this.focused=true;}}]));
  form.elements={item(){throw Error('Named item collided with collection.item()');},namedItem:k=>fields[k]};
- form.reportValidity=()=>keys.every(k=>!fields[k].error)&&['name','company','email','category','item','qty'].every(k=>fields[k].value);
+ form.reportValidity=()=>keys.every(k=>!fields[k].error)&&['name','company','category','qty'].every(k=>fields[k].value);
  form.reset=()=>{for(const f of Object.values(fields))f.value='';};
  const meta={content:''};
  const document={body:{dataset:{page:'quote',root:'../'}},documentElement:{lang,dataset:{}},getElementById:node,
@@ -163,15 +163,21 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
  await node('copy-rfq').listeners.get('click')();
  ok(events.get('copied')===message,lang+': copy handler did not copy exact RFQ');
  node('edit-rfq').listeners.get('click')();
- ok(!form.hidden&&review.hidden&&fields.name.focused,lang+': RFQ edit did not return to form');
+ ok(!form.hidden&&review.hidden&&fields.category.focused,lang+': RFQ edit did not return to form');
  node('clear-draft').listeners.get('click')();
  ok(!saved.has('afra-rfq-draft')||storageBlocked,lang+': clear draft retained stored personal data');
  ok(node('form-status').textContent===l.draftCleared,lang+': draft status untranslated');
  fields.item.value='   ';fields.company.value='QA';fields.name.value='QA';fields.email.value='qa@example.com';fields.qty.value='7';fields.category.value='piping';
  await form.listeners.get('submit')({preventDefault(){}});
- ok(fields.item.error===l.valid,lang+': whitespace-only item did not trigger validation');
+ ok(Boolean(fields.item.error),lang+': whitespace-only item did not trigger validation');
  ok(!form.hidden&&review.hidden,lang+': invalid whitespace request opened review');
- counts.rfqLogicScenarios++;
+ fields.email.value='';fields.part.value='  DEMO-400  ';
+ fields.part.listeners.get('input')();
+ await form.listeners.get('submit')({preventDefault(){}});
+ const partMessage=node('rfq-summary').textContent;
+ ok(form.hidden&&!review.hidden&&partMessage.includes('DEMO-400')&&!partMessage.includes(l.contactEmail+':'),lang+': part-only RFQ without email failed');
+ ok(new URL(node('send-email').href).searchParams.get('subject').includes('DEMO-400'),lang+': part-only subject missing number');
+ counts.rfqLogicScenarios+=2;
 }
 await checkRfq('fa');
 await checkRfq('en','{broken-json');
