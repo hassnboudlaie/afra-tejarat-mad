@@ -133,7 +133,7 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
  const keys=['name','company','email','category','item','part','qty','notes','machine','serial','contact'];
  const fields=Object.fromEntries(keys.map(k=>[k,{value:'',error:'',listeners:new Map(),setCustomValidity(message){this.error=message;},addEventListener(type,fn){this.listeners.set(type,fn);},focus(){this.focused=true;}}]));
  form.elements={item(){throw Error('Named item collided with collection.item()');},namedItem:k=>fields[k]};
- form.reportValidity=()=>keys.every(k=>!fields[k].error)&&['name','company','category','qty'].every(k=>fields[k].value);
+ form.reportValidity=()=>keys.every(k=>!fields[k].error)&&['qty'].every(k=>fields[k].value);
  form.reset=()=>{for(const f of Object.values(fields))f.value='';};
  const meta={content:''};
  const document={body:{dataset:{page:'quote',root:'../'}},documentElement:{lang,dataset:{}},getElementById:node,
@@ -177,7 +177,11 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
  const partMessage=node('rfq-summary').textContent;
  ok(form.hidden&&!review.hidden&&partMessage.includes('DEMO-400')&&partMessage.includes('00000000000')&&!partMessage.includes(l.contactEmail+':'),lang+': part-only RFQ without email failed');
  ok(new URL(node('send-email').href).searchParams.get('subject').includes('DEMO-400'),lang+': part-only subject missing number');
- counts.rfqLogicScenarios+=2;
+ node('edit-rfq').listeners.get('click')();
+ fields.name.value='';fields.company.value='';fields.category.value='';fields.email.value='';fields.contact.value='qa@example.com';fields.part.value='QA-MINIMUM';fields.qty.value='2';
+ await form.listeners.get('submit')({preventDefault(){}});
+ ok(form.hidden&&!review.hidden&&node('rfq-summary').textContent.includes('QA-MINIMUM')&&node('rfq-summary').textContent.includes('qa@example.com'),lang+': minimum RFQ should not require name, company or category');
+ counts.rfqLogicScenarios+=3;
 }
 await checkRfq('fa');
 await checkRfq('en','{broken-json');

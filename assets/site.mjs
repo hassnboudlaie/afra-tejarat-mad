@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=20261215-home-clean-v3';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=20261215-afra-audit-v1';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -37,7 +37,7 @@ if(gallery){
  const box=gallery.querySelector('[data-gallery-slides]'), slides=[...gallery.querySelectorAll('[data-gallery-slide]')];
  const pause=gallery.querySelector('[data-gallery-action="pause"]'), counter=gallery.querySelector('[data-gallery-count]');
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- const local=lang==='fa'; let index=0, playing=!motion.matches, hovering=false, timer;
+ const local=lang==='fa'; let index=0, playing=false, hovering=false, timer;
  pause.hidden=false; gallery.querySelector('[data-gallery-controls]').hidden=false;
  function show(next){
   index=(next+slides.length)%slides.length;
@@ -235,7 +235,7 @@ if(page==='quote'){
  if(draft.email||draft.notes)extra.open=true;
  form.addEventListener('invalid',e=>{if(e.target.name==='email')extra.open=true;},true);
  form.addEventListener('submit',e=>{
-  e.preventDefault();for(const k of ['name','company','qty']){const field=form.elements.namedItem(k);field.value=field.value.trim();field.setCustomValidity(field.value?'':l.valid);}
+  e.preventDefault();for(const k of ['name','company','qty']){const field=form.elements.namedItem(k);field.value=field.value.trim();field.setCustomValidity(k!=='qty'||field.value?'':l.valid);}
   const item=form.elements.namedItem('item'),part=form.elements.namedItem('part');
   item.value=item.value.trim();part.value=part.value.trim();
   item.setCustomValidity(item.value||part.value?'':lang==='fa'?'نام کالا یا شمارهٔ فنی را وارد کنید.':'Enter the item name or part number.');
@@ -243,7 +243,7 @@ if(page==='quote'){
   contact.setCustomValidity(contact.value.trim()||email.value.trim()?'':lang==='fa'?'یک شمارهٔ تماس یا ایمیل وارد کنید.':'Enter a phone number or email.');
   if(!form.reportValidity())return;
   persist();const f=Object.fromEntries(new FormData(form));const c=site.categories.find(x=>x.id===f.category);
-  text=[l.quoteSubject,'',`${l.name}: ${f.name}`,`${l.company}: ${f.company}`,...(f.email.trim()?[`${l.contactEmail}: ${f.email.trim()}`]:[]),`${l.category}: ${c?.title[lang]||f.category}`,...(f.item?[`${l.item}: ${f.item}`]:[]),`${l.part}: ${f.part||'—'}`, `${l.qty}: ${f.qty}`,...(f.machine.trim()?[(lang==='fa'?'مدل دستگاه':'Equipment model')+': '+f.machine.trim()]:[]),...(f.serial.trim()?[(lang==='fa'?'شمارهٔ سریال یا توضیح پلاک':'Serial or plate details')+': '+f.serial.trim()]:[]),...(f.contact.trim()?[(lang==='fa'?'شمارهٔ تماس':'Phone')+': '+f.contact.trim()]:[]),`${l.notes}: ${f.notes||'—'}`].join('\n');
+  text=[l.quoteSubject,'',...(f.name?[`${l.name}: ${f.name}`]:[]),...(f.company?[`${l.company}: ${f.company}`]:[]),...(f.email.trim()?[`${l.contactEmail}: ${f.email.trim()}`]:[]),...(f.category?[`${l.category}: ${c?.title[lang]||f.category}`]:[]),...(f.item?[`${l.item}: ${f.item}`]:[]),`${l.part}: ${f.part||'—'}`, `${l.qty}: ${f.qty}`,...(f.machine.trim()?[(lang==='fa'?'مدل دستگاه':'Equipment model')+': '+f.machine.trim()]:[]),...(f.serial.trim()?[(lang==='fa'?'شمارهٔ سریال یا توضیح پلاک':'Serial or plate details')+': '+f.serial.trim()]:[]),...(f.contact.trim()?[(lang==='fa'?'راه تماس':'Contact')+': '+f.contact.trim()]:[]),`${l.notes}: ${f.notes||'—'}`].join('\n');
   summary.textContent=text;
   const wa=document.getElementById('send-whatsapp');wa.href=`https://wa.me/${site.company.whatsapp}?text=${encodeURIComponent(text)}`;
   document.getElementById('send-email').href=`mailto:${site.company.email}?subject=${encodeURIComponent(l.quoteSubject+' — '+(f.item||f.part))}&body=${encodeURIComponent(text)}`;

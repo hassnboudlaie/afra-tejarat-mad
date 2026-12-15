@@ -110,3 +110,9 @@ body[data-page=home] .footer-bottom a{font-size:13px}
  body[data-page=home] .site-footer{padding-block-end:calc(94px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:360px){body[data-page=home] .af-bod-catalog .af-sector-grid{grid-template-columns:1fr}body[data-page=home] .af-bod-contact .button-row{display:grid;grid-template-columns:1fr 1fr}}
+
+/* Audit refinement: manual gallery, legible secondary captions and compact top bar. */
+body[data-page=home] .afra-languages summary{font-size:16px;min-height:44px}
+body[data-page=home] .af-bod-catalog .af-bod-sector:focus-visible,body[data-page=home] .afra-languages a:focus-visible{outline:3px solid #9a6d21;outline-offset:3px}
+body[data-page=home] .af-bod-hero .af-brand-hint,body[data-page=home] .af-bod-cover figcaption{font-size:14px!important;line-height:1.55}
+@media(max-width:600px){body[data-page=home] .header-actions .header-rfq{display:none}body[data-page=home] .af-bod-catalog .af-bod-sector h3{font-size:17px}body[data-page=home] .af-bod-catalog .af-bod-sector p{font-size:15px}}
