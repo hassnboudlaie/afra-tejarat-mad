@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275" height="97" viewBox="0 0 275 97" role="img" aria-labelledby="name">
+<title id="name">افرا تجارت ماد | Afra Tejarat Mad</title>
+<g transform="translate(4 13) scale(.67)">
+ <path fill="#141414" d="M75 105C35 102 5 80 5 54 5 25 37 3 78 3s73 22 73 51c0 20-16 37-41 46 18-11 30-27 30-43 0-19-23-33-58-33-33 0-58 16-58 38 0 18 18 36 51 43Z"/>
+ <path fill="#F4C300" stroke="#997800" stroke-width="1" d="M70 30c20 7 32 23 32 41 0 15-7 27-21 34 8-8 12-17 11-27-1-13-7-23-20-32Z"/>
+ <path fill="#F4C300" stroke="#997800" stroke-width="1" d="M62 60c16 3 24 11 25 24 0 10-5 17-11 21 4-6 5-12 3-19-3-7-8-12-15-16Z"/>
+ <circle cx="112" cy="93" r="11" fill="#F4C300" stroke="#997800" stroke-width="1"/>
+</g>
+<g text-anchor="middle" fill="#141414">
+ <text x="188" y="34" direction="rtl" font-family="Tahoma, Arial, sans-serif" font-size="20" font-weight="700">افرا تجارت ماد</text>
+ <text x="188" y="57" font-family="Arial, sans-serif" font-size="17" font-weight="700">Afra Tejarat Mad</text>
+ <text x="188" y="76" font-family="Arial, sans-serif" font-size="11" font-weight="600" letter-spacing=".6">Import &amp; Export</text>
+ <path d="M116 85h144" stroke="#F4C300" stroke-width="3"/>
+</g></svg>

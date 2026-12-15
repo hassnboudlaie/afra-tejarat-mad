@@ -7,11 +7,12 @@
     },
     "email": "info@aframad.com",
     "phone": "+98 21 6693 2283",
+    "phoneSecondary": "+98 21 6693 0277",
     "mobile": "+98 912 199 7146",
     "whatsapp": "989122153235",
     "address": {
-      "fa": "تهران، خیابان ستارخان، ساختمان پاتریس، طبقه هفتم، واحد ۱۰",
-      "en": "Unit 10, 7th Floor, Patris Building, Sattarkhan Ave., Tehran, Iran"
+      "fa": "تهران، خیابان ستارخان، پاتریس، پلاک ۷، واحد ۱۰",
+      "en": "Unit 10, No. 7, Patris, Sattarkhan Ave., Tehran, Iran"
     },
     "ceo": {
       "fa": "قادر بوداغی",
