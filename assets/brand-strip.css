@@ -1,17 +1,34 @@
-.af-brand-strip{margin-block:18px 22px;max-inline-size:540px}
-.af-brand-title{display:block;color:#f5e6bf;font-size:.95rem;font-weight:750;margin-block-end:6px}
-.af-brand-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#fff;border:1px solid #e8dfc7;border-radius:8px;overflow:hidden}
-.af-brand-strip li{min-width:0;display:grid;place-items:center;min-height:53px;padding:8px 7px;background:white}
-.af-brand-strip li+li{border-inline-start:1px solid #ece9e1}
-.af-brand-strip img{display:block;height:28px;width:100%;max-width:112px;object-fit:contain}
-.af-brand-strip img[src$="/cat.svg"]{max-width:60px}
-.af-brand-hint{display:block;color:#e4e9e9;font-size:.83rem;line-height:1.55;margin-block-start:6px}
-@media(max-width:390px){.af-brand-strip ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#dedbd1}.af-brand-strip li{min-height:43px}.af-brand-strip li+li{border:0}.af-brand-strip img{height:25px}}
-/* The Afra lockup is the page identity; the four product brands are secondary. */
-.site-header .header-inner .brand img{display:block;width:250px;height:auto;max-inline-size:100%}
-.afra-intl .intl-header img{width:242px;height:auto;max-inline-size:100%}
-@media(min-width:1121px) and (max-width:1220px){.site-header .header-inner .brand img{width:205px}}
-@media(max-width:700px){.site-header .header-inner .brand img{width:195px}.afra-intl .intl-header img{width:214px}}
-@media(max-width:360px){.site-header .header-inner .brand img{width:178px}.afra-intl .intl-header img{width:194px}}
-@media(max-width:700px){.site-header .header-inner>.brand{flex:0 1 195px}}
-@media(max-width:360px){.site-header .header-inner>.brand{flex-basis:178px}}
+.af-show{min-width:0;width:100%;display:grid;gap:14px;align-content:center}
+.af-stage{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;border-radius:14px;background:#082333;touch-action:pan-y pinch-zoom}
+.af-view{position:absolute;inset:0;display:block;transition:opacity .55s ease;opacity:1;color:white}
+.af-view[aria-hidden=true]{opacity:0;pointer-events:none;z-index:-1}
+.af-stage .af-machine{display:block;width:100%;height:100%;object-fit:cover}
+.af-stage .af-badge{position:absolute;right:3%;top:5%;width:23%;height:15%;background:#fffc;border-radius:7px;object-fit:contain;padding:1.5% 2%}
+.af-stage .af-view span{position:absolute;inset:auto 0 0;padding:12% 4% 3%;background:linear-gradient(transparent,#021723ed);color:white;font-size:clamp(16px,1.55vw,23px);line-height:1.55;font-weight:800}
+.af-view b{color:#ffda8b;margin-inline-start:5px}
+.af-play{position:absolute;z-index:2;bottom:3%;inset-inline-end:3%;border:1px solid #fff9;border-radius:50%;width:44px;height:44px;background:#062738db;color:white;font:700 17px Arial;cursor:pointer;padding:0}
+.af-view span{padding-inline-end:64px!important}
+.af-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 3px}
+.af-choices a{min-width:0;border-radius:8px;display:grid;place-items:center;min-height:54px;background:#fff;padding:9px;opacity:.86}
+.af-choices a[aria-current=true]{outline:3px solid #ffca52;outline-offset:1px;opacity:1}
+.af-choices a img{width:100%;max-width:118px;height:32px;object-fit:contain}
+.af-show .af-brand-quote{width:100%;font-size:18px;min-height:52px;color:#052535;background:#ffcf64;justify-content:center;text-align:center;white-space:normal}
+.af-show :focus-visible{outline:3px solid #2edcc4!important;outline-offset:3px}
+.af-stage a:focus-visible{outline-offset:-5px}
+body[data-page=home] main .af-bod-hero .af-intro-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(24px,4vw,70px);padding-block:34px}
+.afra-intl .af-show{grid-column:2;grid-row:1}
+.af-maker{padding-block:44px;background:#082738;color:#fff}
+.af-maker .container{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.af-maker img{border-radius:14px;width:100%;height:auto}
+.af-maker h1{color:white;line-height:1.5;font-size:clamp(27px,3vw,45px);margin:10px 0}
+.af-maker p{color:#eef6fa;font-size:18px;line-height:1.9;margin-bottom:22px}
+.af-maker .text-link{color:#ffda8b;margin:14px}
+@media(max-width:900px){
+body[data-page=home] main .af-bod-hero .af-intro-grid,.af-maker .container{grid-template-columns:1fr;gap:12px;padding-block:16px}
+body[data-page=home] .af-bod-hero .af-intro-copy .af-quote-ready{display:none}
+body[data-page=home] .af-bod-hero .af-intro-actions{margin:0}
+.af-show{gap:12px}.af-choices a{min-height:45px;padding:7px}.af-choices a img{height:28px}
+.af-stage .af-view span{font-size:16px;line-height:1.4;padding-bottom:15px}
+}
+@media(max-width:760px){.afra-intl .af-show{grid-column:1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.af-view{transition:none}}

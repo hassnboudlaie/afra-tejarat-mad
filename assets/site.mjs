@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-parts-1215';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-three-1';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -21,6 +21,7 @@ try{
  document.getElementById('site').innerHTML=result.html;
  document.title=result.title; document.querySelector('meta[name=description]').content=result.description;
 }catch(e){console.warn('Using the pre-rendered website.',e.message);site=JSON.parse(document.getElementById('site-fallback').textContent);}
+if(page==='home')import('./showcase.mjs?v=1');
 const menuButton=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
 function setMenu(open){nav.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?l.close:l.menu);}
 menuButton?.addEventListener('click',e=>{
@@ -186,7 +187,9 @@ if(page==='quote'){
  let text='';
  const keys=['name','company','email','category','item','part','qty','notes','machine','serial','contact'];
  const reference=query.get('reference')===d65Reference.id?d65Reference:null;
- const draftKey=reference?`afra-rfq-draft-${reference.id}`:'afra-rfq-draft';
+ const brand=reference?null:({epiroc:'Epiroc',cat:'Caterpillar',komatsu:'Komatsu'})[query.get('brand')];
+ const makerName=typeof brand==='string'?brand:'';
+ const draftKey=makerName?'afra-rfq-draft-'+makerName:reference?`afra-rfq-draft-${reference.id}`:'afra-rfq-draft';
  function applyReference(){
   if(!reference)return;
   form.elements.namedItem('category').value=reference.category;
@@ -199,7 +202,14 @@ if(page==='quote'){
  if(restored)status.textContent=lang==='en'?
   'Your previous draft was restored on this device. Nothing has been submitted.':
   'پیش‌نویس قبلی از همین دستگاه بازیابی شد؛ هنوز درخواستی ارسال نشده است.';
- const cat=query.get('category');
+ const cat=makerName?(makerName==='Epiroc'?'mining':'heavy-equipment'):query.get('category');
+ if(makerName){
+  const heading=form.querySelector('h2');
+  heading.textContent+=(lang==='fa'?' برای ':' for ')+makerName;
+  const label=form.querySelector('label[for="rfq-machine"]');
+  label.textContent=lang==='fa'?'برند و مدل دستگاه':'Brand and model';
+  if(!restored)form.elements.namedItem('machine').value=makerName+' ';
+ }
  if(reference&&!restored)applyReference();
  if(!reference&&!restored&&query.get('item')==='meiller')form.elements.namedItem('item').value=lang==='fa'?'قطعات یدکی بنز مایلر':'Mercedes-Benz Meiller parts';
  const tradeMode=query.get('service')==='trade';
@@ -243,7 +253,7 @@ if(page==='quote'){
   contact.setCustomValidity(contact.value.trim()||email.value.trim()?'':lang==='fa'?'یک شمارهٔ تماس یا ایمیل وارد کنید.':'Enter a phone number or email.');
   if(!form.reportValidity())return;
   persist();const f=Object.fromEntries(new FormData(form));const c=site.categories.find(x=>x.id===f.category);
-  text=[l.quoteSubject,'',...(f.name?[`${l.name}: ${f.name}`]:[]),...(f.company?[`${l.company}: ${f.company}`]:[]),...(f.email.trim()?[`${l.contactEmail}: ${f.email.trim()}`]:[]),...(f.category?[`${l.category}: ${c?.title[lang]||f.category}`]:[]),...(f.item?[`${l.item}: ${f.item}`]:[]),`${l.part}: ${f.part||'—'}`, `${l.qty}: ${f.qty}`,...(f.machine.trim()?[(lang==='fa'?'مدل دستگاه':'Equipment model')+': '+f.machine.trim()]:[]),...(f.serial.trim()?[(lang==='fa'?'شمارهٔ سریال یا توضیح پلاک':'Serial or plate details')+': '+f.serial.trim()]:[]),...(f.contact.trim()?[(lang==='fa'?'راه تماس':'Contact')+': '+f.contact.trim()]:[]),`${l.notes}: ${f.notes||'—'}`].join('\n');
+  text=[l.quoteSubject,'',...(f.name?[`${l.name}: ${f.name}`]:[]),...(f.company?[`${l.company}: ${f.company}`]:[]),...(f.email.trim()?[`${l.contactEmail}: ${f.email.trim()}`]:[]),...(f.category?[`${l.category}: ${c?.title[lang]||f.category}`]:[]),...(f.item?[`${l.item}: ${f.item}`]:[]),`${l.part}: ${f.part||'—'}`, `${l.qty}: ${f.qty}`,...((makerName||f.machine.trim())?[(lang==='fa'?'برند و مدل دستگاه':'Brand and model')+': '+(makerName&&!f.machine.toLowerCase().includes(makerName.toLowerCase())?makerName+' ':'')+f.machine.trim()]:[]),...(f.serial.trim()?[(lang==='fa'?'شمارهٔ سریال یا توضیح پلاک':'Serial or plate details')+': '+f.serial.trim()]:[]),...(f.contact.trim()?[(lang==='fa'?'راه تماس':'Contact')+': '+f.contact.trim()]:[]),`${l.notes}: ${f.notes||'—'}`].join('\n');
   summary.textContent=text;
   const wa=document.getElementById('send-whatsapp');wa.href=`https://wa.me/${site.company.whatsapp}?text=${encodeURIComponent(text)}`;
   document.getElementById('send-email').href=`mailto:${site.company.email}?subject=${encodeURIComponent(l.quoteSubject+' — '+(f.item||f.part))}&body=${encodeURIComponent(text)}`;
@@ -253,7 +263,7 @@ if(page==='quote'){
  for(const key of ['contact','email'])form.elements.namedItem(key).addEventListener('input',()=>form.elements.namedItem('contact').setCustomValidity(''));
  document.getElementById('rfq-preview').disabled=false;
  document.getElementById('edit-rfq').addEventListener('click',()=>{review.hidden=true;form.hidden=false;form.elements.namedItem('category').focus();});
- document.getElementById('clear-draft').addEventListener('click',()=>{form.reset();for(const k of keys)form.elements.namedItem(k).setCustomValidity('');applyReference();if(!reference&&query.get('item')==='meiller')form.elements.namedItem('item').value=lang==='fa'?'قطعات یدکی بنز مایلر':'Mercedes-Benz Meiller parts';if(!reference&&site.categories.some(x=>x.id===cat))form.elements.namedItem('category').value=cat;extra.open=false;storage.remove(draftKey);status.textContent=l.draftCleared;});
+ document.getElementById('clear-draft').addEventListener('click',()=>{form.reset();if(makerName)form.elements.namedItem('machine').value=makerName+' ';for(const k of keys)form.elements.namedItem(k).setCustomValidity('');applyReference();if(!reference&&query.get('item')==='meiller')form.elements.namedItem('item').value=lang==='fa'?'قطعات یدکی بنز مایلر':'Mercedes-Benz Meiller parts';if(!reference&&site.categories.some(x=>x.id===cat))form.elements.namedItem('category').value=cat;extra.open=false;storage.remove(draftKey);status.textContent=l.draftCleared;});
  document.getElementById('copy-rfq').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);document.getElementById('copy-status').textContent=l.copied;}catch{document.getElementById('copy-status').textContent=l.copyFailed;}});
  document.getElementById('download-rfq').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Afra-RFQ-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
 }
