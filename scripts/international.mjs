@@ -3,7 +3,7 @@ const locales={
   "zh": {
     "lang": "zh-Hans",
     "dir": "ltr",
-    "title": "伊朗矿山设备与工业备件采购 | Afra Tejarat Mad",
+    "title": "伊朗矿山机械与钻探设备备件采购 | Afra Tejarat Mad",
     "description": "伊朗德黑兰 Afra Tejarat Mad：矿山机械、钻探设备、工业备件、石化管道及工程材料采购与供应商协调。",
     "h1": "在伊朗采购矿山机械与钻探设备备件",
     "intro": "Afra Tejarat Mad 是位于伊朗德黑兰的独立工业采购公司。我们与中国制造商、供应商和工业客户合作，协调矿山及工业项目的采购需求、询价与交付。",
@@ -75,7 +75,7 @@ const locales={
   "tr": {
     "lang": "tr",
     "dir": "ltr",
-    "title": "İran Madencilik Ekipmanları ve Endüstriyel Yedek Parça Tedariki | Afra",
+    "title": "İran’da madencilik ve sondaj yedek parça tedariki | Afra",
     "description": "Tahran, İran merkezli Afra Tejarat Mad: madencilik ekipmanı, sondaj, endüstriyel yedek parça, petrokimya boruları ve proje malzemeleri tedarik koordinasyonu.",
     "h1": "Madencilik ve sondaj makineleri için yedek parça tedariki",
     "intro": "Afra Tejarat Mad, Tahran merkezli bağımsız bir endüstriyel tedarik şirketidir. Türkiye’deki üreticiler, tedarikçiler ve sanayi müşterileriyle İran projelerinin satın alma talepleri, teknik gereksinimleri ve teslim koşulları üzerinde iş birliği yürütür.",
@@ -147,7 +147,7 @@ const locales={
   "ar": {
     "lang": "ar",
     "dir": "rtl",
-    "title": "توريد معدات التعدين وقطع الغيار الصناعية في إيران | أفرا تجارت ماد",
+    "title": "توريد قطع غيار معدات التعدين والحفر في إيران | أفرا تجارة ماد",
     "description": "أفرا تجارت ماد في طهران، إيران: تنسيق توريد معدات التعدين والحفر وقطع غيار الآلات والمواد الصناعية والبتروكيماوية والتعاون مع الموردين الإقليميين.",
     "h1": "توريد قطع غيار معدات التعدين والحفر",
     "intro": "أفرا تجارت ماد شركة مستقلة للتوريد الصناعي مقرها طهران. نتعاون مع الموردين والمصنعين والعملاء الصناعيين في العراق والأسواق العربية لدراسة احتياجات المشاريع في إيران والمنطقة وتنسيق طلبات الأسعار وشروط التسليم.",
