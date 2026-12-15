@@ -47,3 +47,66 @@ main .af-bod-hero .af-intro-copy h1{font-size:clamp(29px,4vw,49px);line-height:1
  .af-bod-catalog .af-sector-grid{grid-template-columns:minmax(0,1fr)}
  .af-bod-catalog .af-bod-sector img{height:clamp(132px,44vw,165px)}
 }
+
+/* Home v3 — concise, touch-first, no duplicate primary controls. */
+body[data-page=home] .afra-languages{background:#092c3e;padding-block:0;min-height:44px}
+body[data-page=home] .afra-languages summary{font-family:Vazirmatn,Manrope,Arial,sans-serif;font-size:16px;min-height:44px;padding:8px 14px}
+body[data-page=home] .afra-languages details>div{min-width:180px;z-index:90}
+body[data-page=home] .afra-languages a{font-size:16px;min-height:44px}
+body[data-page=home] .header-actions .language-switch{display:none}
+body[data-page=home] .utility-inner{justify-content:center;gap:6px 20px;min-height:0;padding-block:6px}
+body[data-page=home] .utility-inner>span{display:none}
+body[data-page=home] .header-inner{gap:12px;min-height:76px}
+body[data-page=home] .header-inner>.brand{flex:0 1 200px}
+body[data-page=home] .af-bod-hero .af-intro-copy>p{font-size:clamp(17px,2vw,22px);line-height:1.75;color:#e1ebee;max-width:42ch}
+body[data-page=home] .af-bod-hero .af-intro-actions{margin-block:14px;gap:12px}
+body[data-page=home] .af-bod-hero .af-brand-strip{margin-block:14px 0}
+body[data-page=home] .af-bod-hero .af-brand-hint{font-size:12px!important;line-height:1.6}
+body[data-page=home] .af-bod-cover figcaption{font-size:12px!important}
+body[data-page=home] .af-bod-catalog .af-section-head{align-items:center;margin-block-end:16px}
+body[data-page=home] .af-bod-catalog .af-sector-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body[data-page=home] .af-bod-catalog .af-bod-sector{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #dfe1dc;border-radius:8px;overflow:hidden}
+body[data-page=home] .af-bod-catalog .af-bod-sector img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;min-height:0}
+body[data-page=home] .af-bod-catalog .af-bod-sector .af-sector-copy{display:block;padding:14px;min-width:0}
+body[data-page=home] .af-bod-catalog .af-bod-sector h3{font-size:19px;line-height:1.5;margin:0 0 5px}
+body[data-page=home] .af-bod-catalog .af-bod-sector p{font-size:15px;line-height:1.5;margin:0;color:#52666e}
+body[data-page=home] .af-bod-catalog .af-sector-arrow{display:none}
+body[data-page=home] .af-bod-markets .af-coverage-inner{gap:12px;align-items:end}
+body[data-page=home] .af-bod-markets ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+body[data-page=home] .af-bod-markets li a{min-height:52px;padding:8px 10px;justify-content:center;font-size:16px;line-height:1.5;text-align:center}
+body[data-page=home] .af-bod-about{gap:24px;padding-block:36px;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr)}
+body[data-page=home] .af-bod-about h2,body[data-page=home] .af-bod-contact h2{font-size:clamp(24px,3vw,34px);line-height:1.5}
+body[data-page=home] .af-bod-about p,body[data-page=home] .af-bod-contact p{font-size:18px;line-height:1.7}
+body[data-page=home] .af-bod-about .af-gallery{min-width:0}
+body[data-page=home] .af-bod-contact .button-row{display:flex;flex-wrap:wrap;gap:10px}
+body[data-page=home] .af-bod-contact .button{font-size:16px;min-height:48px}
+body[data-page=home] .site-footer .footer-main{display:none}
+body[data-page=home] .site-footer{padding-block-start:12px}
+body[data-page=home] .footer-bottom{border:0;font-size:13px;gap:12px}
+body[data-page=home] .footer-bottom a{font-size:13px}
+@media(max-width:900px),(pointer:coarse) and (hover:none) and (max-width:1366px){
+ body[data-page=home] .container{width:min(760px,calc(100% - 32px))}
+ body[data-page=home] .header-inner{min-height:72px}
+ body[data-page=home] .header-inner>.brand{flex:0 1 172px}
+ body[data-page=home] .header-inner>.brand img{width:172px}
+ body[data-page=home] .utility-inner{font-size:14px;line-height:1.5}
+ body[data-page=home] .af-bod-hero .af-intro-grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:24px}
+ body[data-page=home] .af-bod-hero .af-intro-copy h1{font-size:clamp(27px,6.6vw,39px);line-height:1.45;margin-block-end:8px}
+ body[data-page=home] .af-bod-hero .af-intro-copy>p{font-size:18px;line-height:1.7;margin-block-end:8px}
+ body[data-page=home] .af-bod-hero .af-intro-actions .button,body[data-page=home] .af-bod-hero .af-intro-actions .text-link{font-size:16px;min-height:48px;line-height:1.5}
+ body[data-page=home] .af-bod-cover img{height:auto;aspect-ratio:16/9;max-height:300px;object-fit:cover}
+ body[data-page=home] .af-bod-catalog{padding-block:26px}
+ body[data-page=home] .af-bod-catalog .af-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body[data-page=home] .af-bod-catalog .af-bod-sector .af-sector-copy{padding:10px}
+ body[data-page=home] .af-bod-catalog .af-bod-sector h3{font-size:17px;line-height:1.55}
+ body[data-page=home] .af-bod-catalog .af-bod-sector p{font-size:14px;line-height:1.55}
+ body[data-page=home] .af-bod-markets ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-page=home] .af-bod-about{grid-template-columns:minmax(0,1fr);padding-block:28px}
+ body[data-page=home] main .af-section-head h2,body[data-page=home] main .af-coverage h2{font-size:25px;line-height:1.5}
+ body[data-page=home] main .af-section-head .text-link,body[data-page=home] .af-bod-about .text-link,body[data-page=home] .af-bod-markets .text-link{font-size:15px}
+ body[data-page=home] .afra-dock{width:min(640px,calc(100% - 16px));padding:4px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ body[data-page=home] .afra-dock .afra-dock-link{min-height:58px;font-size:14px}
+ body[data-page=home] .afra-dock-link svg{width:25px;height:25px}
+ body[data-page=home] .site-footer{padding-block-end:calc(94px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){body[data-page=home] .af-bod-catalog .af-sector-grid{grid-template-columns:1fr}body[data-page=home] .af-bod-contact .button-row{display:grid;grid-template-columns:1fr 1fr}}
