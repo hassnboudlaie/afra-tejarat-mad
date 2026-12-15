@@ -27,6 +27,18 @@ jobs:
                   if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in names]:
                       raise RuntimeError('Expected website root not found')
                   print('PASS: authenticated FTPS, encrypted data connection and expected website root.')
+          except ssl.SSLCertVerificationError as exc:
+              print('FAIL: TLS certificate verification: ' + str(exc.verify_message))
+              # The alternate hostname is the cPanel server shown in the owner screenshots.
+              # Probe only TLS, never transmit account credentials to the alternate host.
+              try:
+                  with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=20) as probe:
+                      probe.connect('ircln05-g2.ihglobaldns.com', 21)
+                      probe.auth()
+                      print('PASS: cPanel server hostname has a valid FTPS certificate.')
+              except Exception as probe_exc:
+                  print('Alternate hostname probe: ' + type(probe_exc).__name__)
+              raise SystemExit(1)
           except Exception as exc:
               print('FAIL: ' + type(exc).__name__)
               raise SystemExit(1)
