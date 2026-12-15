@@ -58,7 +58,7 @@ jobs:
                   if p.suffix in {'.html','.mjs','.js'}:
                       import re
                       s = s.replace("${root}admin/?lang=",old+'admin/?lang=')
-                      s = re.sub(r'(?:\.\./|\./)*admin/\?lang=',old+'admin/?lang=',s)
+                      s = re.sub(r'(?<=href=")(?:\.\./|\./)*admin/\?lang=',old+'admin/?lang=',s)
                   if name=='robots.txt': s=s.replace('/afra-tejarat-mad/admin/','/admin/')
                   b=s.encode('utf-8')
               dest=root/p
