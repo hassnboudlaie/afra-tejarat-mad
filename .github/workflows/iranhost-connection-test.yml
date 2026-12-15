@@ -1,0 +1,33 @@
+name: IranHost - secure connection test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify explicit FTPS without changing website files
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, ssl, ftplib
+          try:
+              with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=20) as ftp:
+                  ftp.connect(os.environ['FTP_SERVER'], 21)
+                  ftp.auth()
+                  ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD'])
+                  ftp.prot_p()
+                  names = ftp.nlst()
+                  if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in names]:
+                      raise RuntimeError('Expected website root not found')
+                  print('PASS: authenticated FTPS, encrypted data connection and expected website root.')
+          except Exception as exc:
+              print('FAIL: ' + type(exc).__name__)
+              raise SystemExit(1)
+          PY
