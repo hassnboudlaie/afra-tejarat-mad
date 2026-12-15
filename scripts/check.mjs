@@ -130,7 +130,7 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
   elements.set(id,e);return e;
  };
  const form=node('rfq-form'),review=node('rfq-review');review.hidden=true;
- const keys=['name','company','email','category','item','part','qty','notes'];
+ const keys=['name','company','email','category','item','part','qty','notes','machine','serial','contact'];
  const fields=Object.fromEntries(keys.map(k=>[k,{value:'',error:'',listeners:new Map(),setCustomValidity(message){this.error=message;},addEventListener(type,fn){this.listeners.set(type,fn);},focus(){this.focused=true;}}]));
  form.elements={item(){throw Error('Named item collided with collection.item()');},namedItem:k=>fields[k]};
  form.reportValidity=()=>keys.every(k=>!fields[k].error)&&['name','company','category','qty'].every(k=>fields[k].value);
@@ -171,11 +171,11 @@ async function checkRfq(lang,stored='{}',storageBlocked=false){
  await form.listeners.get('submit')({preventDefault(){}});
  ok(Boolean(fields.item.error),lang+': whitespace-only item did not trigger validation');
  ok(!form.hidden&&review.hidden,lang+': invalid whitespace request opened review');
- fields.email.value='';fields.part.value='  DEMO-400  ';
+ fields.email.value='';fields.part.value='  DEMO-400  ';fields.contact.value='00000000000';
  fields.part.listeners.get('input')();
  await form.listeners.get('submit')({preventDefault(){}});
  const partMessage=node('rfq-summary').textContent;
- ok(form.hidden&&!review.hidden&&partMessage.includes('DEMO-400')&&!partMessage.includes(l.contactEmail+':'),lang+': part-only RFQ without email failed');
+ ok(form.hidden&&!review.hidden&&partMessage.includes('DEMO-400')&&partMessage.includes('00000000000')&&!partMessage.includes(l.contactEmail+':'),lang+': part-only RFQ without email failed');
  ok(new URL(node('send-email').href).searchParams.get('subject').includes('DEMO-400'),lang+': part-only subject missing number');
  counts.rfqLogicScenarios+=2;
 }

@@ -1,0 +1,40 @@
+.af-bod-hero .af-intro-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(18px,4vw,56px);padding-block:clamp(25px,3.8vw,52px)}
+main .af-bod-hero .af-intro-copy h1{font-size:clamp(29px,4vw,49px);line-height:1.28;margin-block-end:12px}
+.af-bod-hero .af-intro-copy>p{margin-block-end:14px;max-inline-size:58ch;line-height:1.65}
+.af-bod-hero .af-intro-actions{gap:7px 17px}
+.af-bod-hero .af-brand-strip{margin-block:14px 0}
+.af-bod-hero .af-brand-hint{font-size:.77rem}
+.af-bod-cover{margin:0;display:grid;min-width:0}
+.af-bod-cover img{display:block;width:100%;height:clamp(160px,24vw,365px);object-fit:cover;border-radius:8px}
+.af-bod-cover figcaption{font-size:.82rem;color:#d4dfe2;margin-block-start:5px}
+.af-bod-cover figcaption a{color:#f5dc9a;text-decoration:underline}
+.af-bod-catalog{scroll-margin-block-start:105px}
+.af-bod-markets .af-coverage-inner li small{display:block;line-height:1.5;font-size:.75rem}
+.af-bod-about{padding-block:clamp(35px,5vw,70px);display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,55px)}
+.af-bod-about .af-gallery{background:#102e3e;color:white;border-radius:8px;padding:8px}
+.af-bod-contact{padding-block:clamp(24px,4vw,48px);background:#f4f1e8}
+.af-bod-contact h2,.af-bod-about h2{margin-block-end:.35rem}
+.af-bod-contact p{margin-block:.35rem .85rem}
+.af-bod-contact .button{min-height:44px}
+.af-rfq-switch{display:flex;flex-wrap:wrap;gap:8px 18px;margin-block-start:14px}
+.af-rfq-switch a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.af-rfq-switch a[aria-current=page]{text-decoration-thickness:3px}
+#trade-inquiry{scroll-margin-block-start:130px}
+.af-trade-summary{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;padding:12px;background:#f4f4ef;border:1px solid #dfe6de}
+@media(max-width:900px){.af-bod-hero .af-intro-grid,.af-bod-about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .af-bod-hero .af-intro-grid{padding-block:20px;gap:12px}
+ .af-bod-cover img{height:clamp(105px,26vw,150px)}
+ .af-bod-hero .af-intro-actions{align-items:flex-start}
+ .af-bod-hero .af-intro-actions a{width:auto;min-width:0}
+ .af-bod-hero .af-brand-strip li{min-height:34px;padding:5px 6px}
+ .af-bod-hero .af-brand-strip img{height:21px}
+ .af-bod-catalog{padding-block-start:22px}
+ .af-bod-catalog .af-section-head{gap:.15rem .6rem;margin-block-end:14px}
+ .af-bod-catalog .af-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .af-bod-sector .af-sector-copy{padding:10px}
+ .af-bod-sector .af-sector-copy h3{font-size:clamp(.93rem,3.8vw,1.13rem);line-height:1.4;padding-inline-end:0}
+ .af-bod-sector .af-sector-arrow{display:none}
+ .af-bod-sector .af-sector-copy p{font-size:.86rem;line-height:1.5}
+ .af-bod-sector img{height:105px}
+}
