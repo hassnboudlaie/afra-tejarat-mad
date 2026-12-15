@@ -137,3 +137,31 @@ body[data-page=home] .af-bod-contact .button{justify-content:center;text-align:c
 body[data-page=home] .af-tipper-art{display:grid;place-items:center;aspect-ratio:16/10;background:#113340}
 body[data-page=home] .af-tipper-art svg{width:72%;max-block-size:100%}
 @media(max-width:600px){body[data-page=home] .af-tipper-art{aspect-ratio:2/1}}
+
+/* Product photography and inquiry paths */
+body[data-page=home] .af-bod-cover img{aspect-ratio:3/2;object-fit:cover;max-block-size:none;border-radius:12px}
+body[data-page=home] .af-bod-hero .af-intro-copy h1{text-wrap:balance;line-height:1.55}
+body[data-page=home] .af-bod-hero .af-intro-actions{gap:12px 24px}
+body[data-page=home] .af-bod-hero .af-intro-actions .text-link{color:#fff;font-size:17px}
+body[data-page=home] .af-home-brand-row .af-brand-strip{max-inline-size:none;display:flex;align-items:center;gap:22px}
+body[data-page=home] .af-home-brand-row .af-brand-strip ul{flex:1}
+body[data-page=home] .af-home-brand-row .af-brand-title{margin:0;color:#fff}
+body[data-page=home] .af-home-brand-row .af-brand-hint{margin:0}
+@media(max-width:900px){
+body[data-page=home] .af-home-brand-row .af-brand-strip{display:grid;grid-template-columns:1fr auto;gap:8px}
+body[data-page=home] .af-home-brand-row .af-brand-strip ul{grid-column:1/-1;grid-row:2}
+body[data-page=home] .af-bod-hero .af-bod-cover img{aspect-ratio:2/1;object-position:center 55%;max-height:340px}
+body[data-page=home] .af-bod-hero .af-intro-grid{gap:10px;padding-block:16px}
+body[data-page=home] .af-bod-hero .af-intro-actions{gap:9px 16px}
+}
+body[data-page=home] .afra-languages{position:absolute;inset-block-start:0;inset-inline-end:0;background:transparent;padding:0 10px}
+body[data-page=home] .utility{background:#062333}
+body[data-page=home] .utility-inner{min-height:44px;justify-content:flex-start;padding-inline-end:122px}
+body[data-page=home] .af-bod-hero .af-intro-copy .af-quote-ready{font-size:16px;line-height:1.75;color:#dcE8ed}
+@media(max-width:600px){
+ body[data-page=home] .utility-inner a[href^="mailto"]{display:none}
+ body[data-page=home] .utility-inner{padding-inline-end:110px}
+ body[data-page=home] .af-home-brand-row .af-brand-strip ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body[data-page=home] .af-home-brand-row .af-brand-strip li{min-height:48px;padding:5px}
+ body[data-page=home] .af-bod-hero .af-intro-actions .text-link{font-size:16px}
+}
