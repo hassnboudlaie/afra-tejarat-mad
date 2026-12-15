@@ -48,6 +48,14 @@ async function main(){
      assert.equal(high.length,0,"Serious/critical WCAG accessibility defects");
      console.log("PASS",repo,width,"local font; overflow="+metrics.overflow,"axe serious/critical="+high.length,"runtime warnings="+errors.length);
      if(metrics.overflow>20)throw Error("Severe horizontal overflow "+metrics.overflow+"px at "+width+"px");
+     if(repo==="afra-tejarat-mad"&&width<=768){
+      const cards=await page.locator(".af-bod-catalog .af-bod-sector").evaluateAll(items=>items.map(card=>{
+       const media=card.firstElementChild.getBoundingClientRect(),copy=card.querySelector(".af-sector-copy"),title=copy.querySelector("h3").getBoundingClientRect();
+       return {ratio:title.width/card.clientWidth,stacked:title.top>=media.bottom-.5};
+      }));
+      assert.equal(cards.length,4,"Missing Afra sourcing categories");
+      for(const card of cards){assert.ok(card.stacked&&card.ratio>=.77,"Afra sourcing titles must sit beneath the image at a readable width");}
+     }
      if(repo==="afra-tejarat-mad"&&width===390){
       for(const lang of ["","en/"]){
        await page.goto("http://127.0.0.1:"+server.address().port+"/"+lang,{waitUntil:"domcontentloaded"});

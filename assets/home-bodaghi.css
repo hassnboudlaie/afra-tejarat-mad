@@ -31,10 +31,19 @@ main .af-bod-hero .af-intro-copy h1{font-size:clamp(29px,4vw,49px);line-height:1
  .af-bod-hero .af-brand-strip img{height:21px}
  .af-bod-catalog{padding-block-start:22px}
  .af-bod-catalog .af-section-head{gap:.15rem .6rem;margin-block-end:14px}
- .af-bod-catalog .af-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .af-bod-sector .af-sector-copy{padding:10px}
- .af-bod-sector .af-sector-copy h3{font-size:clamp(.93rem,3.8vw,1.13rem);line-height:1.4;padding-inline-end:0}
- .af-bod-sector .af-sector-arrow{display:none}
- .af-bod-sector .af-sector-copy p{font-size:.86rem;line-height:1.5}
- .af-bod-sector img{height:105px}
+}
+
+/* Sourcing cards use the full text width on phones and tablets. */
+@media(max-width:900px){
+ .af-bod-catalog .af-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,16px)}
+ .af-bod-catalog .af-sector-grid>.af-bod-sector:not(.af-sector--mining){display:flex;flex-direction:column}
+ .af-bod-catalog .af-bod-sector img{height:clamp(110px,29vw,190px);min-height:0}
+ main .af-bod-catalog .af-bod-sector .af-sector-copy{display:block;flex:1;padding:12px;overflow-wrap:break-word}
+ main .af-bod-catalog .af-bod-sector h3{font-size:clamp(1.05rem,3.8vw,1.3rem);line-height:1.45;word-break:normal}
+ main .af-bod-catalog .af-bod-sector p{font-size:clamp(.9rem,3.5vw,1rem);line-height:1.6;margin-block-start:5px}
+ .af-bod-catalog .af-bod-sector .af-sector-arrow{display:none}
+}
+@media(max-width:380px){
+ .af-bod-catalog .af-sector-grid{grid-template-columns:minmax(0,1fr)}
+ .af-bod-catalog .af-bod-sector img{height:clamp(132px,44vw,165px)}
 }
