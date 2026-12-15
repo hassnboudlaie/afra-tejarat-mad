@@ -116,3 +116,24 @@ body[data-page=home] .afra-languages summary{font-size:16px;min-height:44px}
 body[data-page=home] .af-bod-catalog .af-bod-sector:focus-visible,body[data-page=home] .afra-languages a:focus-visible{outline:3px solid #9a6d21;outline-offset:3px}
 body[data-page=home] .af-bod-hero .af-brand-hint,body[data-page=home] .af-bod-cover figcaption{font-size:14px!important;line-height:1.55}
 @media(max-width:600px){body[data-page=home] .header-actions .header-rfq{display:none}body[data-page=home] .af-bod-catalog .af-bod-sector h3{font-size:17px}body[data-page=home] .af-bod-catalog .af-bod-sector p{font-size:15px}}
+
+/* Afra home: products and inquiry first; brand identities carry no dealer claim. */
+body[data-page=home] .af-bod-hero .af-intro-grid{align-items:center;gap:clamp(20px,4vw,60px);padding-block:clamp(24px,4vw,55px)}
+body[data-page=home] .af-bod-cover img{height:auto;max-height:none;aspect-ratio:32/21;object-fit:contain}
+body[data-page=home] .af-bod-hero .af-quote-ready{font-size:15px;line-height:1.75;color:#d4e5e9;margin:6px 0 0}
+body[data-page=home] .af-home-brand-row{border-block-start:1px solid #6c8c99;padding-block:12px 19px}
+body[data-page=home] .af-home-brand-row .af-brand-strip{margin:0}
+body[data-page=home] .af-bod-catalog .af-bod-sector{min-inline-size:0;max-inline-size:100%}
+body[data-page=home] .af-bod-catalog .af-bod-sector h3{overflow-wrap:anywhere}
+body[data-page=home] .af-bod-contact .button{justify-content:center;text-align:center;white-space:normal}
+@media(max-width:600px){
+ body[data-page=home] .af-bod-hero .af-intro-grid{padding-block:22px;gap:17px}
+ body[data-page=home] .af-bod-cover img{max-block-size:215px}
+ body[data-page=home] .af-bod-catalog .af-sector-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ body[data-page=home] .af-bod-catalog .af-bod-sector img{aspect-ratio:2/1}
+ body[data-page=home] .af-bod-catalog .af-bod-sector .af-sector-copy{padding:12px 14px}
+ body[data-page=home] .af-bod-catalog .af-bod-sector h3{font-size:18px}
+}
+body[data-page=home] .af-tipper-art{display:grid;place-items:center;aspect-ratio:16/10;background:#113340}
+body[data-page=home] .af-tipper-art svg{width:72%;max-block-size:100%}
+@media(max-width:600px){body[data-page=home] .af-tipper-art{aspect-ratio:2/1}}
