@@ -1,0 +1,5 @@
+Brand artwork used to identify equipment and parts for independent sourcing inquiries, not to imply authorization, affiliation, inventory, or endorsement.
+CAT: https://www.cat.com/home/cat-logo.svg
+Komatsu: https://www.komatsu.com/content/dam/komatsu/icons/website-app/blue-logo.svg
+Epiroc: https://commons.wikimedia.org/wiki/File:Epiroc_logo.svg (company mark; keep original colors)
+Donaldson: https://www.donaldson.com/content/dam/donaldson/shared-assets/brands-logos/donaldson-logos/Donaldson-horizontal-blueBox-RGB.png (downsampled, no visual redesign)

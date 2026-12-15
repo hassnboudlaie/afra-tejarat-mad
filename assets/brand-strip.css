@@ -1,0 +1,17 @@
+.af-brand-strip{margin-block:18px 22px;max-inline-size:540px}
+.af-brand-title{display:block;color:#f5e6bf;font-size:.95rem;font-weight:750;margin-block-end:6px}
+.af-brand-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#fff;border:1px solid #e8dfc7;border-radius:8px;overflow:hidden}
+.af-brand-strip li{min-width:0;display:grid;place-items:center;min-height:53px;padding:8px 7px;background:white}
+.af-brand-strip li+li{border-inline-start:1px solid #ece9e1}
+.af-brand-strip img{display:block;height:28px;width:100%;max-width:112px;object-fit:contain}
+.af-brand-strip img[src$="/cat.svg"]{max-width:60px}
+.af-brand-hint{display:block;color:#e4e9e9;font-size:.83rem;line-height:1.55;margin-block-start:6px}
+@media(max-width:390px){.af-brand-strip ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#dedbd1}.af-brand-strip li{min-height:43px}.af-brand-strip li+li{border:0}.af-brand-strip img{height:25px}}
+/* The Afra lockup is the page identity; the four product brands are secondary. */
+.site-header .header-inner .brand img{display:block;width:250px;height:auto;max-inline-size:100%}
+.afra-intl .intl-header img{width:242px;height:auto;max-inline-size:100%}
+@media(min-width:1121px) and (max-width:1220px){.site-header .header-inner .brand img{width:205px}}
+@media(max-width:700px){.site-header .header-inner .brand img{width:195px}.afra-intl .intl-header img{width:214px}}
+@media(max-width:360px){.site-header .header-inner .brand img{width:178px}.afra-intl .intl-header img{width:194px}}
+@media(max-width:700px){.site-header .header-inner>.brand{flex:0 1 195px}}
+@media(max-width:360px){.site-header .header-inner>.brand{flex-basis:178px}}
