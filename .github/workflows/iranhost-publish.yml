@@ -1,0 +1,143 @@
+name: IranHost - publish website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'content/**'
+      - 'about/**'
+      - 'capabilities/**'
+      - 'contact-us/**'
+      - 'credits/**'
+      - 'en/**'
+      - 'how-we-work/**'
+      - 'markets/**'
+      - 'news/**'
+      - 'privacy/**'
+      - 'products/**'
+      - 'request-quote/**'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'scripts/build.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: iranhost-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate source
+        run: node scripts/check.mjs
+      - name: Prepare and validate public website only
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, xml.etree.ElementTree as ET
+          root = pathlib.Path('publish')
+          root.mkdir()
+          folders = set('assets content about capabilities contact-us credits en how-we-work markets news privacy products request-quote'.split())
+          extensions = set('.html .css .mjs .js .json .svg .png .jpg .jpeg .webp .gif .ico .ttf .woff .woff2 .txt .xml .pdf .avif'.split())
+          top = {'index.html','robots.txt','sitemap.xml'}
+          old = 'https://hassnboudlaie.github.io/afra-tejarat-mad/'
+          new = 'https://aframad.com/'
+          for name in subprocess.check_output(['git','ls-files','-z']).decode().split('\0'):
+              if not name: continue
+              p = pathlib.Path(name)
+              if name not in top and (len(p.parts)<2 or p.parts[0] not in folders or p.suffix.lower() not in extensions): continue
+              if any(x.startswith('.') for x in p.parts) or p.is_symlink() or not p.is_file(): raise RuntimeError('Unexpected public path')
+              b = p.read_bytes()
+              if p.suffix in {'.html','.xml','.txt','.mjs','.js','.json','.css'}:
+                  s = b.decode('utf-8')
+                  s = s.replace(old,new)
+                  if p.suffix in {'.html','.mjs','.js'}:
+                      import re
+                      s = re.sub(r'(?:\.\./|\./)*admin/\?lang=',old+'admin/?lang=',s)
+                      s = s.replace("${root}admin/?lang=",old+'admin/?lang=')
+                  if name=='robots.txt': s=s.replace('/afra-tejarat-mad/admin/','/admin/')
+                  b=s.encode('utf-8')
+              dest=root/p
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(b)
+          assert 'https://aframad.com/' in (root/'index.html').read_text()
+          assert 'Sitemap: https://aframad.com/sitemap.xml' in (root/'robots.txt').read_text()
+          for elem in ET.parse(root/'sitemap.xml').getroot().iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
+              assert elem.text.startswith(new), 'Wrong sitemap domain'
+              target=elem.text[len(new):]
+              assert (root/(target+'index.html' if not target or target.endswith('/') else target)).is_file(), 'Missing sitemap page'
+          assert (root/'assets/site.mjs').is_file() and (root/'content/site.json').is_file()
+          print('Prepared',sum(p.is_file() for p in root.rglob('*')),'public files; no source, ZIP, personal or admin folders.')
+          PY
+      - name: Publish via verified encrypted FTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, ssl, ftplib, pathlib, io, uuid
+          root=pathlib.Path('publish')
+          def read(ftp,name):
+              out=io.BytesIO()
+              ftp.retrbinary('RETR '+name,out.write)
+              return out.getvalue()
+          try:
+              with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=30) as ftp:
+                  ftp.connect(os.environ['FTP_SERVER'],21)
+                  ftp.auth()
+                  ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
+                  ftp.prot_p()
+                  base=ftp.pwd()
+                  if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]:
+                      raise RuntimeError('Unexpected website root')
+                  files=sorted((p for p in root.rglob('*') if p.is_file()),key=lambda p:(p.suffix=='.html',p.name=='index.html',str(p)))
+                  count=0
+                  for p in files:
+                      rel=p.relative_to(root)
+                      ftp.cwd(base)
+                      for part in rel.parts[:-1]:
+                          try: ftp.cwd(part)
+                          except ftplib.error_perm:
+                              ftp.mkd(part)
+                              ftp.cwd(part)
+                      data=p.read_bytes()
+                      try:
+                          if read(ftp,rel.name)==data: continue
+                      except ftplib.error_perm as exc:
+                          if not str(exc).startswith('550'): raise
+                      temp='.afra-upload-'+uuid.uuid4().hex
+                      try:
+                          ftp.storbinary('STOR '+temp,io.BytesIO(data))
+                          if read(ftp,temp)!=data: raise RuntimeError('Upload integrity check failed')
+                          ftp.rename(temp,rel.name)
+                          if read(ftp,rel.name)!=data: raise RuntimeError('Published file integrity check failed')
+                      finally:
+                          try: ftp.delete(temp)
+                          except ftplib.error_perm: pass
+                      count+=1
+                  print('PASS: encrypted upload and remote byte verification;',count,'files updated. Unrelated files were not deleted.')
+          except Exception as exc:
+              print('FAIL: '+type(exc).__name__)
+              raise SystemExit(1)
+          PY
+      - name: Verify live website
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in index.html en/index.html robots.txt sitemap.xml assets/site.mjs; do
+            ok=0
+            for attempt in 1 2 3; do
+              if curl --proto '=https' -fsSL --max-time 25 -H 'Cache-Control: no-cache' "https://aframad.com/$file?deploy=$GITHUB_SHA" -o /tmp/afra-live && cmp -s "publish/$file" /tmp/afra-live; then
+                ok=1; break
+              fi
+              sleep 3
+            done
+            test "$ok" = 1 || { echo "::error::Live file not verified: $file"; exit 1; }
+            echo "PASS: $file"
+          done
