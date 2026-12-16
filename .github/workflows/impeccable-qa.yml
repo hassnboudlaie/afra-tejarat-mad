@@ -31,17 +31,27 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          repo="$(basename "$GITHUB_REPOSITORY")"
-          base="https://hassnboudlaie.github.io/$repo"
-          if [[ "$repo" == "afra-tejarat-mad" ]]; then file="assets/site.css"; else file="impeccable.css"; fi
-          matched=0
-          for attempt in $(seq 1 25); do
-            if curl -fsSL --max-time 20 "$base/$file" -o /tmp/impeccable-css &&
-               curl -fsSL --max-time 20 "$base/index.html" -o /tmp/impeccable-index &&
-               cmp -s "$file" /tmp/impeccable-css &&
-               cmp -s index.html /tmp/impeccable-index; then
-               matched=1;echo "PASS deployed bytes match main: $repo";break
-            fi
-            sleep 12
+          base="https://aframad.com"
+          legacy="https://hassnboudlaie.github.io/afra-tejarat-mad"
+          files=(index.html assets/site.css assets/management.css about/index.html en/about/index.html)
+          for lang in "" en/; do
+            for person in hasan-boudlaie ghadar-boudaghi; do
+              files+=("${lang}about/$person/index.html")
+            done
           done
-          test "$matched" -eq 1 || { echo "::error::Live release does not match"; exit 1; }
+          verify() {
+            curl -fsSL --max-time 15 "$legacy/index.html?v=$GITHUB_SHA" -o /tmp/pages-home || return 1
+            grep -Fq 'rel="canonical" href="https://aframad.com/"' /tmp/pages-home || return 1
+            grep -Fq 'url=https://aframad.com/' /tmp/pages-home || return 1
+            for file in "${files[@]}"; do
+              sed "s|$legacy/|$base/|g" "$file" >/tmp/expected
+              curl -fsSL --max-time 20 "$base/$file?v=$GITHUB_SHA" -o /tmp/actual || return 1
+              cmp -s /tmp/expected /tmp/actual || { echo "Waiting for $file"; return 1; }
+            done
+          }
+          for attempt in $(seq 1 36); do
+            if verify; then echo "PASS: Pages forwarding and production pages match this revision"; exit 0; fi
+            sleep 18
+          done
+          echo "::error::Afra production verification failed"
+          exit 1
