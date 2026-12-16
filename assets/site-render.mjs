@@ -115,7 +115,7 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
   const sectors=[
     ['wheel-loader.webp',localized('ماشین‌آلات سنگین و قطعات یدکی','Heavy equipment and spare parts'),localized('کاترپیلار، کوماتسو و سایر برندها','Caterpillar, Komatsu and others'),link('detail')+'?id=heavy-equipment',localized('لودر سنگین در محوطهٔ خاک‌برداری','Heavy wheel loader at an earthmoving site')],
     ['catalogue-corebits.webp',localized('حفاری و قطعات D65','Drilling and D65 parts'),localized('SmartROC D65','SmartROC D65'),referenceHref,localized('مته‌های نمونه‌برداری','Core drill bits')],
-    [null,localized('قطعات یدکی بنز مایلر','Mercedes-Benz Meiller parts'),localized('بر اساس مدل و شمارهٔ فنی','Vehicle model and part number'),link('quote')+'?category=heavy-equipment&item=meiller',''],
+    ['catalogue-crankshaft.webp',localized('قطعات یدکی بنز مایلر','Mercedes-Benz Meiller parts'),localized('بر اساس مدل و شمارهٔ فنی','Vehicle model and part number'),link('quote')+'?category=heavy-equipment&item=meiller',localized('تصویر نمونهٔ میل‌لنگ موتور','Illustrative engine crankshaft photo')],
     ['logistics.webp',localized('واردات، صادرات و ترخیص','Import, export and customs coordination'),localized('اروپا و چین','Europe and China'),tradeHref,localized('جرثقیل‌های بندری و بار صنعتی','Port cranes and industrial cargo')]
   ];
   const featured=sectors.map(([photo,title,detail,href,alt])=>

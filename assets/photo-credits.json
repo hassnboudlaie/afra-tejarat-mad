@@ -1,6 +1,17 @@
 {
   "photos": [
     {
+      "file": "assets/photos/catalogue-crankshaft.webp",
+      "title": "Crankshaft",
+      "author": "Alex Kovach",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Crankshaft.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "changes": "Resized and converted to WebP; display may crop.",
+      "attribution_required": true,
+      "representation_note": "Illustrative engine crankshaft photo. Not a photo of a specific Meiller part or Afra stock."
+    },
+    {
       "file": "assets/photos/chemicals.webp",
       "title": "Industrial chemical-storage warehouse",
       "author": "PxHere contributor (not named on source page)",
