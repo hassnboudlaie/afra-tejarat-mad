@@ -1,0 +1,29 @@
+# Pages serves the roadmap and forwarding pages. IranHost uses the original source.
+plugins: []
+exclude:
+  - index.html
+  - about
+  - ar
+  - capabilities
+  - contact-us
+  - credits
+  - en
+  - how-we-work
+  - markets
+  - news
+  - privacy
+  - products
+  - request-quote
+  - tr
+  - zh
+  - sitemap.xml
+  - robots.txt
+  - scripts
+  - qa
+  - redesign-src
+  - redesign
+  - review-home
+  - pilot-v2.html
+  - README.md
+  - AGENTS.md
+  - Hasan_Boudlaie_Personal_Site_GitHub_Package.zip
