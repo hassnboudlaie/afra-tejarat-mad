@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-three-1';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-team-1';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -269,3 +269,22 @@ if(page==='quote'){
 }
 
 document.body.dataset.ready="true";
+
+// About stays a regular link without JavaScript.
+for(const entry of document.querySelectorAll('.afra-dock a,#main-nav a')){
+ if(entry.getAttribute('href')!==root+(lang==='en'?'en/':'')+routes.about)continue;
+ entry.setAttribute('aria-haspopup','dialog');
+ entry.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!globalThis.HTMLDialogElement)return;
+  event.preventDefault();
+  const fa=lang==='fa',panel=document.createElement('dialog');
+  panel.className='atm-panel';panel.setAttribute('aria-labelledby','atm-title');
+  panel.innerHTML=`<div><form method="dialog"><button aria-label="${fa?'بستن':'Close'}">×</button></form><h2 id="atm-title">${l.about}</h2></div><a href="${entry.href}">${fa?'معرفی شرکت':'Company overview'}</a><a href="${entry.href}#management">${fa?'مدیریت و توسعهٔ کسب‌وکار':'Management and business development'}</a><a href="${root+(fa?'':'en/')+routes.capabilities}">${l.capabilities}</a><a href="${root+(fa?'':'en/')+routes.contact}">${l.contact}</a>`;
+  const mobileMenu=menuButton?.getAttribute('aria-expanded')==='true';
+  if(mobileMenu)setMenu(false);
+  document.body.append(panel);
+  panel.addEventListener('close',()=>{panel.remove();(mobileMenu?menuButton:entry).focus()},{once:true});
+  panel.addEventListener('click',e=>{if(e.target.closest('a'))panel.close();else if(e.target===panel){const b=panel.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right)panel.close()}});
+  panel.showModal();
+ });
+}
