@@ -640,3 +640,22 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
  html body[data-page="home"] .header-inner>.brand img{width:185px}
  html body.ag .ag-brand img{width:150px}
 }
+
+/* Brand consistency: same original bilingual logo on a white field in the footer. */
+html body .site-footer .footer-brand>.footer-logo{
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+ background:#fff!important;padding:8px 10px;border:0;border-radius:4px;
+ max-inline-size:100%;width:fit-content;overflow:hidden;
+}
+html body .site-footer .footer-logo img{
+ display:block;width:220px;max-inline-size:100%;height:auto;
+ background:#fff!important;filter:none!important;opacity:1;mix-blend-mode:normal;
+}
+@media (max-width:767px), (max-width:900px) and (pointer:coarse) and (hover:none){
+ html body .site-footer .footer-logo img{width:190px}
+ html body[data-page="home"] .site-footer .footer-logo img{width:195px}
+}
+@media(max-width:360px){
+ html body .site-footer .footer-logo img{width:172px}
+ html body[data-page="home"] .site-footer .footer-logo img{width:185px}
+}
