@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "smartroc-d65-parts",
+    "date": "2026-12-17",
+    "minutes": 3,
+    "quote": "request-quote/?reference=smartroc-d65",
+    "image": "drilling-rig.webp",
+    "imageWidth": 1400,
+    "imageHeight": 934,
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Drilling_rig_and_a_digger_at_a_construction_site_in_Tuntorp.jpg",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "sources": [
+      {"href": "https://www.epiroc.com/en-us/techinfo", "fa": "اپیراک: جست‌وجوی کاتالوگ با سریال دستگاه و کد قطعه", "en": "Epiroc Techinfo: finding parts catalogues by serial or part number"},
+      {"href": "https://www.epiroc.com/content/dam/epiroc/local-countries/australia/documents/Epiroc%20D65%20complete%20hose%20kits.pdf#page=3", "fa": "اپیراک: جدول کیت‌های شیلنگ SmartROC D65، صفحهٔ ۳", "en": "Epiroc: SmartROC D65 hose kit table, page 3"}
+    ],
+    "fa": {
+      "displayDate": "۲۶ آذر ۱۴۰۵",
+      "title": "برای خرید قطعهٔ D65، از پلاک دستگاه شروع کنید",
+      "summary": "دو فروشنده قیمت داده‌اند، اما هنوز معلوم نیست دربارهٔ یک قطعه حرف می‌زنند. یک راهنمای عملی برای گرفتن استعلام دقیق‌تر.",
+      "photo": "تصویر موضوعی: دستگاه حفاری SmartROC T40، نه D65.",
+      "photoAlt": "دستگاه حفاری و بیل مکانیکی در محوطهٔ سنگی",
+      "sceneHeading": "دو قیمت رسید؛ برای یک قطعه یا دو قطعه؟",
+      "scene": [
+        "ساعت هفت صبح است. در این سناریوی فرضی، سرپرست تعمیرگاه یک عکس از حسگر تعویض میله می‌فرستد و می‌نویسد: «برای D65 می‌خواهیم، فوری.» تا ظهر دو پیشنهاد می‌رسد. اولی قیمت کمتری دارد و فقط نوشته «حسگر D65». دومی قیمت اولیه را مشروط به دیدن شمارهٔ سریال دستگاه و عکس اتصال کرده است. مدیر خرید قبل از انتخاب باید یک سؤال را جواب بدهد: این دو فروشنده دقیقاً چه قطعه‌ای را پیشنهاد می‌کنند؟"
+      ],
+      "evidenceHeading": "مدل دستگاه، شروعِ شناسایی قطعه است",
+      "evidence": "در جدول کیت شیلنگ D65، اپیراک برای دو سازوکار پیشروی زنجیری و کابلی، کدهای جدا آورده و حتی به تغییر سازوکار پس از ارتقای دستگاه اشاره کرده است. این مثال دربارهٔ شیلنگ است و چیزی دربارهٔ سازگاری حسگر ثابت نمی‌کند. نکتهٔ خرید این است که کد قطعه و سریال دستگاه را کنار هم بررسی کنیم.",
+      "testPrompt": "انتخاب شما: درخواست خرید را با پیشنهاد ارزان‌تر ببندیم؟",
+      "testAnswer": "با این اطلاعات هنوز نه. از هر دو فروشنده بخواهید کد قطعه، مبنای تأیید سازگاری و موعد تحویل را مکتوب کنند. اگر قطعهٔ جایگزین پیشنهاد شد، مشخص کنند از چه نظر معادل است و سازگاری آن برای دستگاه شما چگونه بررسی شده است.",
+      "checkHeading": "پیش از استعلام، این چهار مورد را آماده کنید",
+      "checks": [
+        ["مدل و سریال", "عکس خوانا از پلاک دستگاه بگیرید."],
+        ["شمارهٔ فنی", "کد روی قطعهٔ فعلی یا در کاتالوگ همان دستگاه را بنویسید. اگر کد خوانا نیست، حدس نزنید."],
+        ["نمای اتصال", "عکس واضح از نوشته‌ها و اتصال قطعه بفرستید. عکس برای شناسایی اولیه است، نه تأیید نهایی سازگاری."],
+        ["تعداد و مقصد تحویل", "اگر قطعه فوری لازم است، تاریخ موردنیاز را هم بگویید."]
+      ],
+      "closing": "در سناریوی ما، مدیر خرید از تعمیرگاه عکس پلاک گرفت و همان بستهٔ اطلاعاتی را برای هر دو فروشنده فرستاد. حالا می‌توانست ببیند هر پیشنهاد دقیقاً برای چیست، چه زمانی تحویل می‌شود و کدام تفاوت واقعاً ارزش هزینه دارد.",
+      "ctaHeading": "حسگر تعویض میلهٔ D65 را استعلام کنید",
+      "ctaHelp": "با شمارهٔ فنی یا عکس اتصال، مدل و سریال دستگاه شروع کنید. سازگاری و امکان تأمین پس از بررسی مشخصات روشن می‌شود.",
+      "cta": "آماده‌کردن استعلام حسگر D65"
+    },
+    "en": {
+      "displayDate": "17 December 2026",
+      "title": "Buying a SmartROC D65 part? Start with the machine plate",
+      "summary": "Two suppliers have replied. Before comparing prices, find out whether they are quoting the same part.",
+      "photo": "Illustrative photograph: a SmartROC T40 drill rig, not a D65.",
+      "photoAlt": "A drill rig and an excavator working on rocky ground",
+      "sceneHeading": "Two prices. Are they for the same part?",
+      "scene": [
+        "It is seven in the morning. In this fictional scenario, the workshop supervisor sends a photograph of a rod-change sensor. The message reads, “For the D65. Urgent.” Two replies arrive by noon. The cheaper one just says “D65 sensor”; the other gives an indicative price, subject to seeing the machine serial number and a clear photograph of the connector. Before choosing, the buyer needs to know what each supplier is actually offering."
+      ],
+      "evidenceHeading": "The model name is a starting point",
+      "evidence": "Epiroc’s D65 hose-kit table lists different kits for chain-feed and rope-feed configurations, and accounts for machines upgraded to chain feed. That example is about hoses; it does not establish sensor compatibility. The procurement takeaway is to check the part number against the machine serial number and configuration.",
+      "testPrompt": "Would you place the order against the cheaper quote?",
+      "testAnswer": "Not on the information available. Ask both suppliers to confirm the part number, the basis for checking fit, and the delivery date in writing. If a substitute is offered, ask how its equivalence and fit were determined for your machine.",
+      "checkHeading": "Four things to gather before requesting a quote",
+      "checks": [
+        ["Model and serial number", "Take a clear photograph of the machine identification plate."],
+        ["Part number", "Use the code on the existing part or in the catalogue for that machine. If it is unreadable, do not guess."],
+        ["Connector and markings", "Send clear photos of both. Photos help identify a candidate; they do not prove compatibility."],
+        ["Quantity and delivery destination", "If the part is urgent, include the date it is required."]
+      ],
+      "closing": "In our scenario, the buyer got a photograph of the plate and sent exactly the same information to both suppliers. Only then could they compare what each quote covered, when it could arrive and whether the price difference mattered.",
+      "ctaHeading": "Request a quote for a D65 rod-change sensor",
+      "ctaHelp": "Start with the part number or a connector photo, plus the machine model and serial number. Fit and availability need to be checked against those details.",
+      "cta": "Prepare a D65 sensor enquiry"
+    }
+  }
+]
