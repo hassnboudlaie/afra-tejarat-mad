@@ -659,3 +659,12 @@ html body .site-footer .footer-logo img{
  html body .site-footer .footer-logo img{width:172px}
  html body[data-page="home"] .site-footer .footer-logo img{width:185px}
 }
+
+/* Arad — geometric Persian typeface, SIL OFL 1.1; local WOFF2, Vazirmatn fallback. */
+@font-face{font-family:Arad;src:url('./fonts/AradVF.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+html[lang=fa],html[lang=ar]{--font:Arad,Vazirmatn,Tahoma,sans-serif;--heading:Arad,Vazirmatn,Tahoma,sans-serif}
+html[lang=fa] body,html[lang=ar] body{font-family:var(--font)}
+html[lang=fa] :is(h1,h2,h3,h4),html[lang=ar] :is(h1,h2,h3,h4){letter-spacing:normal;font-weight:700}
+html[lang=fa] body.ag{font-family:var(--font)}
+html[lang=fa] body.ag :is(h1,h2,h3){font-family:var(--heading);font-weight:700}
+html[lang=ar] .intl-header,html[lang=ar] .intl-wrap{font-family:var(--font)}
