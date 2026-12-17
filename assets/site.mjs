@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-customer-audit-1';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-trade-services-1';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -275,19 +275,20 @@ if(page==='quote'){
  const trade=document.getElementById('trade-inquiry');
  if(tradeMode&&trade){
   document.getElementById('parts-inquiry').hidden=true;trade.hidden=false;
-  document.getElementById('af-quote-title').textContent=lang==='fa'?'درخواست واردات و ترخیص':'Import and customs inquiry';
+  document.getElementById('af-quote-title').textContent=lang==='fa'?'درخواست خدمات بازرگانی':'Trade services enquiry';
   document.querySelector('[data-inquiry="parts"]').removeAttribute('aria-current');
   document.querySelector('[data-inquiry="trade"]').setAttribute('aria-current','page');
   const tf=document.getElementById('trade-form'),tr=document.getElementById('trade-review');
   const fields=['goods','origin','route','contact'];
+  const required=fields.filter(key=>tf.elements.namedItem(key).required);
   for(const key of fields)tf.elements.namedItem(key).addEventListener('input',e=>e.target.setCustomValidity(''));
   tf.addEventListener('submit',e=>{
    e.preventDefault();
-   for(const key of fields){const field=tf.elements.namedItem(key);field.value=field.value.trim();field.setCustomValidity(field.value?'':l.valid);}
+   for(const key of required){const field=tf.elements.namedItem(key);field.value=field.value.trim();field.setCustomValidity(field.value?'':l.valid);}
    if(!tf.reportValidity())return;
    const values=Object.fromEntries(new FormData(tf));const fa=lang==='fa';
-   const subject=fa?'درخواست واردات و ترخیص':'Import and customs inquiry';
-   const fieldLabels=fa?['نوع کالا','کشور مبدأ','مسیر حمل یا مقصد','راه تماس','توضیحات']:['Type of goods','Origin country','Shipping route or destination','Contact','Notes'];
+   const subject=fa?'درخواست خدمات بازرگانی':'Trade services enquiry';
+   const fieldLabels=fa?['کالا یا خدمت','کشور مبدأ','مسیر حمل یا مقصد','راه تماس','توضیحات']:['Goods or services','Origin country','Shipping route or destination','Contact','Notes'];
    const lines=[subject,'',...[...fields,'notes'].flatMap((key,i)=>values[key].trim()?[fieldLabels[i]+': '+values[key].trim()]:[])];
    const message=lines.join('\n');
    document.getElementById('trade-summary').textContent=message;
