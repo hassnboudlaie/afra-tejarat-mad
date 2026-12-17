@@ -416,6 +416,7 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
   .af-news-preview .af-news-list > li:nth-child(n+4) { display:none }
   .af-news .af-story-title { font-size: 1.03rem }
   .af-news-archive .af-story-summary { display: none }
+  .af-news-archive li:is([data-news-topic="رویدادها"],[data-news-topic="Industry events"]) .af-story-summary { display: block; font-size: clamp(.98rem, 3.8vw, 1.08rem); line-height: 1.7 }
   .af-reference-result > span > span { display: none }
 }
 @media (max-width: 460px) {
