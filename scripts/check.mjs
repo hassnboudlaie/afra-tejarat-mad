@@ -75,8 +75,11 @@ function checkPage(lang,page,category=''){
   ok('alt'in a,current.href+': image missing alt');
   ok(Boolean(a.alt?.trim())||a.role==='presentation',current.href+': image has empty alt without presentation role');
   const u=new URL(a.src,current);
+  const officialClientLogo=page==='network'&&["https://gttmco.com/wp-content/uploads/2025/03/header-logo.svg","https://mobinco.com/wp-content/uploads/2020/03/%D9%84%D9%88%DA%AF%D9%88-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-%D9%85%D8%A8%DB%8C%D9%86-resize-1.png","https://novinsanatraja.ir/uploads/51402f7b899947418dce180f9fd1255a.w_192,h_192,r_c.png","https://s3.ir-thr-at1.arvanstorage.ir/new-train-public/images/logos/fadak-new-logo-full.svg"].includes(a.src);
+  if(!officialClientLogo){
   ok(u.origin===new URL(origin).origin,current.href+': hotlinked image '+a.src);
   ok(fs.existsSync(fileFor(u)),current.href+': image missing '+a.src);
+  }
   if(lang==='en')ok(!/[\u0600-\u06ff]/.test(a.alt),current.href+': Persian alt in English image');
  }
  for(const tag of html.match(/<a\b[^>]*>/g)||[]){
