@@ -623,3 +623,20 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
  html body main .af-bod-catalog .af-bod-sector h3,html body main .af-client-card h3,html body main .af-lookup-results h2,html body main .intl-grid h3{font-size:17px!important}
  html body main .af-client-card h3{font-size:14px!important}
 }
+
+/* Mobile brand visibility: enlarge the complete bilingual logo without distortion. */
+@media (max-width:767px), (max-width:900px) and (pointer:coarse) and (hover:none){
+ html body .header-inner>.brand{flex:0 1 190px;min-inline-size:0;max-inline-size:62%}
+ html body .header-inner>.brand img{width:190px;height:auto;max-inline-size:100%}
+ html body[data-page="home"] .header-inner>.brand{flex-basis:195px}
+ html body[data-page="home"] .header-inner>.brand img{width:195px}
+ html body.ag .ag-brand img{width:clamp(150px,43vw,185px);height:auto;max-inline-size:100%}
+ html body .intl-header img{width:200px;height:auto;max-inline-size:100%}
+}
+@media (max-width:360px){
+ html body .header-inner>.brand{flex-basis:172px}
+ html body .header-inner>.brand img{width:172px}
+ html body[data-page="home"] .header-inner>.brand{flex-basis:185px}
+ html body[data-page="home"] .header-inner>.brand img{width:185px}
+ html body.ag .ag-brand img{width:150px}
+}
