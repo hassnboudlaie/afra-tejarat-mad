@@ -1,6 +1,17 @@
 {
   "photos": [
     {
+      "file": "assets/photos/mercedes-2624-dump-truck.webp",
+      "title": "Mercedes-Benz 2624 dump truck",
+      "author": "Stuart C. Wegenka / U.S. Marine Corps",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_2624_in_Iraq.jpg",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Marines",
+      "changes": "Resized and converted to WebP; display may crop.",
+      "attribution_required": false,
+      "representation_note": "Photograph of a Mercedes-Benz 2624; no representation of Afra inventory."
+    },
+    {
       "file": "assets/photos/catalogue-crankshaft.webp",
       "title": "Crankshaft",
       "author": "Alex Kovach",
