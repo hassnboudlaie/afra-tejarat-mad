@@ -58,12 +58,12 @@
       "en": "Connecting industrial needs\nwith sourcing possibilities."
     },
     "description": {
-      "fa": "تمرکز افرا تجارت ماد بر تأمین بین‌سازمانی تجهیزات، قطعات یدکی و مواد صنعتی است. مشخصات فنی را روشن می‌کنیم، گزینه‌های تأمین را بررسی می‌کنیم و پیشنهادها و فرآیند تحویل را با طرف‌های مرتبط هماهنگ می‌کنیم.",
-      "en": "Afra Tejarat Mad focuses on B2B sourcing of equipment, spare parts and industrial materials. We clarify specifications, explore supply options and coordinate quotations and delivery requirements with the parties involved."
+      "fa": "تأمین تجهیزات، قطعات یدکی و مواد صنعتی؛ از استعلام تا هماهنگی تحویل.",
+      "en": "B2B sourcing of equipment, spare parts and industrial materials, from inquiry to delivery coordination."
     },
     "approach": {
-      "fa": "مبنای همکاری ما مشخصات روشن، ارتباط مستقیم، مقایسه مستند و پیگیری منظم است. موجودی، مبدأ، اصالت، مدارک و زمان تحویل برای هر استعلام به‌صورت جداگانه بررسی می‌شود.",
-      "en": "Our approach is built on clear specifications, direct communication, documented comparison and consistent follow-through. Availability, origin, authenticity, documentation and lead time are reviewed individually for each inquiry."
+      "fa": "بررسی مشخصات، اصالت، مبدأ، مدارک و زمان تحویل برای هر استعلام.",
+      "en": "Specifications, authenticity, origin, documents and lead times reviewed for each inquiry."
     }
   },
   "categories": [
@@ -316,8 +316,8 @@
         "en": "International Sourcing"
       },
       "description": {
-        "fa": "جست‌وجوی هدفمند تجهیزات، قطعات و مواد در بازارهای مرتبط با نیاز پروژه.",
-        "en": "A focused search for equipment, components and materials across relevant sourcing markets."
+        "fa": "جست‌وجوی تجهیزات، قطعات و مواد در بازارهای هدف.",
+        "en": "Equipment, parts and materials sourcing."
       }
     },
     {
@@ -327,8 +327,8 @@
         "en": "Supplier Identification"
       },
       "description": {
-        "fa": "شناسایی سازندگان و فروشندگان تخصصی و بررسی اولیه تناسب گزینه‌ها با درخواست.",
-        "en": "Identifying manufacturers and specialist suppliers, with an initial review of their fit for the requirement."
+        "fa": "شناسایی سازندگان و فروشندگان تخصصی.",
+        "en": "Identify manufacturers and specialist suppliers."
       }
     },
     {
@@ -338,8 +338,8 @@
         "en": "Procurement Coordination"
       },
       "description": {
-        "fa": "تنظیم استعلام، پیگیری پاسخ‌ها و روشن‌کردن موارد باز در پیشنهادهای دریافت‌شده.",
-        "en": "Structuring RFQs, following up responses and clarifying open points in received offers."
+        "fa": "تنظیم استعلام و پیگیری پیشنهادها.",
+        "en": "Prepare RFQs and follow up on offers."
       }
     },
     {
@@ -349,8 +349,8 @@
         "en": "Technical & Commercial Evaluation"
       },
       "description": {
-        "fa": "مقایسه مشخصات، مبدأ، مدارک، زمان تحویل و شرایط تجاری برای تصمیم‌گیری آگاهانه.",
-        "en": "Comparing specifications, origin, documentation, lead times and commercial terms to support informed decisions."
+        "fa": "مقایسه مشخصات، قیمت، مدارک و زمان تحویل.",
+        "en": "Compare specifications, price, documents and lead times."
       }
     },
     {
@@ -360,8 +360,8 @@
         "en": "Logistics & Delivery Coordination"
       },
       "description": {
-        "fa": "هماهنگی بسته‌بندی، اسناد، مقصد و الزامات تحویل با فروشنده و طرف‌های حمل.",
-        "en": "Coordinating packing, documentation, destination and handover requirements with suppliers and logistics providers."
+        "fa": "هماهنگی بسته‌بندی، اسناد و تحویل.",
+        "en": "Coordinate packing, documents and delivery."
       }
     }
   ],
@@ -372,8 +372,8 @@
         "en": "Prepare and send your request"
       },
       "description": {
-        "fa": "کالا، تعداد و مقصد تحویل را بنویسید. فرم فقط متن را آماده می‌کند؛ برای ارسال، در واتس‌اپ یا ایمیل دکمهٔ ارسال را بزنید.",
-        "en": "List the item, quantity and delivery destination. The form prepares a draft; send it yourself from WhatsApp or email."
+        "fa": "کالا، تعداد و مقصد را وارد کنید؛ سپس پیام را در واتس‌اپ یا ایمیل ارسال کنید.",
+        "en": "Enter item, quantity and destination, then send via WhatsApp or email."
       }
     },
     {
@@ -382,8 +382,8 @@
         "en": "Clarify the specifications"
       },
       "description": {
-        "fa": "برای قطعهٔ یدکی، شمارهٔ فنی را بنویسید. اگر آن را ندارید، مدل و سریال دستگاه یا عکس پلاک و شرح کوتاه را همراه پیام بفرستید.",
-        "en": "For a spare part, include the part number. If you don’t have it, send the machine model and serial number or a data-plate photo with a brief description."
+        "fa": "شماره فنی یا مدل، سریال و عکس پلاک دستگاه را بفرستید.",
+        "en": "Send the part number, or model, serial and data-plate photo."
       }
     },
     {
@@ -392,8 +392,8 @@
         "en": "Identify supply options"
       },
       "description": {
-        "fa": "تأمین‌کنندگان مرتبط را شناسایی و استعلام را پیگیری می‌کنیم.",
-        "en": "We identify relevant suppliers and follow through on the inquiry."
+        "fa": "شناسایی تأمین‌کنندگان و پیگیری استعلام.",
+        "en": "Identify suppliers and follow up."
       }
     },
     {
@@ -402,8 +402,8 @@
         "en": "Compare the offers"
       },
       "description": {
-        "fa": "برای مقایسه، مشخصات، تعداد و نقطهٔ تحویل را یکسان می‌گیریم؛ بعد قیمت، زمان تحویل و هزینه‌های خارج از پیشنهاد را جدا می‌کنیم.",
-        "en": "We compare offers on the same specifications, quantity and delivery point, then separate price, lead time and any excluded costs."
+        "fa": "مقایسه قیمت، زمان تحویل و هزینه‌های جانبی با مشخصات یکسان.",
+        "en": "Compare price, lead time and excluded costs on equal specifications."
       }
     },
     {
@@ -412,8 +412,8 @@
         "en": "Coordinate supply & delivery"
       },
       "description": {
-        "fa": "پس از تأیید، مراحل سفارش، مدارک و تحویل با طرف‌های مرتبط پیگیری می‌شود.",
-        "en": "Following approval, we coordinate order progress, documentation and delivery with the relevant parties."
+        "fa": "پیگیری سفارش، مدارک و تحویل پس از تأیید.",
+        "en": "Coordinate order, documents and delivery after approval."
       }
     }
   ],
@@ -430,8 +430,8 @@
         "en": "Requirements & project coordination"
       },
       "description": {
-        "fa": "ارتباط با متقاضیان صنعتی و روشن‌کردن نیازهای فنی، تجاری و تحویل.",
-        "en": "Working with industrial clients to clarify technical, commercial and delivery requirements."
+        "fa": "بررسی نیاز فنی و تجاری مشتریان صنعتی.",
+        "en": "Industrial customer requirements."
       }
     },
     {
@@ -446,8 +446,8 @@
         "en": "Supplier discovery & sourcing"
       },
       "description": {
-        "fa": "بررسی گزینه‌های سازنده و تأمین‌کننده برای تجهیزات، متریال و قطعات موردنیاز.",
-        "en": "Exploring manufacturer and supplier options for equipment, materials and components."
+        "fa": "بررسی سازندگان تجهیزات، قطعات و متریال.",
+        "en": "Equipment, parts and materials manufacturers."
       }
     },
     {
@@ -462,8 +462,8 @@
         "en": "Sourcing & delivery coordination"
       },
       "description": {
-        "fa": "پیگیری استعلام‌ها و هماهنگی الزامات تحویل منطقه‌ای با طرف‌های مرتبط.",
-        "en": "Following up sourcing inquiries and coordinating regional handover requirements."
+        "fa": "پیگیری استعلام و هماهنگی تحویل.",
+        "en": "Inquiry follow-up and delivery coordination."
       }
     },
     {
@@ -478,8 +478,8 @@
         "en": "Regional sourcing connections"
       },
       "description": {
-        "fa": "جست‌وجوی گزینه‌های تأمین و بررسی امکان تحویل محلی متناسب با هر پروژه.",
-        "en": "Exploring regional supply options and local handover arrangements for individual projects."
+        "fa": "بررسی تأمین و تحویل منطقه‌ای.",
+        "en": "Regional sourcing and delivery options."
       }
     }
   ],
@@ -514,7 +514,21 @@
       "سندویک گزارش کرده است که یک لودر باتری‌دار نزدیک به ده ماه در معدن مسی در شیلی کنار ماشین‌آلات دیزلی کار کرده است. گزارش به تجربهٔ همان سایت می‌پردازد و برای نتیجه‌گیری دربارهٔ هزینه یا عملکرد در معدن‌های دیگر کافی نیست.",
       "Sandvik reports that a battery-electric loader worked alongside diesel machines for nearly ten months at a copper mine in Chile. The account describes that site’s experience; it does not establish costs or performance at other mines."
     ],
-    ["2026-12-10","۱۹ آذر ۱۴۰۵","10 Dec 2026","آسیاب غلتکی عمودی در فرآوری مواد معدنی","Vertical roller mills in mineral processing","نشریهٔ Australian Mining","Australian Mining","https://www.australianmining.com.au/metsos-innovation-driving-lower-total-cost-of-ownership/","components","فرآوری","Mineral processing","این گزارش بررسی می‌کند متسو و لوشه چگونه فناوری آسیاب غلتکی عمودی را برای خردایش خشک کانسنگ به کار می‌گیرند و چرا مصرف آب و انرژی در انتخاب مدار فرآوری مهم است.","The feature examines how Metso and Loesche are adapting vertical roller mill technology for dry ore grinding and why water and energy use matter when choosing a processing circuit."],
+    [
+      "2026-12-10",
+      "۱۹ آذر ۱۴۰۵",
+      "10 Dec 2026",
+      "آسیاب غلتکی عمودی در فرآوری مواد معدنی",
+      "Vertical roller mills in mineral processing",
+      "نشریهٔ Australian Mining",
+      "Australian Mining",
+      "https://www.australianmining.com.au/metsos-innovation-driving-lower-total-cost-of-ownership/",
+      "components",
+      "فرآوری",
+      "Mineral processing",
+      "این گزارش بررسی می‌کند متسو و لوشه چگونه فناوری آسیاب غلتکی عمودی را برای خردایش خشک کانسنگ به کار می‌گیرند و چرا مصرف آب و انرژی در انتخاب مدار فرآوری مهم است.",
+      "The feature examines how Metso and Loesche are adapting vertical roller mill technology for dry ore grinding and why water and energy use matter when choosing a processing circuit."
+    ],
     [
       "2026-12-08",
       "۱۷ آذر ۱۴۰۵",

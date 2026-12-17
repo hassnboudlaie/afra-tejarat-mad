@@ -74,3 +74,5 @@ body[data-page="about"] .about-grid{grid-template-columns:1fr}
 @media(max-width:1000px){.af-client-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.af-client-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.af-client-card{min-height:154px;padding:12px 8px}.af-client-mark{height:68px;margin-block-end:8px}.af-client-mark img{height:68px;max-width:145px}.af-client-card h3{font-size:15px!important}.af-client-card:last-child{grid-column:1/-1;width:calc(50% - 5px);justify-self:center}}
 @media(max-width:340px){.af-client-grid{grid-template-columns:1fr}.af-client-card:last-child{grid-column:auto;width:100%}}
+
+.af-client-card{min-height:150px;padding:12px 10px}.af-client-mark{height:76px;margin-block-end:9px}.af-client-mark[hidden]{display:none}.af-client-mark img{height:76px;max-width:180px}.af-client-card h3{font-size:16px!important}@media(max-width:600px){.af-client-card{min-height:126px;padding:10px 8px}.af-client-mark{height:58px}.af-client-mark img{height:58px}.af-client-card h3{font-size:14px!important}}
