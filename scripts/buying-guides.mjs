@@ -30,7 +30,7 @@ function frame({dir,origin,slug,lang,title,desc,child,media,imageAlt,date}) {
 <link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="${lang}" href="${esc(canonical)}"><link rel="alternate" hreflang="${other}" href="${esc(origin+alt)}"><link rel="alternate" hreflang="x-default" href="${esc(origin+section+(slug?slug+'/':''))}">
 <meta property="og:type" content="${date?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${image?`<meta property="og:image" content="${esc(image)}"><meta property="og:image:alt" content="${esc(imageAlt)}">`:''}<meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${root}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${root}assets/site.css?v=20261211-no-text-toggle"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=4">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
+<link rel="stylesheet" href="${root}assets/site.css?v=afra-mobile-4"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=4">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
 </head><body class="ag">
 <a class="skip-link" href="#main">${esc(l.skip)}</a>
 <header class="ag-head"><div class="ag-wrap"><a class="ag-brand" href="${home}" aria-label="${esc(l.home)}"><img src="${root}assets/brand/afra-logo-industrial.svg" width="220" height="78" alt="${esc(l.company)}"></a><nav class="ag-nav" aria-label="${esc(l.name)}">
@@ -43,7 +43,7 @@ function frame({dir,origin,slug,lang,title,desc,child,media,imageAlt,date}) {
  fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,doc);
  return canonical;
 }
-const renderEditorial=(item,d,l,lang,i,home)=>`
+const renderEditorial=(item,d,l,lang,i,home,root)=>`
 <article class="ag-editorial" aria-labelledby="guide-title">
  <header class="ag-hero">
   <p class="ag-crumb"><a href="../">${esc(l.name)}</a></p>
@@ -51,7 +51,7 @@ const renderEditorial=(item,d,l,lang,i,home)=>`
   <h1 id="guide-title">${ltr(d.title)}</h1>
  </header>
  <div class="ag-body">
-  ${d.paragraphs.map(p=>`<p>${ltr(p)}</p>`).join("\n  ")}
+  ${item.verifiedImage===true?`<figure class="ag-photo"><img src="${root}assets/photos/${esc(item.image)}" width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}" decoding="async" alt="${esc(d.photoAlt)}"><figcaption>${esc(d.photoCredit)} · <a href="${external(item.photoSource)}">${esc(d.photoSourceLabel)}</a> · <a href="${external(item.license)}">${esc(d.photoLicenseLabel)}</a></figcaption></figure>`:""}${item.verifiedImage===true?"\n  ":""}${d.paragraphs.map(p=>`<p>${ltr(p)}</p>`).join("\n  ")}
   <p>${esc(d.technical[0])} <a href="${external(item.sources[0].href)}">${esc(d.technical[1])}</a>${d.technical[2].startsWith(".")?"":" "}${esc(d.technical[2])}</p>
   <section class="ag-editorial-end" aria-label="${esc(d.cta)}">
    <p>${ltr(d.closing[0])} <strong>${esc(d.closing[1])}</strong>${d.closing[2].startsWith(".")?"":" "}${esc(d.closing[2])}</p>
@@ -65,6 +65,7 @@ export function generateBuyingGuides(dir,origin) {
  if(!items.length||new Set(items.map(x=>x.slug)).size!==items.length)throw Error('Invalid buying-guide list or repeated slug');
  for(const item of items) {
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)||!iso(item.date))throw Error('Invalid guide metadata');
+  if(item.verifiedImage===true){if(!/^[-a-z0-9]+\.(?:webp|png|jpg|jpeg)$/.test(item.image)||!fs.existsSync(path.join(dir,'assets/photos',item.image))||!(item.imageWidth>0&&item.imageHeight>0)||!item.photoSource||!item.license)throw Error('Verified article image requires source, licence and dimensions');for(const lang of ['fa','en'])if(!item[lang]?.photoAlt||!item[lang]?.photoCredit||!item[lang]?.photoSourceLabel||!item[lang]?.photoLicenseLabel)throw Error('Verified image requires localized attribution');}
   if(item.format!=='editorial')throw Error('Public articles must use the commercial editorial format');
   for(const lang of ['fa','en']){const d=item[lang];if(!d||!Array.isArray(d.paragraphs)||!d.paragraphs.length||!Array.isArray(d.technical)||!Array.isArray(d.closing)||!d.cta)throw Error('Missing commercial article copy');if(['scenarioLabel','story','decision','scene','testPrompt','testAnswer','checks'].some(k=>k in d))throw Error('Training or fictional content is not allowed in public articles');}
   if(!/^request-quote\/(?:\?[a-zA-Z0-9_=&%+-]+)?$/.test(quotePath(item)))throw Error('Guide links must go to the local enquiry form');
@@ -78,7 +79,7 @@ export function generateBuyingGuides(dir,origin) {
   </header>
   <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li class="ag-card-brief"><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(items.length-i,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div></a></li>`;}).join('')}</ul>`}));
   items.forEach((item,i)=>{const d=item[lang];
-   urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:null,imageAlt:d.photoAlt,date:item.date,child:({l,home})=>renderEditorial(item,d,l,lang,i,home)}));
+   urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:item.verifiedImage===true?item.image:null,imageAlt:d.photoAlt,date:item.date,child:({l,home,root})=>renderEditorial(item,d,l,lang,i,home,root)}));
   });
  }
  return urls;
