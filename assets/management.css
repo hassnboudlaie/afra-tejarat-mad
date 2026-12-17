@@ -76,3 +76,9 @@ body[data-page="about"] .about-grid{grid-template-columns:1fr}
 @media(max-width:340px){.af-client-grid{grid-template-columns:1fr}.af-client-card:last-child{grid-column:auto;width:100%}}
 
 .af-client-card{min-height:150px;padding:12px 10px}.af-client-mark{height:76px;margin-block-end:9px}.af-client-mark[hidden]{display:none}.af-client-mark img{height:76px;max-width:180px}.af-client-card h3{font-size:16px!important}@media(max-width:600px){.af-client-card{min-height:126px;padding:10px 8px}.af-client-mark{height:58px}.af-client-mark img{height:58px}.af-client-card h3{font-size:14px!important}}
+
+/* CEO portrait: preserve natural proportions, no artificial zoom. */
+.atm-frame.atm-ceo-portrait img.atm-photo{transform:none;object-fit:cover;object-position:50% 23%}
+.atm-profile .atm-frame.atm-ceo-portrait{aspect-ratio:1122/1402}
+.atm-profile .atm-frame.atm-ceo-portrait img.atm-photo{object-fit:contain;object-position:center;background:#e8e9e7}
+@media(max-width:760px){.atm-profile .atm-frame.atm-ceo-portrait{max-height:none;max-width:440px;margin-inline:auto;width:100%}.atm-card .atm-frame.atm-ceo-portrait img.atm-photo{object-position:50% 20%}}
