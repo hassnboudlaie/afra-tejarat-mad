@@ -669,3 +669,6 @@ html[lang=fa] :is(h1,h2,h3,h4),html[lang=ar] :is(h1,h2,h3,h4){letter-spacing:nor
 html[lang=fa] body.ag{font-family:var(--font)}
 html[lang=fa] body.ag :is(h1,h2,h3){font-family:var(--heading);font-weight:700}
 html[lang=ar] .intl-header,html[lang=ar] .intl-wrap{font-family:var(--font)}
+
+/* News-card identification without a secondary text row. */
+.af-news-archive .af-story-media::after{inset-inline-start:6px;inset-block-end:6px;padding:2px 6px;border-radius:4px;line-height:1.35;font-size:12px}

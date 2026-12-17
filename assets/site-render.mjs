@@ -78,13 +78,13 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
    const summary=localized(summaryFa,summaryEn);
    const month=monthOf(iso);
    return `<li data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
-    <a class="af-story" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+    <a class="af-story" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name + (source ? " · " + source : ""))}">
      <div class="af-story-media" data-caption="${localized('تصویر موضوعی','Illustrative photo')}">${img('assets/photos/'+photo+'.webp','')}</div>
-     <div class="af-story-copy"><div class="af-story-meta"><span>${esc(topic)}</span><time datetime="${esc(iso)}">${esc(localized(fd,ed))}</time></div>
+     <div class="af-story-copy">
       <${archive?'h2':'h3'} class="af-story-title">${esc(name)}</${archive?'h2':'h3'}>
 
 ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
-`:''}      <div class="af-story-source"><span>${esc(source)}</span><span aria-hidden="true">↗</span></div>
+`:''}
      </div>
     </a></li>`;
   }).join('');
