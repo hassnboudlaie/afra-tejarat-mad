@@ -1,6 +1,5 @@
 /* Shared Afra customer-facing type scale. Font families follow the page language. */
 html {
-  --af-type-hero: 28px;
   --af-type-h1: 26px;
   --af-type-h2: 22px;
   --af-type-card: 18px;
@@ -8,10 +7,10 @@ html {
   --af-type-detail: 14px;
 }
 @media (min-width: 768px) {
-  html { --af-type-hero: 34px; --af-type-h1: 30px; --af-type-h2: 24px }
+  html { --af-type-h1: 30px; --af-type-h2: 24px }
 }
 @media (min-width: 1024px) {
-  html { --af-type-hero: 40px; --af-type-h1: 36px; --af-type-h2: 28px; --af-type-card: 20px }
+  html { --af-type-h1: 36px; --af-type-h2: 28px; --af-type-card: 20px }
 }
 html[lang=fa] {
   --af-type: Arad, Vazirmatn, Tahoma, sans-serif;
@@ -36,7 +35,6 @@ html:is([lang=fa],[lang=en]) body {
   overflow-wrap: anywhere;
 }
 #site main h1 { font-size: var(--af-type-h1) !important }
-body[data-page=home] #site main h1 { font-size: var(--af-type-hero) !important }
 #site main h2 { font-size: var(--af-type-h2) !important }
 #site main :is(h3, h2.af-story-title, .af-story-title, .af-reference-result > span > strong),
 #site main .af-news-preview .af-news-list > li:first-child .af-story-title {
@@ -47,6 +45,7 @@ body[data-page=home] #site main h1 { font-size: var(--af-type-hero) !important }
 #site main :is(p:not(.eyebrow),li,td,th,dd,dt,.af-reference-result > span > span,.af-catalog-index a,.text-link),
 #site main .af-bod-hero .af-intro-copy > p,
 #site main .af-bod-catalog .af-bod-sector p,
+#site main :is(.page-hero,.af-quote-head,.af-news-head,.af-contact-head,.atm-profile) p:not(.eyebrow),
 #site .site-footer :is(p,a:not(.brand)) {
   font-family: var(--af-type);
   font-size: var(--af-type-copy);
@@ -62,6 +61,7 @@ body[data-page=home] #site main h1 { font-size: var(--af-type-hero) !important }
 }
 #site main label { font-weight: 600 }
 #site :is(.main-nav a,.button,.header-rfq,.afra-dock-link,.af-rfq-switch a,.afra-languages a,.afra-languages summary),
+html:is([lang=fa],[lang=en]) .afra-languages summary,
 #site main :is(button,input,textarea,select) {
   font-family: var(--af-type);
   font-size: var(--af-type-copy);
@@ -130,7 +130,7 @@ html body.afra-intl main :is(h1,h2,h3) {
   letter-spacing: normal;
   overflow-wrap: anywhere;
 }
-html body.afra-intl main h1 { font-size: var(--af-type-hero) !important }
+html body.afra-intl main h1 { font-size: var(--af-type-h1) !important }
 html body.afra-intl main h2 { font-size: var(--af-type-h2) !important }
 html body.afra-intl main h3 { font-size: var(--af-type-card) !important }
 html body.afra-intl main :is(p,li) {
