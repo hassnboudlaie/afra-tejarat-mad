@@ -1,4 +1,4 @@
-/* Afra customer-facing type scale; only linked on the approved FA/EN pages. */
+/* Shared Afra customer-facing type scale. Font families follow the page language. */
 html {
   --af-type-hero: 28px;
   --af-type-h1: 26px;
@@ -76,4 +76,70 @@ body[data-page=home] #site main h1 { font-size: var(--af-type-hero) !important }
   max-block-size: none;
   overflow: visible;
   -webkit-line-clamp: unset;
+}
+
+/* Guides have standalone markup but retain the same commercial rhythm. */
+html body.ag { font: 400 var(--af-type-copy)/var(--af-type-copy-leading) var(--af-type) }
+html:is([lang=fa],[lang=en]) body.ag main :is(h1,h2,h3) {
+  font-family: var(--af-type);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: var(--af-type-title-leading) !important;
+  overflow-wrap: anywhere;
+}
+html:is([lang=fa],[lang=en]) body.ag main h1 { font-size: var(--af-type-h1) !important }
+html:is([lang=fa],[lang=en]) body.ag main h2 { font-size: var(--af-type-h2) !important }
+html:is([lang=fa],[lang=en]) body.ag main :is(h3,.ag-card-brief h2) { font-size: var(--af-type-card) !important }
+html:is([lang=fa],[lang=en]) body.ag main :is(.ag-body > p,.ag-intro,.ag-card-desc,.ag-editorial-end p) {
+  font-size: var(--af-type-copy);
+  line-height: var(--af-type-copy-leading);
+}
+html:is([lang=fa],[lang=en]) body.ag main :is(figcaption,small,.ag-meta,.ag-crumb,.ag-fiction) {
+  font-size: var(--af-type-detail);
+  line-height: var(--af-type-copy-leading);
+}
+html body.ag :is(.ag-nav a,.ag-editorial-button,.ag-card-action) {
+  font-family: var(--af-type);
+  font-size: var(--af-type-copy);
+  font-weight: 600;
+}
+html body.ag :is(.ag-nav a,.ag-editorial-button) { min-block-size: 44px }
+
+/* Separate overseas landings keep local-language fonts and use the same sizes. */
+html[lang=ar] {
+  --af-type: Vazirmatn, Tahoma, Arial, sans-serif;
+  --af-type-copy-leading: 1.75;
+  --af-type-title-leading: 1.4;
+}
+html[lang=tr] {
+  --af-type: Arial, sans-serif;
+  --af-type-copy-leading: 1.55;
+  --af-type-title-leading: 1.25;
+}
+html[lang=zh-Hans] {
+  --af-type: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --af-type-copy-leading: 1.7;
+  --af-type-title-leading: 1.4;
+}
+html body.afra-intl { font: 400 var(--af-type-copy)/var(--af-type-copy-leading) var(--af-type) }
+html body.afra-intl :is(.intl-header,.intl-wrap,main) { font-family: var(--af-type) }
+html body.afra-intl main :is(h1,h2,h3) {
+  font-family: var(--af-type);
+  font-weight: 700;
+  line-height: var(--af-type-title-leading) !important;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+html body.afra-intl main h1 { font-size: var(--af-type-hero) !important }
+html body.afra-intl main h2 { font-size: var(--af-type-h2) !important }
+html body.afra-intl main h3 { font-size: var(--af-type-card) !important }
+html body.afra-intl main :is(p,li) {
+  font-size: var(--af-type-copy);
+  line-height: var(--af-type-copy-leading);
+}
+html body.afra-intl :is(.intl-header nav a,.afra-languages a,.afra-languages summary,main .button,main button) {
+  font-family: var(--af-type);
+  font-size: var(--af-type-copy);
+  font-weight: 600;
+  min-block-size: 44px;
 }
