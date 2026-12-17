@@ -207,3 +207,23 @@ body[data-page=home] .af-lookup-hero .af-intro-copy h1{color:#092c3e;font-size:c
 }
 
 body[data-page=home] .af-lookup-hero .af-intro-copy>p.af-lookup-scope{color:#405c65;font-size:1rem;margin:6px 0 17px;line-height:1.55}
+
+/* Home uses the same logo as interior pages, with only essential contact links. */
+body[data-page=home] .site-footer .footer-main{
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+ gap:12px 24px;padding-block:12px
+}
+body[data-page=home] .site-footer .footer-main .footer-links,
+body[data-page=home] .site-footer .footer-contact :is(h2,p,a:not(:nth-of-type(-n+2))){display:none}
+body[data-page=home] .site-footer .footer-contact{
+ display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-inline-size:0
+}
+body[data-page=home] .site-footer .footer-contact a{
+ display:inline-flex;align-items:center;min-block-size:44px
+}
+body[data-page=home] .site-footer .footer-independent{
+ max-inline-size:33ch;font-size:14px!important;margin-block:6px 0
+}
+@media(max-width:600px){
+ body[data-page=home] .site-footer .footer-main{gap:4px 16px}
+}

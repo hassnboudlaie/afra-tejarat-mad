@@ -82,3 +82,7 @@ body[data-page="about"] .about-grid{grid-template-columns:1fr}
 .atm-profile .atm-frame.atm-ceo-portrait{aspect-ratio:1122/1402}
 .atm-profile .atm-frame.atm-ceo-portrait img.atm-photo{object-fit:contain;object-position:center;background:#e8e9e7}
 @media(max-width:760px){.atm-profile .atm-frame.atm-ceo-portrait{max-height:none;max-width:440px;margin-inline:auto;width:100%}.atm-card .atm-frame.atm-ceo-portrait img.atm-photo{object-position:50% 20%}}
+
+/* This official Gohar mark has white lettering; preserve it on a dark field. */
+.af-client-mark.af-client-mark-dark{border-radius:8px;background:#102e3a;padding:8px}
+.af-client-mark.af-client-mark-dark img{max-block-size:100%;max-inline-size:min(100%,150px)}
