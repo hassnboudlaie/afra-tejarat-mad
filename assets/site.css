@@ -611,3 +611,15 @@ body[data-page=quote] .section { padding-block: clamp(20px, 3vw, 43px) }
 .af-contact-shortcuts .button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .af-contact-shortcuts .button:focus-visible{outline:3px solid #b3651f;outline-offset:3px}
 @media(max-width:700px){.af-contact-shortcuts{display:grid;grid-template-columns:1fr;gap:9px}.af-contact-shortcuts .button{width:100%;text-align:center}}
+
+/* Approved mobile heading scale — body copy, navigation and desktop unaffected. */
+@media (max-width:767px), (max-width:900px) and (pointer:coarse) and (hover:none){
+ html body main h1{font-size:clamp(26px,5.6vw,32px)!important;line-height:1.35!important}
+ html body main h2{font-size:clamp(24px,4.7vw,28px)!important;line-height:1.4!important}
+ html body main h3{font-size:clamp(21px,4vw,24px)!important;line-height:1.45!important}
+ html body main .af-news .af-story-title,html body main .af-news-preview .af-news-list>li:first-child .af-story-title{font-size:22px!important}
+ html body.ag main h1{font-size:clamp(25px,5.5vw,29px)!important;line-height:1.4!important}
+ html body.ag main h2{font-size:23px!important}
+ html body main .af-bod-catalog .af-bod-sector h3,html body main .af-client-card h3,html body main .af-lookup-results h2,html body main .intl-grid h3{font-size:17px!important}
+ html body main .af-client-card h3{font-size:14px!important}
+}

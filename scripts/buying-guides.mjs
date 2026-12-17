@@ -4,8 +4,8 @@ import {esc} from '../assets/site-render.mjs';
 
 const section='news/guides/';
 const labels={
- fa:{name:'راهنماهای خرید',news:'اخبار صنعت',company:'افرا تجارت ماد',intro:'راهنمای تأمین و استعلام قطعات و تجهیزات صنعتی و معدنی.',home:'صفحهٔ اول افرا',skip:'رفتن به متن',sponsor:'رپرتاژ آگهی افرا',read:'خواندن راهنما',quick:'رفتن به چک‌لیست',source:'منابع فنی',author:'عکس: W.carter',license:'مجوز CC BY 4.0',credits:'حقوق تصاویر',privacy:'حریم خصوصی',sw:'English',issue:'شمارهٔ',minutes:'دقیقه مطالعه'},
- en:{name:'Buying guides',news:'Industry news',company:'Afra Tejarat Mad',intro:'Sourcing and enquiry information for industrial and mining equipment and spare parts.',home:'Afra home',skip:'Skip to the content',sponsor:'Sponsored by Afra',read:'Read the guide',quick:'Jump to the checklist',source:'Technical sources',author:'Photo: W.carter',license:'CC BY 4.0 licence',credits:'Photo credits',privacy:'Privacy',sw:'فارسی',issue:'Issue',minutes:'min read'}
+ fa:{name:'رپرتاژهای آگهی',news:'اخبار صنعت',company:'افرا تجارت ماد',intro:'راهنمای تأمین و استعلام قطعات و تجهیزات صنعتی و معدنی.',home:'صفحهٔ اول افرا',skip:'رفتن به متن',sponsor:'رپرتاژ آگهی افرا',read:'مطالعه مطلب',source:'منابع فنی',author:'عکس: W.carter',license:'مجوز CC BY 4.0',credits:'حقوق تصاویر',privacy:'حریم خصوصی',sw:'English',issue:'شمارهٔ',minutes:'دقیقه مطالعه'},
+ en:{name:'Sponsored articles',news:'Industry news',company:'Afra Tejarat Mad',intro:'Sourcing and enquiry information for industrial and mining equipment and spare parts.',home:'Afra home',skip:'Skip to the content',sponsor:'Sponsored by Afra',read:'Read article',source:'Technical sources',author:'Photo: W.carter',license:'CC BY 4.0 licence',credits:'Photo credits',privacy:'Privacy',sw:'فارسی',issue:'Issue',minutes:'min read'}
 };
 const str=(id,lang)=>new Intl.NumberFormat(lang==='fa'?'fa-IR':'en-GB',{minimumIntegerDigits:2}).format(id);
 const quotePath=(item)=>item.quote || 'request-quote/';
@@ -64,38 +64,21 @@ export function generateBuyingGuides(dir,origin) {
  const items=JSON.parse(fs.readFileSync(path.join(dir,'content/buying-guides.json'),'utf8')).sort(byDate);
  if(!items.length||new Set(items.map(x=>x.slug)).size!==items.length)throw Error('Invalid buying-guide list or repeated slug');
  for(const item of items) {
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)||!iso(item.date)||!/^[-a-z0-9]+\.webp$/.test(item.image)||!fs.existsSync(path.join(dir,'assets/photos',item.image)))throw Error('Invalid guide metadata');
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)||!iso(item.date))throw Error('Invalid guide metadata');
+  if(item.format!=='editorial')throw Error('Public articles must use the commercial editorial format');
+  for(const lang of ['fa','en']){const d=item[lang];if(!d||!Array.isArray(d.paragraphs)||!d.paragraphs.length||!Array.isArray(d.technical)||!Array.isArray(d.closing)||!d.cta)throw Error('Missing commercial article copy');if(['scenarioLabel','story','decision','scene','testPrompt','testAnswer','checks'].some(k=>k in d))throw Error('Training or fictional content is not allowed in public articles');}
   if(!/^request-quote\/(?:\?[a-zA-Z0-9_=&%+-]+)?$/.test(quotePath(item)))throw Error('Guide links must go to the local enquiry form');
  }
  const urls=[];
  for(const lang of ['fa','en']){
   const l=labels[lang], latest=items.at(-1), data=latest[lang];
-  urls.push(frame({dir,origin,lang,title:l.name,desc:l.intro,media:latest.format==='editorial'?null:latest.image,imageAlt:data.photoAlt,child:({root})=>`
+  urls.push(frame({dir,origin,lang,title:l.name,desc:l.intro,media:null,imageAlt:data.photoAlt,child:({root})=>`
   <header class="ag-hero">
    <h1>${esc(l.name)}</h1><p class="ag-intro">${esc(l.intro)}</p>
   </header>
-  <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li${item.format==='editorial'?' class="ag-card-brief"':''}><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(items.length-i,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div>${item.format==='editorial'?'':`<img src="${root}assets/photos/${item.image}" width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}" loading="lazy" decoding="async" alt="">`}</a></li>`;}).join('')}</ul>`}));
+  <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li class="ag-card-brief"><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(items.length-i,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div></a></li>`;}).join('')}</ul>`}));
   items.forEach((item,i)=>{const d=item[lang];
-   urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:item.format==='editorial'?null:item.image,imageAlt:d.photoAlt,date:item.date,child:({l,root,home})=>item.format==='editorial'?renderEditorial(item,d,l,lang,i,home):`
-  <article aria-labelledby="guide-title">
-   <header class="ag-hero">
-    <p class="ag-crumb"><a href="../">${esc(l.name)}</a></p>
-    <div class="ag-grid">
-     <div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(i+1,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time><span>${new Intl.NumberFormat(lang==='fa'?'fa-IR':'en-GB').format(item.minutes)} ${esc(l.minutes)}</span></p>
-      <h1 id="guide-title">${ltr(d.title)}</h1><p class="ag-intro">${esc(d.summary)}</p><a class="ag-jump" href="#checklist">${esc(l.quick)}</a></div>
-     <figure class="ag-photo"><img src="${root}assets/photos/${item.image}" width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}" fetchpriority="high" decoding="async" alt="${esc(d.photoAlt)}"><figcaption>${ltr(d.photo)} <a href="${external(item.photoSource)}">${esc(item[lang].photoCredit||l.author).replace("W.carter",'<bdi dir="ltr">W.carter</bdi>')}</a> · <a href="${external(item.license)}">${esc(item[lang].photoLicenseLabel||l.license).replace("CC BY 4.0",'<bdi dir="ltr">CC BY 4.0</bdi>')}</a></figcaption></figure>
-    </div>
-   </header>
-   <div class="ag-body">
-    <section><h2>${esc(d.sceneHeading)}</h2>${d.scene.map(p=>'<p>'+ltr(p)+'</p>').join('')}</section>
-    <section><h2>${esc(d.evidenceHeading)}</h2><p>${ltr(d.evidence)}</p><p class="ag-source-links"><a href="${external(item.sources.at(-1).href)}">${esc(item.sources.at(-1)[lang])}</a></p></section>
-    <details class="ag-test"><summary>${esc(d.testPrompt)}</summary><p>${esc(d.testAnswer)}</p></details>
-    <section class="ag-check-panel" id="checklist"><h2>${esc(d.checkHeading)}</h2><ol class="ag-checks">${d.checks.map(([heading,body])=>`<li><strong>${esc(heading)}</strong>${esc(body)}</li>`).join('')}</ol></section>
-    <p>${esc(d.closing)}</p>
-    <section class="ag-cta"><h2>${ltr(d.ctaHeading)}</h2><p>${esc(d.ctaHelp)}</p><a class="ag-button" href="${home+esc(quotePath(item))}">${ltr(d.cta)}</a></section>
-    <section class="ag-sources"><h2>${esc(l.source)}</h2><ul>${item.sources.map(s=>`<li><a href="${external(s.href)}">${esc(s[lang])}</a></li>`).join('')}</ul></section>
-   </div>
-  </article>`}));
+   urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:null,imageAlt:d.photoAlt,date:item.date,child:({l,home})=>renderEditorial(item,d,l,lang,i,home)}));
   });
  }
  return urls;

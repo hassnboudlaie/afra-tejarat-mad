@@ -92,7 +92,7 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
    <div><label for="news-month">${localized('ماه انتشار','Publication month')}</label><select id="news-month"><option value="">${localized('همهٔ ماه‌ها','All months')}</option>${options(stories.map(item=>monthOf(item[0])))}</select></div>
    <button type="reset" class="text-button">${localized('پاک‌کردن فیلترها','Clear filters')}</button>
   </form><p class="af-news-status" data-news-status role="status" hidden></p>`:'';
-  const actions=archive?`<a class="text-link" href="${link('news')}guides/">${localized('راهنماهای خرید','Buying guides')}${arrow}</a>`:
+  const actions=archive?`<a class="text-link" href="${link('news')}guides/">${localized('رپرتاژهای آگهی','Sponsored articles')}${arrow}</a>`:
    `<div class="af-news-toolbar"><div class="af-news-controls" data-news-controls hidden>
     <button type="button" class="af-prev" data-news-prev aria-label="${localized('خبر قبلی','Previous story')}">${arrow}</button>
     <button type="button" data-news-pause aria-label="${localized('توقف نمایش خودکار اخبار','Pause automatic news rotation')}">${playbackIcons}</button>
