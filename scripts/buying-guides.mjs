@@ -21,16 +21,16 @@ function frame({dir,origin,slug,lang,title,desc,child,media,imageAlt,date}) {
  const root='../'.repeat(relative.split('/').filter(Boolean).length);
  const home=root+loc(lang);
  const canonical=origin+relative;
- const image=origin+'assets/photos/'+media;
- const schema=date?{'@context':'https://schema.org','@type':'Article',headline:title,description:desc,inLanguage:lang,datePublished:date,image:[image],mainEntityOfPage:canonical,publisher:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},author:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},sponsor:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin}}:null;
+ const image=media?origin+'assets/photos/'+media:null;
+ const schema=date?{'@context':'https://schema.org','@type':'Article',headline:title,description:desc,inLanguage:lang,datePublished:date,...(image?{image:[image]}:{}),mainEntityOfPage:canonical,publisher:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},author:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},sponsor:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin}}:null;
  const doc=`<!doctype html>
 <html lang="${lang}" dir="${lang==='fa'?'rtl':'ltr'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#092c3e">
 <title>${esc(title)} | ${esc(l.company)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="${lang}" href="${esc(canonical)}"><link rel="alternate" hreflang="${other}" href="${esc(origin+alt)}"><link rel="alternate" hreflang="x-default" href="${esc(origin+section+(slug?slug+'/':''))}">
-<meta property="og:type" content="${date?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${esc(image)}"><meta property="og:image:alt" content="${esc(imageAlt)}"><meta property="og:url" content="${esc(canonical)}">
+<meta property="og:type" content="${date?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${image?`<meta property="og:image" content="${esc(image)}"><meta property="og:image:alt" content="${esc(imageAlt)}">`:''}<meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${root}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${root}assets/site.css?v=20261211-no-text-toggle"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=1">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
+<link rel="stylesheet" href="${root}assets/site.css?v=20261211-no-text-toggle"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=4">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
 </head><body class="ag">
 <a class="skip-link" href="#main">${esc(l.skip)}</a>
 <header class="ag-head"><div class="ag-wrap"><a class="ag-brand" href="${home}" aria-label="${esc(l.home)}"><img src="${root}assets/brand/afra-logo-industrial.svg" width="220" height="78" alt="${esc(l.company)}"></a><nav class="ag-nav" aria-label="${esc(l.name)}">
@@ -43,6 +43,25 @@ function frame({dir,origin,slug,lang,title,desc,child,media,imageAlt,date}) {
  fs.mkdirSync(path.dirname(dst),{recursive:true});fs.writeFileSync(dst,doc);
  return canonical;
 }
+const renderEditorial=(item,d,l,lang,i,home)=>`
+<article class="ag-editorial" aria-labelledby="guide-title">
+ <header class="ag-hero">
+  <p class="ag-crumb"><a href="../">${esc(l.name)}</a></p>
+  <p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(i+1,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time><span>${new Intl.NumberFormat(lang==='fa'?'fa-IR':'en-GB').format(item.minutes)} ${esc(l.minutes)}</span></p>
+  <h1 id="guide-title">${ltr(d.title)}</h1>
+ </header>
+ <div class="ag-body">
+  <p class="ag-fiction">${esc(d.scenarioLabel)}</p>
+  <p>${ltr(d.story[0])}</p>
+  <p>${ltr(d.story[1])} <strong>${esc(d.decision)}</strong></p>
+  <p>${esc(d.technical[0])} <a href="${external(item.sources[0].href)}">${esc(d.technical[1])}</a> ${esc(d.technical[2])}</p>
+  <section class="ag-editorial-end" aria-label="${esc(d.cta)}">
+   <p>${ltr(d.closing[0])} <strong>${esc(d.closing[1])}</strong> ${esc(d.closing[2])}</p>
+   <a class="ag-editorial-button" href="${home+esc(quotePath(item))}">${ltr(d.cta)}</a>
+  </section>
+ </div>
+</article>`;
+
 export function generateBuyingGuides(dir,origin) {
  const items=JSON.parse(fs.readFileSync(path.join(dir,'content/buying-guides.json'),'utf8')).sort(byDate);
  if(!items.length||new Set(items.map(x=>x.slug)).size!==items.length)throw Error('Invalid buying-guide list or repeated slug');
@@ -53,13 +72,13 @@ export function generateBuyingGuides(dir,origin) {
  const urls=[];
  for(const lang of ['fa','en']){
   const l=labels[lang], latest=items.at(-1), data=latest[lang];
-  urls.push(frame({dir,origin,lang,title:l.name,desc:l.intro,media:latest.image,imageAlt:data.photoAlt,child:({root})=>`
+  urls.push(frame({dir,origin,lang,title:l.name,desc:l.intro,media:latest.format==='editorial'?null:latest.image,imageAlt:data.photoAlt,child:({root})=>`
   <header class="ag-hero">
    <h1>${esc(l.name)}</h1><p class="ag-intro">${esc(l.intro)}</p>
   </header>
-  <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(items.length-i,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div><img src="${root}assets/photos/${item.image}" width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}" loading="lazy" decoding="async" alt=""></a></li>`;}).join('')}</ul>`}));
+  <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li${item.format==='editorial'?' class="ag-card-brief"':''}><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(items.length-i,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div>${item.format==='editorial'?'':`<img src="${root}assets/photos/${item.image}" width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}" loading="lazy" decoding="async" alt="">`}</a></li>`;}).join('')}</ul>`}));
   items.forEach((item,i)=>{const d=item[lang];
-   urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:item.image,imageAlt:d.photoAlt,date:item.date,child:({l,root,home})=>`
+   urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:item.format==='editorial'?null:item.image,imageAlt:d.photoAlt,date:item.date,child:({l,root,home})=>item.format==='editorial'?renderEditorial(item,d,l,lang,i,home):`
   <article aria-labelledby="guide-title">
    <header class="ag-hero">
     <p class="ag-crumb"><a href="../">${esc(l.name)}</a></p>
