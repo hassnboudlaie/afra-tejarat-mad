@@ -1,0 +1,79 @@
+/* Afra customer-facing type scale; only linked on the approved FA/EN pages. */
+html {
+  --af-type-hero: 28px;
+  --af-type-h1: 26px;
+  --af-type-h2: 22px;
+  --af-type-card: 18px;
+  --af-type-copy: 16px;
+  --af-type-detail: 14px;
+}
+@media (min-width: 768px) {
+  html { --af-type-hero: 34px; --af-type-h1: 30px; --af-type-h2: 24px }
+}
+@media (min-width: 1024px) {
+  html { --af-type-hero: 40px; --af-type-h1: 36px; --af-type-h2: 28px; --af-type-card: 20px }
+}
+html[lang=fa] {
+  --af-type: Arad, Vazirmatn, Tahoma, sans-serif;
+  --af-type-copy-leading: 1.75;
+  --af-type-title-leading: 1.4;
+  --af-type-spacing: normal;
+}
+html[lang=en] {
+  --af-type: Manrope, Arial, sans-serif;
+  --af-type-copy-leading: 1.55;
+  --af-type-title-leading: 1.25;
+  --af-type-spacing: normal;
+}
+html:is([lang=fa],[lang=en]) body {
+  font: 400 var(--af-type-copy)/var(--af-type-copy-leading) var(--af-type);
+}
+#site main :is(h1,h2,h3,h4), #site .site-footer h2 {
+  font-family: var(--af-type);
+  font-weight: 700;
+  letter-spacing: var(--af-type-spacing);
+  line-height: var(--af-type-title-leading) !important;
+  overflow-wrap: anywhere;
+}
+#site main h1 { font-size: var(--af-type-h1) !important }
+body[data-page=home] #site main h1 { font-size: var(--af-type-hero) !important }
+#site main h2 { font-size: var(--af-type-h2) !important }
+#site main :is(h3, h2.af-story-title, .af-story-title, .af-reference-result > span > strong),
+#site main .af-news-preview .af-news-list > li:first-child .af-story-title {
+  font-size: var(--af-type-card) !important;
+  font-weight: 700;
+  line-height: var(--af-type-title-leading);
+}
+#site main :is(p:not(.eyebrow),li,td,th,dd,dt,.af-reference-result > span > span,.af-catalog-index a,.text-link),
+#site main .af-bod-hero .af-intro-copy > p,
+#site main .af-bod-catalog .af-bod-sector p,
+#site .site-footer :is(p,a:not(.brand)) {
+  font-family: var(--af-type);
+  font-size: var(--af-type-copy);
+  line-height: var(--af-type-copy-leading);
+}
+#site main :is(label,small,figcaption,.caption,.eyebrow,.af-gallery-credits,.af-news-credits,
+ .af-story-meta > span,.af-news-list .af-story-meta time,.af-story-source,.form-required,.form-notice,.form-status),
+#site main :is(.af-bod-cover figcaption,.af-bod-hero .af-brand-hint),
+#site .site-footer .footer-bottom,
+#site .site-footer .footer-bottom a {
+  font-size: var(--af-type-detail) !important;
+  line-height: var(--af-type-copy-leading);
+}
+#site main label { font-weight: 600 }
+#site :is(.main-nav a,.button,.header-rfq,.afra-dock-link,.af-rfq-switch a,.afra-languages a,.afra-languages summary),
+#site main :is(button,input,textarea,select) {
+  font-family: var(--af-type);
+  font-size: var(--af-type-copy);
+  line-height: var(--af-type-copy-leading);
+}
+#site :is(.main-nav a,.button,.header-rfq,.afra-dock-link,.af-rfq-switch a,.afra-languages a,.afra-languages summary),
+#site main button { min-block-size: 44px; font-weight: 600 }
+#site main :is(input,textarea,select) { font-weight: 400; max-inline-size: 100% }
+#site main :is(#rfq-part,#rfq-serial,bdi[dir=ltr]) { direction: ltr; unicode-bidi: isolate }
+#site main :is(.af-bod-sector h3,.af-story-title) {
+  white-space: normal;
+  max-block-size: none;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
