@@ -2,7 +2,7 @@
   {
     "slug": "smartroc-d65-parts",
     "date": "2026-12-17",
-    "minutes": 2,
+    "minutes": 1,
     "quote": "request-quote/?reference=smartroc-d65",
     "image": "drilling-rig.webp",
     "imageWidth": 1400,
@@ -18,47 +18,43 @@
     ],
     "fa": {
       "displayDate": "۲۶ آذر ۱۴۰۵",
-      "title": "حسگر D65 تا شیفت صبح؛ چرا مدیر خرید سفارش را متوقف کرد؟",
-      "summary": "دو پیشنهاد برای شیفت صبح؛ یکی به‌موقع و نامنطبق، دیگری دیر. داستان یک تصمیم خرید صنعتی.",
-      "scenarioLabel": "سناریوی فرضی",
-      "story": [
-        "ساعت چهار عصر، تعمیرگاه خبر داد که برای شیفت هفت صبح به حسگر تعویض میلهٔ دستگاه حفاری SmartROC D65 نیاز دارد. عکس قطعه به دست مدیر خرید رسیده بود، اما کد روی بدنه خوانده نمی‌شد. یک فروشنده قول تحویل همان روز را می‌داد؛ فروشندهٔ دوم عکس پلاک دستگاه را می‌خواست و زودتر از دو روز تحویل نمی‌داد.",
-        "مدیر خرید از تعمیرگاه عکس پلاک گرفت و کد پیشنهادی فروشندهٔ اول را برای بررسی به همکار فنی داد. کد با فهرست قطعات مربوط به شمارهٔ سریال دستگاه نمی‌خواند. پیشنهاد دوم هم به موعد شیفت نمی‌رسید. مدیر خرید هیچ‌کدام را تأیید نکرد و استعلام را با دو شرط مشخص دوباره فرستاد:"
-      ],
-      "decision": "شمارهٔ فنی منطبق با دستگاه و موعد تحویلِ مکتوب.",
+      "title": "تأمین حسگر و قطعات دستگاه حفاری SmartROC D65",
+      "summary": "افرا تجارت ماد درخواست تأمین حسگر تعویض میله و قطعات دستگاه حفاری اپیراک SmartROC D65 را بر اساس شماره فنی، سریال دستگاه و زمان موردنیاز بررسی می‌کند.",
       "technical": [
-        "برای خرید این حسگر، نام مدل نقطهٔ شروع است.",
+        "برای شناسایی کاتالوگ قطعات می‌توانید از",
         "راهنمای فنی اپیراک",
-        "توضیح می‌دهد که با شمارهٔ سریال دستگاه یا شمارهٔ فنی قطعه می‌توان کاتالوگ مربوط را پیدا کرد. عکس اتصال به شناسایی کمک می‌کند، اما به‌تنهایی سازگاری را تأیید نمی‌کند."
+        "استفاده کنید."
       ],
       "closing": [
-        "اگر برای حسگر D65 استعلام می‌گیرید،",
-        "سریال دستگاه، شمارهٔ فنی یا شرح قطعه، تعداد و زمان موردنیاز",
-        "را در فرم افرا بنویسید. اگر از مسیر واتس‌اپ کاری ارسال می‌کنید، عکس پلاک و نمای اتصال را هم همان‌جا پیوست کنید تا امکان تأمین و سازگاری قطعه بررسی شود."
+        "برای استعلام از افرا،",
+        "شماره فنی یا شرح قطعه، سریال دستگاه، تعداد و زمان موردنیاز",
+        "را ارسال کنید."
       ],
-      "cta": "آماده‌کردن استعلام حسگر D65 در افرا"
+      "cta": "استعلام قطعات D65",
+      "paragraphs": [
+        "افرا تجارت ماد درخواست تأمین حسگر تعویض میله و قطعات دستگاه حفاری اپیراک SmartROC D65 را برای واحدهای خرید، تعمیرات و نگهداری بررسی می‌کند.",
+        "در استعلام قطعه، تطابق شماره فنی با سریال دستگاه و بررسی زمان تحویل اهمیت دارد. در صورت ناخوانا بودن کد قطعه، تصویر پلاک دستگاه و نمای اتصال به شناسایی کمک می‌کند."
+      ]
     },
     "en": {
       "displayDate": "17 December 2026",
-      "title": "A D65 sensor for the morning shift: why the buyer held the order",
-      "summary": "Two quotes for the morning shift. One part was available in time but did not fit; the other would arrive too late.",
-      "scenarioLabel": "Fictional scenario",
-      "story": [
-        "At four in the afternoon, the workshop said it needed a rod-change sensor for a SmartROC D65 drill rig by the 7 a.m. shift. The buyer had a photo, but the code on the sensor was unreadable. One supplier promised delivery that day. The other asked for a machine-plate photo and could not deliver for two days.",
-        "The buyer asked the workshop for the plate photo and gave the first supplier’s proposed code to a technician. It did not match the parts list for the machine’s serial number. The second offer would miss the shift. The buyer approved neither and sent the enquiry again with two clear conditions:"
-      ],
-      "decision": "a part number that matches the machine and a confirmed delivery time in writing.",
+      "title": "SmartROC D65 drilling rig sensors and spare parts sourcing",
+      "summary": "Afra Tejarat Mad reviews sourcing enquiries for Epiroc SmartROC D65 rod-change sensors and spare parts using part numbers, machine serial numbers and required delivery dates.",
       "technical": [
-        "The model name is a starting point for ordering this sensor.",
+        "To find the relevant parts catalogue, consult",
         "Epiroc’s technical information guide",
-        "explains how to find the relevant catalogue using the machine serial number or part number. A connector photo helps identify the part, but it does not confirm fit on its own."
+        "."
       ],
       "closing": [
-        "For a D65 sensor enquiry, enter the",
-        "machine serial, part number or description, quantity and required date",
-        "in Afra’s form. If you send the enquiry through our business WhatsApp, attach the machine-plate and connector photos there so fit and supply options can be checked."
+        "For an enquiry with Afra, send the",
+        "part number or description, machine serial number, quantity and required delivery date",
+        "."
       ],
-      "cta": "Prepare a D65 sensor enquiry with Afra"
+      "cta": "Enquire about D65 parts",
+      "paragraphs": [
+        "Afra Tejarat Mad reviews sourcing enquiries for Epiroc SmartROC D65 rod-change sensors and spare parts for procurement and maintenance teams.",
+        "Matching the part number to the machine serial number and reviewing the delivery date are essential. If the part code is unreadable, machine-plate and connector photos can help identify it."
+      ]
     },
     "format": "editorial"
   }

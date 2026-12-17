@@ -4,8 +4,8 @@ import {esc} from '../assets/site-render.mjs';
 
 const section='news/guides/';
 const labels={
- fa:{name:'راهنماهای خرید',news:'اخبار صنعت',company:'افرا تجارت ماد',intro:'مسئله‌های واقعیِ خرید صنعتی، به روایت یک سناریو و یک چک‌لیست آمادهٔ استفاده.',home:'صفحهٔ اول افرا',skip:'رفتن به متن',sponsor:'رپرتاژ آگهی افرا',read:'خواندن راهنما',quick:'رفتن به چک‌لیست',source:'منابع فنی',author:'عکس: W.carter',license:'مجوز CC BY 4.0',credits:'حقوق تصاویر',privacy:'حریم خصوصی',sw:'English',issue:'شمارهٔ',minutes:'دقیقه مطالعه'},
- en:{name:'Buying guides',news:'Industry news',company:'Afra Tejarat Mad',intro:'Industrial procurement scenarios, with practical checklists you can use on the next job.',home:'Afra home',skip:'Skip to the content',sponsor:'Sponsored by Afra',read:'Read the guide',quick:'Jump to the checklist',source:'Technical sources',author:'Photo: W.carter',license:'CC BY 4.0 licence',credits:'Photo credits',privacy:'Privacy',sw:'فارسی',issue:'Issue',minutes:'min read'}
+ fa:{name:'راهنماهای خرید',news:'اخبار صنعت',company:'افرا تجارت ماد',intro:'راهنمای تأمین و استعلام قطعات و تجهیزات صنعتی و معدنی.',home:'صفحهٔ اول افرا',skip:'رفتن به متن',sponsor:'رپرتاژ آگهی افرا',read:'خواندن راهنما',quick:'رفتن به چک‌لیست',source:'منابع فنی',author:'عکس: W.carter',license:'مجوز CC BY 4.0',credits:'حقوق تصاویر',privacy:'حریم خصوصی',sw:'English',issue:'شمارهٔ',minutes:'دقیقه مطالعه'},
+ en:{name:'Buying guides',news:'Industry news',company:'Afra Tejarat Mad',intro:'Sourcing and enquiry information for industrial and mining equipment and spare parts.',home:'Afra home',skip:'Skip to the content',sponsor:'Sponsored by Afra',read:'Read the guide',quick:'Jump to the checklist',source:'Technical sources',author:'Photo: W.carter',license:'CC BY 4.0 licence',credits:'Photo credits',privacy:'Privacy',sw:'فارسی',issue:'Issue',minutes:'min read'}
 };
 const str=(id,lang)=>new Intl.NumberFormat(lang==='fa'?'fa-IR':'en-GB',{minimumIntegerDigits:2}).format(id);
 const quotePath=(item)=>item.quote || 'request-quote/';
@@ -51,12 +51,10 @@ const renderEditorial=(item,d,l,lang,i,home)=>`
   <h1 id="guide-title">${ltr(d.title)}</h1>
  </header>
  <div class="ag-body">
-  <p class="ag-fiction">${esc(d.scenarioLabel)}</p>
-  <p>${ltr(d.story[0])}</p>
-  <p>${ltr(d.story[1])} <strong>${esc(d.decision)}</strong></p>
-  <p>${esc(d.technical[0])} <a href="${external(item.sources[0].href)}">${esc(d.technical[1])}</a> ${esc(d.technical[2])}</p>
+  ${d.paragraphs.map(p=>`<p>${ltr(p)}</p>`).join("\n  ")}
+  <p>${esc(d.technical[0])} <a href="${external(item.sources[0].href)}">${esc(d.technical[1])}</a>${d.technical[2].startsWith(".")?"":" "}${esc(d.technical[2])}</p>
   <section class="ag-editorial-end" aria-label="${esc(d.cta)}">
-   <p>${ltr(d.closing[0])} <strong>${esc(d.closing[1])}</strong> ${esc(d.closing[2])}</p>
+   <p>${ltr(d.closing[0])} <strong>${esc(d.closing[1])}</strong>${d.closing[2].startsWith(".")?"":" "}${esc(d.closing[2])}</p>
    <a class="ag-editorial-button" href="${home+esc(quotePath(item))}">${ltr(d.cta)}</a>
   </section>
  </div>
