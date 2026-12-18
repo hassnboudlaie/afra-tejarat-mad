@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-word-sprint-1';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-d65-1218';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -233,6 +233,8 @@ if(page==='quote'){
  const keys=['name','company','email','category','item','part','qty','notes','machine','serial','contact'];
  const reference=query.get('reference')===d65Reference.id?d65Reference:null;
  const photoHelp=document.getElementById('rfq-d65-photo');
+ const tip=document.getElementById('rfq-d65-tip');
+ if(tip)tip.hidden=!reference||query.get('service')==='trade';
  if(photoHelp)photoHelp.hidden=!reference||query.get('service')==='trade';
  const brand=reference?null:({epiroc:'Epiroc',cat:'Caterpillar',komatsu:'Komatsu'})[query.get('brand')];
  const makerName=typeof brand==='string'?brand:'';
