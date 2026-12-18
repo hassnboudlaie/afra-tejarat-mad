@@ -36,3 +36,14 @@ html[lang=zh-Hans] body.ian{font-family:Manrope,'Noto Sans SC','Microsoft YaHei'
 .ian .ian-intro{align-self:stretch}
 .ian :is(.ian-intro,.ian-prose>p,.ian-questions details p){overflow-wrap:break-word}
 html:is([lang=en],[lang=tr]) .ian :is(.ian-intro,.ian-prose>p,.ian-questions details p){hyphens:auto}
+
+/* Persian editorial prose: keep deliberate justification without the Arad
+   syllable-spacing artifacts reproduced in mobile Chromium. */
+@font-face{font-family:AfraArticlePersian;src:url('fonts/Vazirmatn.ttf') format('truetype');font-weight:100 900;font-display:swap}
+html[lang=fa] .ian :is(.ian-intro,.ian-prose>p:not(:has(>a)),.ian-questions details p){
+ font-family:AfraArticlePersian,Tahoma,sans-serif;
+ text-justify:inter-word
+}
+@media(max-width:365px){
+ html[lang=fa] .ian-hero-text,html[lang=fa] .ian-section{padding-inline:10px}
+}

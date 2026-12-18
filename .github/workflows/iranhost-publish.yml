@@ -87,6 +87,7 @@ jobs:
           NEWS_LAYOUT_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-layout]') }}
           NEWS_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-prose]') }}
           GLOBAL_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-global-prose]') }}
+          IAPEX_FA_TYPE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-iapex-fa-type]') }}
         shell: bash
         run: |
           python3 - <<'PY'
@@ -95,13 +96,16 @@ jobs:
           layout=os.environ.get('NEWS_LAYOUT_SCOPE')=='true'
           prose=os.environ.get('NEWS_PROSE_SCOPE')=='true'
           global_prose=os.environ.get('GLOBAL_PROSE_SCOPE')=='true'
-          scoped=layout or prose or global_prose
+          iapex_fa_type=os.environ.get('IAPEX_FA_TYPE_SCOPE')=='true'
+          scoped=layout or prose or global_prose or iapex_fa_type
           public=('assets/site.css','assets/site-render.mjs','assets/site.mjs','news/index.html','en/news/index.html')
           if prose:
               public=('assets/site.css','assets/company-news.css','news/index.html','en/news/index.html')+tuple(prefix+'news/iapex-tehran-2026/index.html' for prefix in ('','en/','ar/','tr/','zh/'))
           if global_prose: public=('assets/site.css',)
+          if iapex_fa_type: public=('assets/company-news.css','news/iapex-tehran-2026/index.html')
           if scoped:
               changed=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+              if iapex_fa_type: assert changed==set(public)|{'scripts/company-news.mjs','.github/workflows/iranhost-publish.yml'}, 'Persian IAPEX type scope contains unrelated changes'
               if global_prose: assert changed==set(public)|{'.github/workflows/iranhost-publish.yml'}, 'Global prose scope contains unrelated changes'
               assert set(public)<=changed<=set(public)|{'scripts/build.mjs','scripts/company-news.mjs','.github/workflows/iranhost-publish.yml'}, 'News scope contains unrelated changes'
               assert all((root/name).is_file() for name in public)
@@ -154,6 +158,7 @@ jobs:
           NEWS_LAYOUT_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-layout]') }}
           NEWS_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-prose]') }}
           GLOBAL_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-global-prose]') }}
+          IAPEX_FA_TYPE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-iapex-fa-type]') }}
         shell: bash
         run: |
           set -euo pipefail
@@ -161,6 +166,7 @@ jobs:
           if [[ "$NEWS_LAYOUT_SCOPE" == true ]]; then files=(assets/site.css assets/site-render.mjs assets/site.mjs news/index.html en/news/index.html); fi
           if [[ "$NEWS_PROSE_SCOPE" == true ]]; then files=(assets/site.css assets/company-news.css news/index.html en/news/index.html {,en/,ar/,tr/,zh/}news/iapex-tehran-2026/index.html); fi
           if [[ "$GLOBAL_PROSE_SCOPE" == true ]]; then files=(assets/site.css); fi
+          if [[ "$IAPEX_FA_TYPE_SCOPE" == true ]]; then files=(assets/company-news.css news/iapex-tehran-2026/index.html); fi
           for file in "${files[@]}"; do
             ok=0
             for attempt in 1 2 3; do
