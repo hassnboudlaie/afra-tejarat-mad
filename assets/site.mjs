@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-supply-1218';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-news-compact-1';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -148,15 +148,20 @@ if(page==='home'){
 
 if(page==='news'){
  const filters=document.querySelector('[data-news-filters]');
+ const disclosure=document.querySelector('[data-news-disclosure]');
+ const reset=filters.querySelector('[data-news-reset]');
  const stories=[...document.querySelectorAll('[data-news-topic]')];
  const status=document.querySelector('[data-news-status]');
  const search=filters.querySelector('#news-search');
  const topic=filters.querySelector('#news-topic');
  const month=filters.querySelector('#news-month');
  filters.hidden=false;
- status.hidden=false;
+ if(disclosure)disclosure.hidden=false;
  const update=()=>{
   const term=normalizeSearch(search.value);
+  const active=Boolean(term||topic.value||month.value);
+  if(reset)reset.hidden=!active;
+  status.hidden=!active;
   let count=0;
   for(const story of stories){
    const topicMatches=!topic.value||story.dataset.newsTopic===topic.value;

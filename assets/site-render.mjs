@@ -67,7 +67,7 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  const storySection=(archive)=>{
   const companyStory=["2026-12-18","۲۷ آذر ۱۴۰۵","18 Dec 2026","بازدید دکتر قادر بوداغی از نمایشگاه بین‌المللی قطعات خودرو ۱۴۰۵","Dr. Ghadar Boudaghi visits Tehran Auto Parts Exhibition 2026","اخبار افرا تجارت ماد","Afra Tejarat Mad company news","news/iapex-tehran-2026/","iapex-2026-cover","رویدادها","Industry events","دکتر قادر بوداغی، مدیرعامل افرا تجارت ماد، در دومین روز بیست‌ویکمین نمایشگاه بین‌المللی قطعات، لوازم و مجموعه‌های خودرو تهران از غرفه‌های نمایشگاه بازدید کرد.","Dr. Ghadar Boudaghi, CEO of Afra Tejarat Mad, visited the 21st International Exhibition of Auto Parts, Components and Assemblies in Tehran on 18 December 2026."];
   const stories=[companyStory,...(d.industryNews||[])].filter(item=>item[7]===companyStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
-  const title=archive?l.news:localized('اخبار صنعت و معدن','Industry & mining news');
+  const title=archive?localized('اخبار افرا و صنعت','Afra & industry news'):localized('اخبار صنعت و معدن','Industry & mining news');
   const monthFormat=new Intl.DateTimeFormat(fa?'fa-IR':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   const monthOf=iso=>monthFormat.format(new Date(iso+'T12:00:00Z'));
   const options=values=>[...new Set(values)].map(value=>`<option value="${esc(value)}">${esc(value)}</option>`).join('');
@@ -91,12 +91,14 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
      </div>
     </a></li>`;
   }).join('');
-  const filters=archive?`<form class="af-news-filters" data-news-filters hidden>
+  const filters=archive?`<details class="af-news-disclosure" data-news-disclosure hidden>
+   <summary>${localized('جست‌وجو و فیلتر','Search and filters')}</summary>
+   <form class="af-news-filters" data-news-filters hidden>
    <div><label for="news-search">${localized('جست‌وجو در خبرها','Search news')}</label><input id="news-search" type="search" autocomplete="off"></div>
    <div><label for="news-topic">${localized('موضوع','Topic')}</label><select id="news-topic"><option value="">${localized('همهٔ موضوع‌ها','All topics')}</option>${options(stories.map(item=>localized(item[9],item[10])).sort((a,b)=>a.localeCompare(b,lang)))}</select></div>
    <div><label for="news-month">${localized('ماه انتشار','Publication month')}</label><select id="news-month"><option value="">${localized('همهٔ ماه‌ها','All months')}</option>${options(stories.map(item=>monthOf(item[0])))}</select></div>
-   <button type="reset" class="text-button">${localized('پاک‌کردن فیلترها','Clear filters')}</button>
-  </form><p class="af-news-status" data-news-status role="status" hidden></p>`:'';
+   <button type="reset" class="text-button" data-news-reset hidden>${localized('پاک‌کردن فیلترها','Clear filters')}</button>
+  </form></details><p class="af-news-status" data-news-status role="status" hidden></p>`:'';
   const actions=archive?`<a class="text-link" href="${link('news')}guides/">${localized('رپرتاژهای آگهی','Sponsored articles')}${arrow}</a>`:
    `<div class="af-news-toolbar"><div class="af-news-controls" data-news-controls hidden>
     <button type="button" class="af-prev" data-news-prev aria-label="${localized('خبر قبلی','Previous story')}">${arrow}</button>
@@ -105,7 +107,7 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
    </div><a class="text-link" href="${link('news')}">${l.news}${arrow}</a></div>`;
   return `<section class="af-news ${archive?'af-news-archive':'af-news-preview'}" id="industry-news" aria-labelledby="af-news-title"><div class="container">
    <header class="af-news-head"><div><${archive?'h1':'h2'} id="af-news-title">${title}</${archive?'h1':'h2'}>
-   <p>${localized('تجهیزات، پروژه‌ها و بازارهای معدن','Mining equipment, projects and markets')}</p></div>${actions}</header>
+   <p${archive?' class="af-news-intro"':''}>${localized('تجهیزات، پروژه‌ها و بازارهای معدن','Mining equipment, projects and markets')}</p></div>${actions}</header>
    ${filters}<ul class="af-news-list" ${archive?'':'data-news-list aria-live="off"'}>${cards}</ul>
    
   </div></section>`;

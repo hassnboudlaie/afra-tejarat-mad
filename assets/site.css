@@ -672,3 +672,13 @@ html[lang=ar] .intl-header,html[lang=ar] .intl-wrap{font-family:var(--font)}
 
 /* News-card identification without a secondary text row. */
 .af-news-archive .af-story-media::after{inset-inline-start:6px;inset-block-end:6px;padding:2px 6px;border-radius:4px;line-height:1.35;font-size:12px}
+
+/* Headlines lead; archive search stays available without dominating the section. */
+.af-news-archive{padding-block-start:clamp(18px,3vw,32px)}
+.af-news-archive .af-news-head{margin-block-end:3px;gap:4px 14px;align-items:baseline}
+.af-news-archive .af-news-head .af-news-intro{display:none}
+.af-news-archive .af-news-head>a{font-size:.875rem;min-height:44px}
+.af-news-disclosure{margin-block-end:8px}
+.af-news-disclosure summary{display:list-item;inline-size:fit-content;min-block-size:44px;padding-block:9px;color:var(--ink);font-weight:700;cursor:pointer}
+.af-news-disclosure summary:focus-visible{outline:2px solid #825616;outline-offset:3px}
+.af-news-disclosure .af-news-filters{margin-block-start:2px}

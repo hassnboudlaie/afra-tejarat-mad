@@ -36,6 +36,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
       - name: Validate source
         run: node scripts/check.mjs
       - name: Prepare and validate public website only
@@ -82,11 +84,19 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          NEWS_LAYOUT_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-layout]') }}
         shell: bash
         run: |
           python3 - <<'PY'
-          import os, ssl, ftplib, pathlib, io, uuid
+          import os, ssl, ftplib, pathlib, io, uuid, subprocess
           root=pathlib.Path('publish')
+          scoped=os.environ.get('NEWS_LAYOUT_SCOPE')=='true'
+          public=('assets/site.css','assets/site-render.mjs','assets/site.mjs','news/index.html','en/news/index.html')
+          if scoped:
+              changed=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
+              assert set(public)<=changed<=set(public)|{'scripts/build.mjs','.github/workflows/iranhost-publish.yml'}, 'News layout scope contains unrelated changes'
+              assert all((root/name).is_file() for name in public)
+
           def read(ftp,name):
               out=io.BytesIO()
               ftp.retrbinary('RETR '+name,out.write)
@@ -100,7 +110,7 @@ jobs:
                   base=ftp.pwd()
                   if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]:
                       raise RuntimeError('Unexpected website root')
-                  files=sorted((p for p in root.rglob('*') if p.is_file()),key=lambda p:(p.suffix=='.html',p.name=='index.html',str(p)))
+                  files=[root/name for name in public] if scoped else sorted((p for p in root.rglob('*') if p.is_file()),key=lambda p:(p.suffix=='.html',p.name=='index.html',str(p)))
                   count=0
                   for p in files:
                       rel=p.relative_to(root)
@@ -131,10 +141,14 @@ jobs:
               raise SystemExit(1)
           PY
       - name: Verify live website
+        env:
+          NEWS_LAYOUT_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-layout]') }}
         shell: bash
         run: |
           set -euo pipefail
-          for file in index.html en/index.html capabilities/trade-services/index.html en/capabilities/trade-services/index.html assets/site-render.mjs products/index.html en/products/index.html request-quote/index.html en/request-quote/index.html assets/site.css assets/commercial-type.css assets/home-bodaghi.css assets/brand/clients/gohar.png assets/brand/clients/novin-raja.png assets/photos/mercedes-2624-dump-truck.webp about/index.html en/about/index.html about/ghadar-boudaghi/index.html en/about/ghadar-boudaghi/index.html assets/photos/ghadar-boudaghi.png markets/network/index.html en/markets/network/index.html assets/management.css zh/index.html tr/index.html ar/index.html robots.txt sitemap.xml assets/site.mjs assets/buying-guides.css news/index.html en/news/index.html news/guides/index.html en/news/guides/index.html news/guides/smartroc-d65-parts/index.html en/news/guides/smartroc-d65-parts/index.html; do
+          files=(index.html en/index.html capabilities/trade-services/index.html en/capabilities/trade-services/index.html assets/site-render.mjs products/index.html en/products/index.html request-quote/index.html en/request-quote/index.html assets/site.css assets/commercial-type.css assets/home-bodaghi.css assets/brand/clients/gohar.png assets/brand/clients/novin-raja.png assets/photos/mercedes-2624-dump-truck.webp about/index.html en/about/index.html about/ghadar-boudaghi/index.html en/about/ghadar-boudaghi/index.html assets/photos/ghadar-boudaghi.png markets/network/index.html en/markets/network/index.html assets/management.css zh/index.html tr/index.html ar/index.html robots.txt sitemap.xml assets/site.mjs assets/buying-guides.css news/index.html en/news/index.html news/guides/index.html en/news/guides/index.html news/guides/smartroc-d65-parts/index.html en/news/guides/smartroc-d65-parts/index.html)
+          if [[ "$NEWS_LAYOUT_SCOPE" == true ]]; then files=(assets/site.css assets/site-render.mjs assets/site.mjs news/index.html en/news/index.html); fi
+          for file in "${files[@]}"; do
             ok=0
             for attempt in 1 2 3; do
               if curl --proto '=https' -fsSL --max-time 25 -H 'Cache-Control: no-cache' "https://aframad.com/$file?deploy=$GITHUB_SHA" -o /tmp/afra-live && cmp -s "publish/$file" /tmp/afra-live; then
