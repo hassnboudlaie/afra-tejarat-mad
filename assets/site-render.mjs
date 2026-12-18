@@ -65,7 +65,8 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  const referenceQuote=link('quote')+'?reference='+d65Reference.id;
  const referenceLink=(extraClass='')=>`<a class="text-link ${extraClass}" href="${referenceHref}">${localized('مشخصات و استعلام قطعه','Part details and enquiries')}${arrow}</a>`;
  const storySection=(archive)=>{
-  const stories=[...(d.industryNews||[])].filter(item=>/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
+  const companyStory=["2026-12-18","۲۷ آذر ۱۴۰۵","18 Dec 2026","بازدید دکتر قادر بوداغی از نمایشگاه بین‌المللی قطعات خودرو ۱۴۰۵","Dr. Ghadar Boudaghi visits Tehran Auto Parts Exhibition 2026","اخبار افرا تجارت ماد","Afra Tejarat Mad company news","news/iapex-tehran-2026/","iapex-2026-cover","رویدادها","Industry events","دکتر قادر بوداغی، مدیرعامل افرا تجارت ماد، در دومین روز بیست‌ویکمین نمایشگاه بین‌المللی قطعات، لوازم و مجموعه‌های خودرو تهران از غرفه‌های نمایشگاه بازدید کرد.","Dr. Ghadar Boudaghi, CEO of Afra Tejarat Mad, visited the 21st International Exhibition of Auto Parts, Components and Assemblies in Tehran on 18 December 2026."];
+  const stories=[companyStory,...(d.industryNews||[])].filter(item=>item[7]===companyStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
   const title=archive?l.news:localized('اخبار صنعت و معدن','Industry & mining news');
   const monthFormat=new Intl.DateTimeFormat(fa?'fa-IR':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   const monthOf=iso=>monthFormat.format(new Date(iso+'T12:00:00Z'));
@@ -77,9 +78,11 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
    const source=localized(fs,es);
    const summary=localized(summaryFa,summaryEn);
    const month=monthOf(iso);
+   const companyNews=url===companyStory[7];
+   const storyHref=companyNews?link('news')+'iapex-tehran-2026/':url;
    return `<li data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
-    <a class="af-story" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name + (source ? " · " + source : ""))}">
-     <div class="af-story-media" data-caption="${localized('تصویر موضوعی','Illustrative photo')}">${img('assets/photos/'+photo+'.webp','')}</div>
+    <a class="af-story" href="${esc(storyHref)}"${companyNews?'':' target="_blank" rel="noopener noreferrer"'} aria-label="${esc(name + (source ? " · " + source : ""))}">
+     <div class="af-story-media" data-caption="${companyNews?localized('تصویر بازدید از نمایشگاه','Exhibition visit photograph'):localized('تصویر موضوعی','Illustrative photo')}">${img('assets/photos/'+photo+'.webp',companyNews?localized('دکتر قادر بوداغی در نمایشگاه قطعات خودرو','Dr. Ghadar Boudaghi at the auto parts exhibition'):'')}</div>
      <div class="af-story-copy">
       <${archive?'h2':'h3'} class="af-story-title">${esc(name)}</${archive?'h2':'h3'}>
 
@@ -170,6 +173,7 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
   <section id="home-categories" class="af-catalog af-bod-catalog" aria-labelledby="home-categories-title"><div class="container"><div class="af-section-head"><h2 id="home-categories-title">${localized('حوزه‌های تأمین افرا','Afra sourcing categories')}</h2><a class="text-link" href="${link('products')}">${localized('همهٔ گروه‌های کالا','All supply categories')}${arrow}</a></div><div class="af-sector-grid">${featured}</div>${isFa?'':`<a class="af-supplier-link text-link" href="${esc(supplierPath)}">Supplier cooperation</a>`}</div></section>
   <section class="af-coverage af-bod-markets" aria-labelledby="home-markets-title"><div class="container af-coverage-inner"><div><h2 id="home-markets-title">${l.markets}</h2><ul>${rail}</ul></div><a class="text-link" href="${link('process')}">${localized('نحوهٔ همکاری','How we work')}${arrow}</a></div></section>
   <section class="container af-bod-about" aria-labelledby="af-bod-about-title"><div><h2 id="af-bod-about-title">${localized('دربارهٔ افرا','About Afra')}</h2><p>${localized('برای معادن و پیمانکاران، قطعه را از تأمین‌کنندگان داخلی و خارجی استعلام می‌گیریم؛ مشخصات، قیمت و زمان تحویل را پیش از سفارش بررسی می‌کنیم.','We source parts for mines and contractors and check specifications, prices and lead times before you order.')}</p><a class="text-link" href="${link('about')}">${localized('معرفی شرکت','Company profile')}${arrow}</a></div>${gallery}</section>
+  <section aria-label="${localized('آخرین خبر افرا','Latest company news')}"><div class="container"><a class="text-link" href="${link('news')}iapex-tehran-2026/">${localized('آخرین خبر: بازدید دکتر قادر بوداغی از نمایشگاه قطعات خودرو','Latest news: Dr. Ghadar Boudaghi at IAPEX Tehran 2026')}${arrow}</a></div></section>
   <section class="af-bod-contact" aria-labelledby="af-bod-contact-title"><div class="container"><h2 id="af-bod-contact-title">${contactTitle}</h2><p>${esc(t(d.company.address))}</p><div class="button-row">${btn('quote',l.quote)}<a class="button button-outline" href="${esc(officeTel)}">${localized('تماس با دفتر','Call the office')}</a><a class="button button-outline" href="https://wa.me/${esc(d.company.whatsapp)}" target="_blank" rel="noopener noreferrer">${localized('واتس‌اپ کاری','WhatsApp')}</a><a class="button button-outline" href="${esc(officeMail)}">${localized('ایمیل','Email')}</a></div></div></section>`;
 
  }

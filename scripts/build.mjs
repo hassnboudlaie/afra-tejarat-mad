@@ -7,6 +7,7 @@ const d=JSON.parse(fs.readFileSync(path.join(dir,'content/site.json'))),credits=
 const origin='https://hassnboudlaie.github.io/afra-tejarat-mad/';
 import {landing,decorate} from './international.mjs';
 import {generateBuyingGuides} from './buying-guides.mjs';
+import {generateCompanyNews} from './company-news.mjs';
 const urls=[];
 for(const lang of ['fa','en'])for(const page of pages){
  const relative=(lang==='en'?'en/':'')+routes[page]; const output=relative.endsWith('.html')?relative:relative+'index.html';
@@ -26,6 +27,7 @@ for(const lang of ['fa','en'])for(const page of pages){
 }
 for(const k of ['zh','tr','ar']){const folder=path.join(dir,k);fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(path.join(folder,'index.html'),landing(k,d,origin));urls.push(origin+k+'/');}
 urls.push(...generateBuyingGuides(dir,origin));
+urls.push(...generateCompanyNews(dir,origin));
 fs.writeFileSync(path.join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>\n');
 fs.writeFileSync(path.join(dir,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /afra-tejarat-mad/admin/\nSitemap: '+origin+'sitemap.xml\n');
 

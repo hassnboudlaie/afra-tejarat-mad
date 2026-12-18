@@ -1,0 +1,33 @@
+@font-face{font-family:Arad;src:url('fonts/AradVF.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url('fonts/Manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body.ian{margin:0;font:400 16px/1.95 Manrope,Arial,sans-serif;background:#f5f5f3;color:#202020}
+html[dir=rtl] body.ian{font-family:Arad,Tahoma,sans-serif}
+html[lang=zh-Hans] body.ian{font-family:Manrope,'Noto Sans SC','Microsoft YaHei',sans-serif}
+.ian a{color:inherit}.ian a:focus-visible,.ian summary:focus-visible{outline:2px solid #917200;outline-offset:4px}
+.ian-header,.ian-footer{background:#fff;border-block-end:1px solid #e6e5e0}
+.ian-nav{max-width:1120px;margin:auto;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ian-logo{width:220px;max-width:100%;height:auto;display:block}.ian-nav>a:first-child{max-width:55%}
+.ian-nav a{text-decoration:none;font-weight:650;font-size:14px}
+.ian-main{max-width:1120px;margin:auto;padding:30px 26px 56px}
+.ian-hero{display:grid;grid-template-columns:1.13fr .87fr;align-items:stretch;background:#fff;border:1px solid #e9e7e0;border-radius:4px;overflow:hidden}
+.ian-hero-text{padding:42px 38px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.ian-meta{font-size:14px;color:#68675f;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ian-meta span:first-child{background:#f4c300;color:#222;padding:1px 9px;border-radius:2px;font-weight:700}
+.ian h1{font-size:clamp(28px,3.8vw,42px);font-weight:750;line-height:1.48;margin:22px 0 16px}
+.ian-intro{font-size:18px;margin:0;color:#464540}
+.ian-hero-img{min-height:320px;position:relative}.ian-hero-img img{width:100%;height:100%;max-height:620px;object-fit:cover;object-position:center 36%;display:block}
+.ian-section{background:#fff;margin-top:24px;padding:32px 38px;border:1px solid #e6e5e0}
+.ian-prose{max-width:790px;margin:auto}.ian-prose p{margin:0 0 18px;font-size:17px}
+.ian h2{font-size:25px;line-height:1.55;margin:0 0 20px;font-weight:750}
+.ian-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ian figure{margin:0;background:#f7f7f5;border:1px solid #e8e7e3;overflow:hidden}
+.ian figure img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 40%;display:block}
+.ian figcaption{padding:12px 14px;font-size:14px;line-height:1.7}
+.ian-button{background:#f4c300;text-decoration:none;padding:11px 22px;font-weight:700;display:inline-block;margin:5px 0 9px}
+.ian-profile{text-underline-offset:4px;font-weight:650}.ian-sources{font-size:14px;color:#555;margin-top:24px;padding-top:18px;border-top:1px solid #ddd}
+.ian summary{cursor:pointer;font-weight:700}.ian-note{font-size:14px;color:#6b675b;margin:0 0 16px}
+.ian-questions details{border-top:1px solid #dedcd5;padding:11px 0}.ian-questions details p{margin:8px 0;font-size:16px}
+.ian-footer{border-block-start:1px solid #e6e5e0;padding:24px 26px;display:flex;justify-content:center}
+@media(max-width:720px){.ian-nav{padding:10px 15px}.ian-nav a{font-size:12px}.ian-main{padding:18px 13px 35px}.ian-hero{grid-template-columns:1fr}.ian-hero-text{padding:23px 20px}.ian h1{margin:13px 0;font-size:28px}.ian-intro{font-size:16px}.ian-hero-img{min-height:0}.ian-hero-img img{height:320px;max-height:350px;object-position:center 35%}.ian-section{padding:22px 17px}.ian-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ian figcaption{font-size:12px;padding:8px}.ian h2{font-size:22px}.ian-prose p{font-size:16px}}
+@media(max-width:360px){.ian-grid{grid-template-columns:1fr}}
