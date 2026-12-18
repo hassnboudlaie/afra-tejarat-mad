@@ -1,0 +1,109 @@
+name: IranHost - restore the approved IAPEX publication
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/iranhost-iapex-repair.yml']
+permissions:
+  contents: read
+concurrency:
+  group: iranhost-production
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 1a9e63ee3ad6ef8686efe435482ea5d6437cabca
+      - run: node scripts/check.mjs
+      - name: Publish only approved article, images and entry points; verify HTTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          EXPECTED_REVISION: 1a9e63ee3ad6ef8686efe435482ea5d6437cabca
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, ftplib, io, os, pathlib, ssl, subprocess, time, urllib.request, uuid
+          P = pathlib.Path
+          approved = os.environ['EXPECTED_REVISION']
+          assert subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == approved
+          langs = ('', 'en/', 'ar/', 'tr/', 'zh/')
+          slug = 'news/iapex-tehran-2026/'
+          pages = [prefix + slug + 'index.html' for prefix in langs]
+          photos = ['assets/photos/iapex-2026-' + x + '.webp' for x in ('cover','6397','6403','6409','6413','6437')]
+          article_assets = ['assets/company-news.css'] + photos
+          entry_files = ['assets/site-render.mjs','news/index.html','en/news/index.html'] + [prefix+'index.html' for prefix in langs] + ['sitemap.xml']
+          old, new = 'https://hassnboudlaie.github.io/afra-tejarat-mad/', 'https://aframad.com/'
+          def expected(name):
+              p = P(name)
+              assert p.is_file() and not p.is_symlink()
+              b = p.read_bytes()
+              if p.suffix in {'.html','.css','.mjs','.xml'}:
+                  import re
+                  s = b.decode('utf-8').replace(old,new)
+                  if p.suffix in {'.html','.mjs'}:
+                      s=s.replace('${root}admin/?lang=',old+'admin/?lang=')
+                      s=re.sub(r'(?<=href=")(?:\.\./|\./)*admin/\?lang=',old+'admin/?lang=',s)
+                  b=s.encode('utf-8')
+              return b
+          paths = {name:expected(name) for name in article_assets+pages+entry_files}
+          def read(ftp,name):
+              out=io.BytesIO()
+              ftp.retrbinary('RETR '+name,out.write)
+              return out.getvalue()
+          def put(ftp,base,name,data):
+              rel = P(name)
+              ftp.cwd(base)
+              for part in rel.parts[:-1]:
+                  try: ftp.cwd(part)
+                  except ftplib.error_perm as exc:
+                      if not str(exc).startswith('550'): raise
+                      ftp.mkd(part)
+                      ftp.cwd(part)
+              try:
+                  if read(ftp,rel.name)==data:
+                      print('Unchanged: '+name,flush=True)
+                      return
+              except ftplib.error_perm as exc:
+                  if not str(exc).startswith('550'): raise
+              temp = '.afra-upload-' + uuid.uuid4().hex
+              try:
+                  ftp.storbinary('STOR '+temp,io.BytesIO(data))
+                  if read(ftp,temp)!=data: raise RuntimeError('Temporary upload differs')
+                  ftp.rename(temp,rel.name)
+                  if read(ftp,rel.name)!=data: raise RuntimeError('Published bytes differ')
+              finally:
+                  try: ftp.delete(temp)
+                  except ftplib.error_perm: pass
+              print('Verified over encrypted FTPS: '+name,flush=True)
+          def https_verify(item):
+              url_path, expected_name = item
+              for trial in range(3):
+                  try:
+                      req=urllib.request.Request(new+url_path+'?repair='+approved+'-'+str(trial),headers={'Cache-Control':'no-cache','User-Agent':'Afra publication verification'})
+                      with urllib.request.urlopen(req,timeout=12) as res:
+                          if res.geturl().startswith(new) and res.status==200 and res.read()==paths[expected_name]:
+                              return url_path
+                  except OSError:
+                      pass
+                  time.sleep(2)
+              raise RuntimeError('Live path did not match: '+url_path)
+          def verify_all(pairs):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  for result in pool.map(https_verify,pairs):
+                      print('Verified on aframad.com: '+result,flush=True)
+          with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=30) as ftp:
+              ftp.connect(os.environ['FTP_SERVER'],21)
+              ftp.auth()
+              ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
+              ftp.prot_p()
+              base=ftp.pwd()
+              assert 'index.html' in [name.rstrip('/').split('/')[-1] for name in ftp.nlst()], 'Unexpected website root'
+              for name in article_assets+pages: put(ftp,base,name,paths[name])
+              verify_all([(name,name) for name in article_assets]+[(prefix+slug, prefix+slug+'index.html') for prefix in langs])
+              for name in entry_files: put(ftp,base,name,paths[name])
+              verify_all([(name,name) for name in entry_files])
+          PY
