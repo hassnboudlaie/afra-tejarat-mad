@@ -685,3 +685,10 @@ html[lang=ar] .intl-header,html[lang=ar] .intl-wrap{font-family:var(--font)}
 
 .af-news-archive .af-story-summary{text-align:justify;text-align-last:start}
 html[lang=en] .af-news-archive .af-story-summary{hyphens:auto}
+
+/* Continuous copy aligns to both edges; controls, labels, and short metadata keep their own alignment. */
+body main p:not(:is(.eyebrow,.caption,.market-role,.atm-role,.atm-brand,.ag-meta,.ag-crumb,.af-part-model,.af-news-status,.af-lookup-scope,[role="status"],[role="alert"],.form-status,.hero-caption,.hero-signature,.attribution,.identity-panel p,.empty-state p,nav p,form p,[role="search"] p)),
+body .site-footer .footer-brand>p{
+ text-align:justify;text-align-last:start;overflow-wrap:break-word
+}
+html:is([lang=en],[lang=tr]) body :is(main,.site-footer) p{hyphens:auto}
