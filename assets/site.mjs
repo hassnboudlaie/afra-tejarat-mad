@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-news-minimal-1';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-word-sprint-1';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -302,7 +302,7 @@ if(page==='quote'){
  if(!reference&&site.categories.some(x=>x.id===cat))form.elements.namedItem('category').value=cat;
  form.addEventListener('input',persist);form.addEventListener('change',persist);
  const extra=document.getElementById('rfq-extra');
- if(draft.email||draft.notes)extra.open=true;
+ if(draft.name||draft.company||draft.email||draft.notes)extra.open=true;
  form.addEventListener('invalid',e=>{if(e.target.name==='email')extra.open=true;},true);
  form.addEventListener('submit',e=>{
   e.preventDefault();for(const k of ['name','company','qty']){const field=form.elements.namedItem(k);field.value=field.value.trim();field.setCustomValidity(k!=='qty'||field.value?'':l.valid);}

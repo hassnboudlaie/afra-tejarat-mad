@@ -47,7 +47,7 @@ const renderEditorial=(item,d,l,lang,i,home,root)=>`
 <article class="ag-editorial" aria-labelledby="guide-title">
  <header class="ag-hero">
   <p class="ag-crumb"><a href="../">${esc(l.name)}</a></p>
-  <p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(i+1,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time><span>${new Intl.NumberFormat(lang==='fa'?'fa-IR':'en-GB').format(item.minutes)} ${esc(l.minutes)}</span></p>
+  <p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time><span>${new Intl.NumberFormat(lang==='fa'?'fa-IR':'en-GB').format(item.minutes)} ${esc(l.minutes)}</span></p>
   <h1 id="guide-title">${ltr(d.title)}</h1>
  </header>
  <div class="ag-body">
@@ -75,9 +75,9 @@ export function generateBuyingGuides(dir,origin) {
   const l=labels[lang], latest=items.at(-1), data=latest[lang];
   urls.push(frame({dir,origin,lang,title:l.name,desc:l.intro,media:null,imageAlt:data.photoAlt,child:({root})=>`
   <header class="ag-hero">
-   <h1>${esc(l.name)}</h1><p class="ag-intro">${esc(l.intro)}</p>
+   <h1>${esc(l.name)}</h1>
   </header>
-  <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li class="ag-card-brief"><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span><span>${esc(l.issue)} ${str(items.length-i,lang)}</span><time datetime="${item.date}">${esc(d.displayDate)}</time></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div></a></li>`;}).join('')}</ul>`}));
+  <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li class="ag-card-brief"><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div></a></li>`;}).join('')}</ul>`}));
   items.forEach((item,i)=>{const d=item[lang];
    urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:item.verifiedImage===true?item.image:null,imageAlt:d.photoAlt,date:item.date,child:({l,home,root})=>renderEditorial(item,d,l,lang,i,home,root)}));
   });

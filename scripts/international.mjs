@@ -6,10 +6,10 @@ const locales={
     "title": "伊朗矿山机械与钻探设备备件采购 | Afra Tejarat Mad",
     "description": "伊朗德黑兰 Afra Tejarat Mad：矿山机械、钻探设备、工业备件、石化管道及工程材料采购与供应商协调。",
     "h1": "在伊朗采购矿山机械与钻探设备备件",
-    "intro": "Afra Tejarat Mad 是位于伊朗德黑兰的独立工业采购公司。我们与中国制造商、供应商和工业客户合作，协调矿山及工业项目的采购需求、询价与交付。",
+    "intro": "Afra Tejarat Mad 总部位于德黑兰。我们为伊朗项目对接中国供应商，协调询价、采购、运输和交付。",
     "head": [
       "产品与行业",
-      "采购与供应商合作",
+      "贸易服务与供应商合作",
       "伊朗及国际市场",
       "提交询价",
       "行业新闻与更多信息"
@@ -59,14 +59,13 @@ const locales={
       "土耳其：区域采购与交付协调",
       "伊拉克：区域供应合作"
     ],
-    "steps": "请提供产品名称、型号或零件号、数量、技术文件和交付目的地。供应选项、交付条件及相关合规要求按项目评估。",
+    "steps": "请提供品名、零件号或设备型号，以及数量和交付地点。有图纸或规格表也可附上。供货、交付及合规要求按项目确认。",
     "cta": "发送采购询价",
     "partner": "供应商合作咨询",
     "catalog": "英文详细目录与询价表",
     "detail": "详细信息（英文）",
     "news": "查看英文行业新闻",
     "about": "了解公司（英文）",
-    "note": "请通过电子邮件或 WhatsApp 发送零件编号、设备型号和数量。",
     "city": "德黑兰，伊朗",
     "credits": "图片来源（英文）",
     "privacy": "隐私说明（英文）",
@@ -78,10 +77,10 @@ const locales={
     "title": "İran’da madencilik ve sondaj yedek parça tedariki | Afra",
     "description": "Tahran, İran merkezli Afra Tejarat Mad: madencilik ekipmanı, sondaj, endüstriyel yedek parça, petrokimya boruları ve proje malzemeleri tedarik koordinasyonu.",
     "h1": "Madencilik ve sondaj makineleri için yedek parça tedariki",
-    "intro": "Afra Tejarat Mad, Tahran merkezli bağımsız bir endüstriyel tedarik şirketidir. Türkiye’deki üreticiler, tedarikçiler ve sanayi müşterileriyle İran projelerinin satın alma talepleri, teknik gereksinimleri ve teslim koşulları üzerinde iş birliği yürütür.",
+    "intro": "Afra Tejarat Mad, Tahran merkezli bir endüstriyel tedarik şirketidir. İran’daki projeler için Türkiye’deki üreticilerle teklif, satın alma, taşıma ve teslimat süreçlerini koordine ediyoruz.",
     "head": [
       "Ürünler ve sektörler",
-      "Tedarik ve iş birliği",
+      "Ticaret hizmetleri ve tedarikçi iş birliği",
       "İran ve uluslararası pazarlar",
       "Teklif talebi",
       "Sektör haberleri ve ayrıntılar"
@@ -131,14 +130,13 @@ const locales={
       "Türkiye: Bölgesel tedarik ve teslimat",
       "Irak: Bölgesel tedarik bağlantıları"
     ],
-    "steps": "Ürün adı, parça numarası veya model, miktar, teknik belgeler ve teslimat noktasını belirtin. Tedarik seçenekleri, teslim koşulları ve mevzuata uygunluk proje bazında değerlendirilir.",
+    "steps": "Ürün adını, parça numarasını veya makine modelini; miktarı ve teslim yerini yazın. Varsa teknik çizimi ekleyin. Tedarik, teslim ve mevzuat koşullarını proje bazında değerlendiriyoruz.",
     "cta": "Teklif talebi gönderin",
     "partner": "Tedarikçi iş birliği",
     "catalog": "İngilizce katalog ve teklif formu",
     "detail": "Ayrıntılar (İngilizce)",
     "news": "İngilizce sektör haberleri",
     "about": "Şirket hakkında (İngilizce)",
-    "note": "Parça numarasını, makine modelini ve adedi e-posta veya WhatsApp ile gönderin.",
     "city": "Tahran, İran",
     "credits": "Görsel kaynakları (İngilizce)",
     "privacy": "Gizlilik (İngilizce)",
@@ -150,10 +148,10 @@ const locales={
     "title": "توريد قطع غيار معدات التعدين والحفر في إيران | أفرا تجارة ماد",
     "description": "أفرا تجارت ماد في طهران، إيران: تنسيق توريد معدات التعدين والحفر وقطع غيار الآلات والمواد الصناعية والبتروكيماوية والتعاون مع الموردين الإقليميين.",
     "h1": "توريد قطع غيار معدات التعدين والحفر",
-    "intro": "أفرا تجارت ماد شركة مستقلة للتوريد الصناعي مقرها طهران. نتعاون مع الموردين والمصنعين والعملاء الصناعيين في العراق والأسواق العربية لدراسة احتياجات المشاريع في إيران والمنطقة وتنسيق طلبات الأسعار وشروط التسليم.",
+    "intro": "أفرا تجارت ماد شركة توريد صناعي مقرها طهران. نتعاون مع المصنّعين والمورّدين في الأسواق العربية لتنسيق طلبات الأسعار والشراء والشحن والتسليم للمشاريع في إيران.",
     "head": [
       "المنتجات والقطاعات",
-      "التوريد والتعاون التجاري",
+      "خدمات التجارة والتعاون مع المورّدين",
       "إيران والأسواق الدولية",
       "طلب عرض سعر",
       "أخبار الصناعة ومعلومات إضافية"
@@ -203,14 +201,13 @@ const locales={
       "تركيا: التوريد الإقليمي وتنسيق التسليم",
       "العراق: علاقات التوريد الإقليمية"
     ],
-    "steps": "أرسل اسم المنتج أو رقم القطعة أو طراز الآلة والكمية ووجهة التسليم والوثائق الفنية. تُدرس خيارات التوريد وشروط التسليم والامتثال للأنظمة حسب كل مشروع.",
+    "steps": "أرسل اسم المنتج أو رقم القطعة أو طراز المعدّة، مع الكمية ووجهة التسليم. أرفق المواصفات الفنية إن توفرت. نراجع شروط التوريد والتسليم والمتطلبات النظامية لكل مشروع.",
     "cta": "أرسل طلب عرض سعر",
     "partner": "التعاون مع الموردين",
     "catalog": "دليل المنتجات ونموذج الاستعلام بالإنجليزية",
     "detail": "التفاصيل بالإنجليزية",
     "news": "أخبار الصناعة بالإنجليزية",
     "about": "عن الشركة بالإنجليزية",
-    "note": "أرسل رقم القطعة وطراز المعدة والكمية عبر البريد الإلكتروني أو واتساب.",
     "city": "طهران، إيران",
     "credits": "مصادر الصور بالإنجليزية",
     "privacy": "الخصوصية بالإنجليزية",
@@ -221,9 +218,9 @@ const names=[["fa","","فارسی"],["en","en/","English"],["zh-Hans","zh/","简
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function alts(o){return [...names.map(([tag,p])=>`<link rel="alternate" hreflang="${tag}" href="${o+p}">`),`<link rel="alternate" hreflang="x-default" href="${o}">`].join("")}
 function bar(r,lang){return `<nav class="afra-languages" aria-label="Languages"><details><summary>◎ ${names.find(x=>x[0]===lang)?.[2]||"Language"} ▾</summary><div>${names.map(([l,p,n])=>`<a lang="${l}" dir="auto" href="${r+p}"${l===lang?' aria-current="true"':''}>${n}</a>`).join("")}</div></details></nav>`}
-const routeLabels={tr:{services:"İş birliği nasıl ilerler?",catalog:"Ürün kataloğu (İngilizce)",form:"Teklif formu (İngilizce)"},ar:{services:"كيف نتعاون؟",catalog:"دليل المنتجات (بالإنجليزية)",form:"نموذج طلب عرض سعر (بالإنجليزية)"},zh:{services:"查看合作流程",catalog:"产品目录（英文）",form:"询价表（英文）"}};
+const routeLabels={tr:{services:"Ticaret hizmetleri",catalog:"Ürün kataloğu (İngilizce)",form:"Teklif formu (İngilizce)"},ar:{services:"خدمات التجارة",catalog:"دليل المنتجات (بالإنجليزية)",form:"نموذج طلب عرض سعر (بالإنجليزية)"},zh:{services:"贸易服务",catalog:"产品目录（英文）",form:"询价表（英文）"}};
 function landing(k,d,o){const t=locales[k],e=esc,email="info@aframad.com",mail=`mailto:${email}?subject=${encodeURIComponent(t.head[3])}`,supplierMail=`mailto:${email}?subject=${encodeURIComponent("Supplier cooperation with Afra Tejarat Mad")}`,supplierLabel={tr:"Tedarikçi iş birliği",ar:"التعاون مع المورّدين","zh":"供应商合作"}[k],wa="https://wa.me/"+d.company.whatsapp;
 return `<!doctype html>
-<html lang="${t.lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#092c3e"><title>${e(t.title)}</title><meta name="description" content="${e(t.description)}"><link rel="canonical" href="${o+k}/">${alts(o)}<meta property="og:type" content="website"><meta property="og:title" content="${e(t.title)}"><meta property="og:description" content="${e(t.description)}"><meta property="og:image" content="${o}assets/brand/afra-logo.png"><link rel="icon" href="../assets/brand/favicon.svg"><link rel="stylesheet" href="../assets/site.css?v=afra-mobile-4"><link rel="stylesheet" href="../assets/international.css?v=2"><link rel="stylesheet" href="../assets/brand-strip.css?v=3"><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"Afra Tejarat Mad",url:o,email,telephone:d.company.phone,address:{"@type":"PostalAddress",streetAddress:d.company.address.en,addressLocality:"Tehran",addressCountry:"IR"}})}</script></head><body class="afra-intl">${bar("../",t.lang)}<header class="intl-header"><div class="intl-wrap"><a href="./"><img src="../assets/brand/afra-logo-industrial.svg" alt="Afra Tejarat Mad" width="220" height="78"></a><nav aria-label="${e(t.head.slice(0,4).join(" / "))}">${t.head.slice(0,4).map((v,i)=>`<a href="#${["products","services","markets","contact"][i]}">${e(v)}</a>`).join("")}</nav></div></header><main><section class="intl-hero">${homepageBrands("../",t.lang)}<div class="intl-wrap intl-hero-copy"><h1>${e(t.h1)}</h1><p>${e(t.intro)}</p><a class="intl-button" href="${supplierMail}">${e(supplierLabel)}</a> <a class="intl-button intl-outline" href="#services">${e(routeLabels[k].services)}</a></div></section><section id="products" class="intl-section intl-soft"><div class="intl-wrap"><h2>${e(t.head[0])}</h2><div class="intl-grid">${t.cats.map(([title,desc],i)=>`<article><img src="../${d.categories[i].image}" alt="${e(title)}" loading="lazy" width="480" height="300"><div><h3>${e(title)}</h3><p>${e(desc)}</p><a href="../en/products/detail.html?id=${encodeURIComponent(d.categories[i].id)}">${e(t.detail)} →</a></div></article>`).join("")}</div><a class="intl-button" href="../en/products/">${e(routeLabels[k].catalog)}</a></div></section><section id="services" class="intl-wrap intl-section"><h2>${e(t.head[1])}</h2><div class="intl-steps">${t.services.map((v,i)=>`<article><span>0${i+1}</span><h3>${e(v)}</h3></article>`).join("")}</div><a class="intl-button" href="${mail}">${e(t.cta)}</a></section><section id="markets" class="intl-section intl-soft"><div class="intl-wrap"><h2>${e(t.head[2])}</h2><div class="intl-markets">${t.markets.map((v,i)=>`<article><span aria-hidden="true">${["🇮🇷","🇨🇳","🇹🇷","🇮🇶"][i]}</span><h3>${e(v)}</h3></article>`).join("")}</div></div></section><section class="intl-wrap intl-section"><h2>${e(t.head[3])}</h2><p>${e(t.steps)}</p><a class="intl-button" href="${mail}">${e(t.cta)}</a> <a class="intl-button intl-secondary" href="${wa}">WhatsApp</a> <a class="intl-button intl-secondary" href="../en/request-quote/">${e(routeLabels[k].form)}</a><p>${e(t.note)}</p></section><section class="intl-section intl-soft"><div class="intl-wrap"><h2>${e(t.head[4])}</h2><a class="intl-button intl-secondary" href="../en/news/">${e(t.news)}</a> <a class="intl-button intl-secondary" href="../en/about/">${e(t.about)}</a></div></section></main><footer id="contact" class="intl-footer"><div class="intl-wrap"><h2>Afra Tejarat Mad</h2><p>${e(t.city)}</p><p><a dir="ltr" href="mailto:${email}">${email}</a> · ${[d.company.phone,d.company.phoneSecondary,d.company.mobile].filter(Boolean).map(number=>`<a dir="ltr" href="tel:${e(number.replace(/[^+\d]/g,''))}">${e(number)}</a>`).join(" · ")}</p><p dir="ltr">${e(d.company.address.en)}</p><p><a href="../en/credits/">${e(t.credits)}</a> · <a href="../en/privacy/">${e(t.privacy)}</a></p></div></footer><script type="module" src="../assets/showcase.mjs?v=1"></script></body></html>\n`}
+<html lang="${t.lang}" dir="${t.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#092c3e"><title>${e(t.title)}</title><meta name="description" content="${e(t.description)}"><link rel="canonical" href="${o+k}/">${alts(o)}<meta property="og:type" content="website"><meta property="og:title" content="${e(t.title)}"><meta property="og:description" content="${e(t.description)}"><meta property="og:image" content="${o}assets/brand/afra-logo.png"><link rel="icon" href="../assets/brand/favicon.svg"><link rel="stylesheet" href="../assets/site.css?v=afra-mobile-4"><link rel="stylesheet" href="../assets/international.css?v=2"><link rel="stylesheet" href="../assets/brand-strip.css?v=3"><script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"Organization",name:"Afra Tejarat Mad",url:o,email,telephone:d.company.phone,address:{"@type":"PostalAddress",streetAddress:d.company.address.en,addressLocality:"Tehran",addressCountry:"IR"}})}</script></head><body class="afra-intl">${bar("../",t.lang)}<header class="intl-header"><div class="intl-wrap"><a href="./"><img src="../assets/brand/afra-logo-industrial.svg" alt="Afra Tejarat Mad" width="220" height="78"></a><nav aria-label="${e(t.head.slice(0,4).join(" / "))}">${t.head.slice(0,4).map((v,i)=>`<a href="#${["products","services","markets","inquiry"][i]}">${e(v)}</a>`).join("")}</nav></div></header><main><section class="intl-hero">${homepageBrands("../",t.lang)}<div class="intl-wrap intl-hero-copy"><h1>${e(t.h1)}</h1><p>${e(t.intro)}</p><a class="intl-button" href="${supplierMail}">${e(supplierLabel)}</a> <a class="intl-button intl-outline" href="#services">${e(routeLabels[k].services)}</a></div></section><section id="products" class="intl-section intl-soft"><div class="intl-wrap"><h2>${e(t.head[0])}</h2><div class="intl-grid">${t.cats.map(([title,desc],i)=>`<article><img src="../${d.categories[i].image}" alt="${e(title)}" loading="lazy" width="480" height="300"><div><h3>${e(title)}</h3><p>${e(desc)}</p><a href="../en/products/detail.html?id=${encodeURIComponent(d.categories[i].id)}">${e(t.detail)} →</a></div></article>`).join("")}</div><a class="intl-button" href="../en/products/">${e(routeLabels[k].catalog)}</a></div></section><section id="services" class="intl-wrap intl-section"><h2>${e(t.head[1])}</h2><div class="intl-steps">${t.services.map((v,i)=>`<article><span>0${i+1}</span><h3>${e(v)}</h3></article>`).join("")}</div><a class="intl-button" href="${mail}">${e(t.cta)}</a></section><section id="markets" class="intl-section intl-soft"><div class="intl-wrap"><h2>${e(t.head[2])}</h2><div class="intl-markets">${t.markets.map((v,i)=>`<article><span aria-hidden="true">${["🇮🇷","🇨🇳","🇹🇷","🇮🇶"][i]}</span><h3>${e(v)}</h3></article>`).join("")}</div></div></section><section id="inquiry" class="intl-wrap intl-section"><h2>${e(t.head[3])}</h2><p>${e(t.steps)}</p><a class="intl-button" href="${mail}">${e(t.cta)}</a> <a class="intl-button intl-secondary" href="${wa}">WhatsApp</a> <a class="intl-button intl-secondary" href="../en/request-quote/">${e(routeLabels[k].form)}</a></section><section class="intl-section intl-soft"><div class="intl-wrap"><h2>${e(t.head[4])}</h2><a class="intl-button intl-secondary" href="../en/news/">${e(t.news)}</a> <a class="intl-button intl-secondary" href="../en/about/">${e(t.about)}</a></div></section></main><footer id="contact" class="intl-footer"><div class="intl-wrap"><h2>Afra Tejarat Mad</h2><p>${e(t.city)}</p><p><a dir="ltr" href="mailto:${email}">${email}</a> · ${[d.company.phone,d.company.phoneSecondary,d.company.mobile].filter(Boolean).map(number=>`<a dir="ltr" href="tel:${e(number.replace(/[^+\d]/g,''))}">${e(number)}</a>`).join(" · ")}</p><p dir="ltr">${e(d.company.address.en)}</p><p><a href="../en/credits/">${e(t.credits)}</a> · <a href="../en/privacy/">${e(t.privacy)}</a></p></div></footer><script type="module" src="../assets/showcase.mjs?v=1"></script></body></html>\n`}
 function decorate(h,r,l,home,o){if(!h.includes("assets/international.css"))h=h.replace("</head>",`<link rel="stylesheet" href="${r}assets/international.css?v=1"></head>`);if(!h.includes('class="afra-languages"'))h=h.replace('<div id="site">',bar(r,l)+'<div id="site">');if(home)h=h.replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g,"").replace("</head>",alts(o)+"</head>");return h}
 export {landing,decorate};
