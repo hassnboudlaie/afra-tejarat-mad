@@ -85,16 +85,21 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           NEWS_LAYOUT_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-layout]') }}
+          NEWS_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-prose]') }}
         shell: bash
         run: |
           python3 - <<'PY'
           import os, ssl, ftplib, pathlib, io, uuid, subprocess
           root=pathlib.Path('publish')
-          scoped=os.environ.get('NEWS_LAYOUT_SCOPE')=='true'
+          layout=os.environ.get('NEWS_LAYOUT_SCOPE')=='true'
+          prose=os.environ.get('NEWS_PROSE_SCOPE')=='true'
+          scoped=layout or prose
           public=('assets/site.css','assets/site-render.mjs','assets/site.mjs','news/index.html','en/news/index.html')
+          if prose:
+              public=('assets/site.css','assets/company-news.css','news/index.html','en/news/index.html')+tuple(prefix+'news/iapex-tehran-2026/index.html' for prefix in ('','en/','ar/','tr/','zh/'))
           if scoped:
               changed=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
-              assert set(public)<=changed<=set(public)|{'scripts/build.mjs','.github/workflows/iranhost-publish.yml'}, 'News layout scope contains unrelated changes'
+              assert set(public)<=changed<=set(public)|{'scripts/build.mjs','scripts/company-news.mjs','.github/workflows/iranhost-publish.yml'}, 'News scope contains unrelated changes'
               assert all((root/name).is_file() for name in public)
 
           def read(ftp,name):
@@ -143,11 +148,13 @@ jobs:
       - name: Verify live website
         env:
           NEWS_LAYOUT_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-layout]') }}
+          NEWS_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-prose]') }}
         shell: bash
         run: |
           set -euo pipefail
           files=(index.html en/index.html capabilities/trade-services/index.html en/capabilities/trade-services/index.html assets/site-render.mjs products/index.html en/products/index.html request-quote/index.html en/request-quote/index.html assets/site.css assets/commercial-type.css assets/home-bodaghi.css assets/brand/clients/gohar.png assets/brand/clients/novin-raja.png assets/photos/mercedes-2624-dump-truck.webp about/index.html en/about/index.html about/ghadar-boudaghi/index.html en/about/ghadar-boudaghi/index.html assets/photos/ghadar-boudaghi.png markets/network/index.html en/markets/network/index.html assets/management.css zh/index.html tr/index.html ar/index.html robots.txt sitemap.xml assets/site.mjs assets/buying-guides.css news/index.html en/news/index.html news/guides/index.html en/news/guides/index.html news/guides/smartroc-d65-parts/index.html en/news/guides/smartroc-d65-parts/index.html)
           if [[ "$NEWS_LAYOUT_SCOPE" == true ]]; then files=(assets/site.css assets/site-render.mjs assets/site.mjs news/index.html en/news/index.html); fi
+          if [[ "$NEWS_PROSE_SCOPE" == true ]]; then files=(assets/site.css assets/company-news.css news/index.html en/news/index.html {,en/,ar/,tr/,zh/}news/iapex-tehran-2026/index.html); fi
           for file in "${files[@]}"; do
             ok=0
             for attempt in 1 2 3; do

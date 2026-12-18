@@ -31,3 +31,8 @@ html[lang=zh-Hans] body.ian{font-family:Manrope,'Noto Sans SC','Microsoft YaHei'
 .ian-footer{border-block-start:1px solid #e6e5e0;padding:24px 26px;display:flex;justify-content:center}
 @media(max-width:720px){.ian-nav{padding:10px 15px}.ian-nav a{font-size:12px}.ian-main{padding:18px 13px 35px}.ian-hero{grid-template-columns:1fr}.ian-hero-text{padding:23px 20px}.ian h1{margin:13px 0;font-size:28px}.ian-intro{font-size:16px}.ian-hero-img{min-height:0}.ian-hero-img img{height:320px;max-height:350px;object-position:center 35%}.ian-section{padding:22px 17px}.ian-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ian figcaption{font-size:12px;padding:8px}.ian h2{font-size:22px}.ian-prose p{font-size:16px}}
 @media(max-width:360px){.ian-grid{grid-template-columns:1fr}}
+
+.ian .ian-intro,.ian .ian-prose>p:not(:has(>a)),.ian .ian-questions details p{text-align:justify;text-align-last:start}
+.ian .ian-intro{align-self:stretch}
+.ian :is(.ian-intro,.ian-prose>p,.ian-questions details p){overflow-wrap:break-word}
+html:is([lang=en],[lang=tr]) .ian :is(.ian-intro,.ian-prose>p,.ian-questions details p){hyphens:auto}

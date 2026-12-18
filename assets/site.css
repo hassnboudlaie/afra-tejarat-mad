@@ -682,3 +682,6 @@ html[lang=ar] .intl-header,html[lang=ar] .intl-wrap{font-family:var(--font)}
 .af-news-disclosure summary{display:list-item;inline-size:fit-content;min-block-size:44px;padding-block:9px;color:var(--ink);font-weight:700;cursor:pointer}
 .af-news-disclosure summary:focus-visible{outline:2px solid #825616;outline-offset:3px}
 .af-news-disclosure .af-news-filters{margin-block-start:2px}
+
+.af-news-archive .af-story-summary{text-align:justify;text-align-last:start}
+html[lang=en] .af-news-archive .af-story-summary{hyphens:auto}
