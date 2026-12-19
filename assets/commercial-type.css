@@ -143,3 +143,12 @@ html body.afra-intl :is(.intl-header nav a,.afra-languages a,.afra-languages sum
   font-weight: 600;
   min-block-size: 44px;
 }
+
+/* Compact inquiry and network headings, retaining the shared body scale. */
+#site main .cta-section h2 { font-size: clamp(18px, 2vw, 22px) !important }
+body[data-page="network"] #site main {
+  --af-type-h1: clamp(21px, 2.4vw, 28px);
+  --af-type-h2: clamp(18px, 2vw, 22px);
+  --af-type-card: clamp(16px, 1.6vw, 18px);
+}
+body[data-page="network"] #site main .bn-top .button { font-size: 16px }
