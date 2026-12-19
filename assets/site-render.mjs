@@ -46,7 +46,7 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  const arrow=icon('arrow');
  const fa=lang==='fa';
  const localized=(persian,english)=>fa?persian:english;
- const img=(src,alt,cls='',eager=false)=>`<img class="${cls}" src="${esc(asset(src))}" alt="${esc(alt)}"${alt?'':' role="presentation"'} width="1200" height="${src==='assets/photos/mercedes-2624-dump-truck.webp'?945:800}" ${eager?'fetchpriority="high" loading="eager"':'loading="lazy"'} decoding="async">`;
+ const img=(src,alt,cls='',eager=false)=>`<img class="${cls}" src="${esc(asset(src))}" alt="${esc(alt)}"${alt?'':' role="presentation"'} width="${['assets/photos/afra-cat.webp','assets/photos/afra-epiroc.webp'].includes(src)?1100:1200}" height="${['assets/photos/afra-cat.webp','assets/photos/afra-epiroc.webp'].includes(src)?733:src==='assets/photos/mercedes-2624-dump-truck.webp'?945:800}" ${eager?'fetchpriority="high" loading="eager"':'loading="lazy"'} decoding="async">`;
  const btn=(p,text,secondary=false)=>`<a class="button ${secondary?'button-light':'button-gold'}" href="${link(p)}">${esc(text)}${arrow}</a>`;
  const label=text=>`<p class="eyebrow">${esc(text)}</p>`;
  const heading=(k,title,description='')=>`<div class="section-heading">${label(k)}<h2>${esc(title).replace(/\n/g,'<br>')}</h2>${description?`<p>${esc(description)}</p>`:''}</div>`;
@@ -121,8 +121,8 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
   const tradeHref=link('quote')+'?service=trade#trade-inquiry';
   const supplierPath=link('network')+'#supplier';
   const sectors=[
-    ['wheel-loader.webp',localized('ماشین‌آلات سنگین و قطعات یدکی','Heavy equipment and spare parts'),localized('کاترپیلار، کوماتسو و سایر برندها','Caterpillar, Komatsu and others'),link('detail')+'?id=heavy-equipment',localized('لودر سنگین در محوطهٔ خاک‌برداری','Heavy wheel loader at an earthmoving site')],
-    ['catalogue-corebits.webp',localized('حفاری و قطعات D65','Drilling and D65 parts'),localized('SmartROC D65','SmartROC D65'),referenceHref,localized('مته‌های نمونه‌برداری','Core drill bits')],
+    ['afra-cat.webp',localized('ماشین‌آلات سنگین و قطعات یدکی','Heavy equipment and spare parts'),localized('کاترپیلار، کوماتسو و سایر برندها','Caterpillar, Komatsu and others'),link('detail')+'?id=heavy-equipment',localized('دامپتراک معدنی کاترپیلار و قطعات یدکی','Caterpillar mining haul truck and spare parts')],
+    ['afra-epiroc.webp',localized('حفاری و قطعات D65','Drilling and D65 parts'),localized('SmartROC D65','SmartROC D65'),referenceHref,localized('دستگاه حفاری اپیراک و قطعات حفاری در معدن','Epiroc drilling equipment and drill parts at a mine')],
     ['mercedes-2624-dump-truck.webp',localized('قطعات یدکی بنز مایلر','Mercedes-Benz Meiller parts'),localized('بر اساس مدل و شمارهٔ فنی','Vehicle model and part number'),link('quote')+'?category=heavy-equipment&item=meiller',localized('کامیون کمپرسی مرسدس‌بنز ۲۶۲۴','Mercedes-Benz 2624 dump truck')],
     ['rail.webp',localized('صنایع ریلی و راه‌آهن','Railway & Rolling Stock'),localized('قطعات ناوگان و موتور دیزل','Rolling stock and diesel parts'),link('detail')+'?id=rail',localized('تجهیزات ریلی','Rail equipment')],
     ['mahle-2294100-piston.svg',localized('قطعات موتوری ماهله','MAHLE Engine Components'),localized('پیستون و قطعات موتور','Pistons and engine parts'),link('detail')+'?id=mahle',localized('پیستون ماهله برای موتور MAN','MAHLE piston for MAN engine')],
@@ -154,7 +154,7 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
   const gallery=`<section class="af-gallery" data-gallery aria-label="${galleryTitle}"><div class="af-gallery-toolbar"><span class="af-gallery-title">${galleryTitle}</span><div class="af-gallery-actions" data-gallery-controls hidden><button class="af-gallery-pause" type="button" data-gallery-action="pause" aria-label="${localized('نمایش خودکار تصاویر','Automatic photo rotation')}" hidden>${playbackIcons}</button><button type="button" data-gallery-action="prev" aria-label="${isFa?'تصویر قبلی':'Previous photo'}">${arrow}</button><span data-gallery-count dir="ltr" aria-hidden="true">01 / ${String(galleryPhotos.length).padStart(2,'0')}</span><button type="button" data-gallery-action="next" aria-label="${isFa?'تصویر بعدی':'Next photo'}">${arrow}</button></div></div><div class="af-gallery-slides" data-gallery-slides aria-live="off">${photos}</div></section>`;
   const lookupLabel=localized('جست‌وجوی قطعه','Find a part');
   const lookupHint=localized('نام قطعه، کد یا مدل','Part name, code or model');
-  const brandRow=[['epiroc','Epiroc'],['cat','Caterpillar'],['komatsu','Komatsu']].map(([key,title])=>`<li><a href="${link(key)}"><img src="${root}assets/brand/${key}.svg" alt="${title}" width="102" height="32" loading="lazy"></a></li>`).join('')+`<li><a href="${link('detail')}?id=mahle" aria-label="${localized('قطعات موتوری ماهله','MAHLE Engine Components')}"><img src="${root}assets/brand/mahle.png" alt="MAHLE" width="113" height="25" loading="lazy"></a></li>`;
+  const brandRow=[['epiroc','Epiroc'],['cat','Caterpillar'],['komatsu','Komatsu']].map(([key,title])=>`<li><a href="${link(key)}"><img src="${root}assets/brand/${key}.svg" alt="${title}" width="102" height="32" loading="lazy"></a></li>`).join('')+`<li><a href="${link('detail')}?id=mahle" aria-label="${localized('قطعات موتوری ماهله','MAHLE Engine Components')}"><img src="${root}assets/brand/mahle.png" alt="MAHLE" width="90" height="20" loading="lazy"></a></li>`;
   body=`<section class="af-intro af-bod-hero af-lookup-hero" data-home-edition="customer-first" aria-labelledby="af-title">
     <div class="container af-intro-grid">
       <div class="af-intro-copy">

@@ -212,3 +212,10 @@ body[data-page=home] .af-lookup-hero .af-intro-copy>p.af-lookup-scope{color:#405
 .af-lookup-photo a{display:block;min-width:0}
 .af-lookup-photo a img{aspect-ratio:1.24;max-height:none;border-radius:10px}
 .af-lookup-brands ul{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:480px){.af-lookup-brands ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Home category and MAHLE brand balance — December 2026. */
+body[data-page=home] .af-lookup-brands img[alt="MAHLE"]{inline-size:88px;max-inline-size:60%;block-size:20px;object-fit:contain}
+@media(max-width:600px){
+ #site main .af-bod-catalog .af-bod-sector h3{font-size:16px!important;line-height:1.55!important}
+ #site main .af-bod-catalog .af-bod-sector p{font-size:14px!important;line-height:1.6}
+}
