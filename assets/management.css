@@ -86,3 +86,9 @@ body[data-page="about"] .about-grid{grid-template-columns:1fr}
 /* This official Gohar mark has white lettering; preserve it on a dark field. */
 .af-client-mark.af-client-mark-dark{border-radius:8px;background:#102e3a;padding:8px}
 .af-client-mark.af-client-mark-dark img{max-block-size:100%;max-inline-size:min(100%,150px)}
+
+html[lang=fa] #domestic-clients{scroll-margin-top:100px}
+@media(max-width:768px){
+ html[lang=fa] .atm-panel h2{font-size:1.3rem}
+ html[lang=fa] .atm-panel>a{font-size:1rem}
+}
