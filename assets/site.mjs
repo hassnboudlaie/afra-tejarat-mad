@@ -267,7 +267,7 @@ if(page==='quote'){
  }
  if(reference&&!restored)applyReference();
  if(!reference&&!restored&&query.get('item')==='meiller')form.elements.namedItem('item').value=lang==='fa'?'قطعات یدکی بنز مایلر':'Mercedes-Benz Meiller parts';
- const searchedPart=displayQuery(new URLSearchParams((location.hash||'').slice(1)).get('part-search'));
+ const searchedPart=displayQuery(query.get('part')||new URLSearchParams((location.hash||'').slice(1)).get('part-search'));
  if(searchedPart&&!reference&&!brand&&query.get('service')!=='trade'){
   const item=form.elements.namedItem('item');
   const apply=()=>{item.value=searchedPart;item.setCustomValidity('');item.focus();};

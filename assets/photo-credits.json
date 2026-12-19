@@ -270,6 +270,28 @@
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "changes": "Resized and converted to WebP; display may crop."
+    },
+    {
+      "file": "assets/photos/mahle-2294100-piston.svg",
+      "title": "MAHLE MAN piston 229 41 00",
+      "author": "Afra — company-supplied photograph",
+      "source_url": "https://aframad.com/products/mahle-2294100/",
+      "license": "Company-supplied; authorized for Afra website use (not an open licence)",
+      "license_url": "https://aframad.com/credits/",
+      "changes": "Original WebP embedded in SVG container.",
+      "attribution_required": false,
+      "representation_note": "Supplied product photograph; no inventory or authenticity claim."
+    },
+    {
+      "file": "assets/photos/mahle-2294100-package.svg",
+      "title": "MAHLE MAN piston packaging",
+      "author": "Afra — company-supplied photograph",
+      "source_url": "https://aframad.com/products/mahle-2294100/",
+      "license": "Company-supplied; authorized for Afra website use (not an open licence)",
+      "license_url": "https://aframad.com/credits/",
+      "changes": "Original WebP embedded in SVG container.",
+      "attribution_required": false,
+      "representation_note": "Supplied product photograph; no inventory or authenticity claim."
     }
   ],
   "license_verification": "Source pages checked with public web retrieval on 2026-10-20. PxHere sources publish their photos as CC0 and permit commercial use. Wikimedia drilling-rig source licenses that image as CC BY 4.0; alternate-hero is CC BY-SA 4.0.",
