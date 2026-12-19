@@ -251,21 +251,23 @@
       "id": "rail",
       "image": "assets/photos/rail.webp",
       "title": {
-        "fa": "ریل و لوکوموتیو",
-        "en": "Rail & Locomotive"
+        "fa": "صنایع ریلی و راه‌آهن",
+        "en": "Railway & Rolling Stock"
       },
       "description": {
-        "fa": "استعلام قطعات تخصصی ریلی بر اساس نقشه و استاندارد موردنیاز.",
-        "en": "Specialist railway component inquiries based on drawings and applicable specifications."
+        "fa": "قطعات تخصصی ناوگان ریلی و موتورهای دیزلی.",
+        "en": "Specialist railway and diesel engine components."
       },
       "items": {
         "fa": [
+          "پیستون موتور دیزل MAN، ماهله 229 41 00",
           "چرخ لوکوموتیو و قطعات مرتبط",
           "اقلام مطابق نقشه و مشخصات متریال",
           "بررسی انطباق ابعادی و استاندارد",
           "جست‌وجوی گزینه‌های تأمین پروژه‌ای"
         ],
         "en": [
+          "MAHLE MAN diesel piston 229 41 00",
           "Locomotive wheels and related components",
           "Drawing-based material requirements",
           "Dimensional and standard conformity review",
@@ -273,8 +275,40 @@
         ]
       },
       "requirements": {
-        "fa": "نقشه تأییدشده، گرید متریال، تلرانس‌ها و مدارک تست یا بازرسی را ارسال کنید.",
-        "en": "Provide approved drawings, material grade, tolerances and test or inspection requirements."
+        "fa": "مدل و سریال موتور یا دستگاه، شماره فنی، تعداد و مقصد تحویل را بفرستید.",
+        "en": "Send the engine or equipment model and serial number, part number, quantity and delivery destination."
+      }
+    },
+    {
+      "id": "mahle",
+      "image": "assets/photos/mahle-2294100-piston.svg",
+      "title": {
+        "fa": "قطعات موتوری ماهله",
+        "en": "MAHLE Engine Components"
+      },
+      "description": {
+        "fa": "تأمین سفارشی قطعات موتور MAHLE بر اساس شماره فنی.",
+        "en": "MAHLE engine components sourced to order by part number."
+      },
+      "items": {
+        "fa": [
+          "پیستون MAHLE مدل 229 41 00 (MAN)",
+          "استعلام رینگ پیستون",
+          "استعلام بوش سیلندر",
+          "استعلام یاتاقان موتور",
+          "استعلام مجموعه تعمیر موتور"
+        ],
+        "en": [
+          "MAHLE 229 41 00 piston (MAN)",
+          "Piston ring enquiries",
+          "Cylinder liner enquiries",
+          "Engine bearing enquiries",
+          "Engine repair kit enquiries"
+        ]
+      },
+      "requirements": {
+        "fa": "مدل و سریال موتور یا دستگاه، شماره فنی، تعداد و مقصد تحویل را بفرستید.",
+        "en": "Send the engine or equipment model and serial number, part number, quantity and delivery destination."
       }
     },
     {
