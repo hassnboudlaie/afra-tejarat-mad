@@ -238,7 +238,7 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
   ${domesticClients(lang,root)}
   <section id="track" class="bn-track"><div class="container"><h2>${localized('سوابق تأمین و استعلام','Sourcing track record')}</h2><div class="bn-grid">${cases.map(([photo,title,status,copy])=>`<article>${img('assets/photos/'+photo+'.webp','')}<div><strong>${status}</strong><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}</div></div></section>${cta()}`;
  }
- if(page==='about') body=`${sectionHero(localized('دربارهٔ افرا','About Afra'),localized('تأمین تجهیزات، قطعات یدکی و مواد صنعتی','Sourcing equipment, spare parts and industrial materials'),'assets/photos/industrial-piping.webp',false)}<section class="section"><div class="container about-grid"><div><h2>${localized('پیش از سفارش چه بررسی می‌کنیم؟','What we check before you order')}</h2><p class="large-copy">${esc(t(d.about.approach))}</p><div class="values">${l.values.map(x=>`<span>${icon('check')}${x}</span>`).join('')}</div></div></div></section>${teamCards()}${cta()}`;
+ if(page==='about') body=teamCards().replace(/<h2>[^<]+<\/h2>/,`<h1>${localized('معرفی مدیران افرا','Meet Afra’s Management')}</h1>`);
  if(page==='contact') body=`<section class="af-contact-head"><div class="container">
   <h1>${contactTitle}</h1>
   <nav class="af-contact-shortcuts" aria-label="${localized('راه‌های تماس','Contact options')}"><a class="button button-gold" href="${esc(officeTel)}">${icon('phone')}${localized('تماس با دفتر تهران','Call Tehran office')}</a><a class="button button-navy" href="${link('quote')}">${l.quote}${arrow}</a></nav>
