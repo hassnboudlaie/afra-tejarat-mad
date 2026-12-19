@@ -227,3 +227,5 @@ body[data-page=home] .site-footer .footer-independent{
 @media(max-width:600px){
  body[data-page=home] .site-footer .footer-main{gap:4px 16px}
 }
+
+.af-lookup-brands ul{grid-template-columns:repeat(4,minmax(0,1fr))}.af-mahle-wordmark{font:800 clamp(13px,2.4vw,25px)/1 Arial,sans-serif;color:#163d76;letter-spacing:-.03em}@media(max-width:480px){.af-lookup-brands ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
