@@ -692,3 +692,21 @@ body .site-footer .footer-brand>p{
  text-align:justify;text-align-last:start;overflow-wrap:break-word
 }
 html:is([lang=en],[lang=tr]) body :is(main,.site-footer) p{hyphens:auto}
+
+/* Continuous footer and full-width mobile navigation */
+#site .site-footer{background:#f7f2e6;color:#102e40;border-top:3px solid #d5ab52;padding-block-start:0}
+#site .site-footer .footer-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:22px}
+#site .site-footer .footer-logo,#site .site-footer .footer-logo img{background:transparent!important;padding:0;border-radius:0}
+#site .site-footer .footer-logo img{mix-blend-mode:multiply;width:180px}
+#site .footer-contact{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px;flex:1 1 540px;min-width:0}
+#site .footer-contact h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#site .site-footer .footer-contact :is(a,p),#site .site-footer .footer-bottom a{color:#102e40;font-size:14px!important;margin:0;line-height:1.7}
+#site .footer-contact p{flex-basis:100%;text-align:start}
+#site .footer-contact a,#site .footer-bottom a{display:inline-flex;align-items:center;min-height:44px}
+#site .footer-bottom{padding-block:8px;gap:4px 16px;border-top:1px solid #d7cebb;color:#395162;font-size:13px}
+#site .site-footer a:hover{text-decoration:underline}
+body #site .afra-dock{width:100%;max-inline-size:none;inset-inline:0;bottom:0;border:0;border-top:2px solid #d5ab52;border-radius:0;background:#092c3e;padding:4px max(2px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom,0px)) max(2px,env(safe-area-inset-left));gap:0;box-shadow:0 -3px 14px #092c3e1a}
+#site .afra-dock .afra-dock-link{color:white;border-radius:0;min-height:62px;font-size:14px}
+#site .afra-dock .afra-dock-link[aria-current]{background:#19465b;box-shadow:inset 0 3px #f4cd79}
+#site .afra-dock .afra-dock-quote{color:#ffda8b}
+#site .afra-dock .afra-dock-link:focus-visible{outline:2px solid #ffda8b}

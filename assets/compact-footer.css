@@ -1,0 +1,9 @@
+footer.af-contact-band{display:block;background:#f7f2e6;color:#102e40;border-top:3px solid #d5ab52;padding:20px 5%;font-size:14px}
+.af-contact-band .af-band-inner{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;justify-content:space-between}
+.af-contact-band img{width:180px;height:auto;max-width:100%;mix-blend-mode:multiply}
+.af-contact-band .footer-contact{display:flex;gap:0 18px;flex:1 1 540px;flex-wrap:wrap;min-width:0}
+.af-contact-band .footer-contact p{flex-basis:100%;margin:0}
+footer.af-contact-band :is(a,p,span){font-size:14px!important;color:#102e40;line-height:1.7}
+.af-contact-band a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.af-contact-band .af-band-links{flex-basis:100%;border-top:1px solid #d7cebb}
+.af-contact-band .af-band-links a{margin-inline-end:16px}
