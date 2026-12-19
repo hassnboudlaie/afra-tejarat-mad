@@ -53,7 +53,10 @@ async function main(){
        const media=card.firstElementChild.getBoundingClientRect(),copy=card.querySelector(".af-sector-copy"),title=copy.querySelector("h3").getBoundingClientRect();
        return {ratio:title.width/card.clientWidth,stacked:title.top>=media.bottom-.5};
       }));
-      assert.equal(cards.length,4,"Missing Afra sourcing categories");
+      assert.equal(cards.length,6,"Missing Afra sourcing categories");
+      assert.equal(await page.locator('.af-bod-catalog a[href$="id=mahle"]').count(),1,"Missing MAHLE category");
+      assert.equal(await page.locator('.af-bod-catalog a[href$="id=rail"]').count(),1,"Missing railway category");
+      assert.equal(await page.locator('.af-lookup-brands a[href$="id=mahle"]').count(),1,"Missing MAHLE brand");
       for(const card of cards){assert.ok(card.stacked&&card.ratio>=.77,"Afra sourcing titles must sit beneath the image at a readable width");}
      }
      if(repo==="afra-tejarat-mad"&&width===390){
