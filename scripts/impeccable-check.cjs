@@ -75,10 +75,10 @@ async function main(){
      if(width===390){
       await page.goto("http://127.0.0.1:"+server.address().port+"/request-quote/",{waitUntil:"domcontentloaded"});
       await page.waitForFunction(()=>document.body.dataset.ready==="true",{timeout:20000});
+      await page.locator("#rfq-extra summary").click();
       await page.locator("#rfq-name").fill("آزمون کاربر");
       await page.locator("#rfq-company").fill("شرکت نمونه");
-      await page.locator("#rfq-extra summary").click();
-      await page.locator("#rfq-email").fill("test@example.com");
+      await page.locator("#rfq-contact").fill("test@example.invalid");
       await page.locator("#rfq-category").selectOption("mining");
       await page.locator("#rfq-item").fill("نمونه قطعه");
       await page.locator("#rfq-qty").fill("10 عدد");
