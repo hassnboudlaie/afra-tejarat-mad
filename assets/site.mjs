@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=menu19';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=mahle1219';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -118,6 +118,7 @@ if(page==='home'){
   [local('قطعات حفاری اپیراک','Epiroc drilling parts'),'اپیراک اپیروک epiroc',localePath(routes.epiroc),local('حوزهٔ تأمین','Sourcing category')],
   [local('قطعات کاترپیلار','Caterpillar parts'),'cat caterpillar کاترپیلار کاترپيلار',localePath(routes.cat),local('حوزهٔ تأمین','Sourcing category')],
   [local('قطعات کوماتسو','Komatsu parts'),'komatsu کوماتسو كوماتسو',localePath(routes.komatsu),local('حوزهٔ تأمین','Sourcing category')],
+  [local('پیستون ماهله MAN 229 41 00','MAHLE MAN piston 229 41 00'),'mahle مان ماهله پیستون 2294100 229 41 00 piston 128',localePath(routes.mahlePiston),local('مشخصات قطعه','Part details')],
   ...site.categories.map(c=>[c.title[lang],[c.title[lang],...(c.items?.[lang]??[])].join(' '),localePath(routes.detail)+'?id='+encodeURIComponent(c.id),local('حوزهٔ تأمین','Sourcing category')])
  ];
  function renderHomeResults(raw,focus=false){
