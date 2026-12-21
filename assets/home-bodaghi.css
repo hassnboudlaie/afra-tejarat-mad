@@ -219,3 +219,7 @@ body[data-page=home] .af-lookup-brands img[alt="MAHLE"]{inline-size:88px;max-inl
  #site main .af-bod-catalog .af-bod-sector h3{font-size:16px!important;line-height:1.55!important}
  #site main .af-bod-catalog .af-bod-sector p{font-size:14px!important;line-height:1.6}
 }
+
+@media(max-width:340px){
+ html[lang=fa] body[data-page=home] #site .af-bod-about>div>p{font-size:15px!important;margin-inline:-5px;width:calc(100% + 10px);max-width:none}
+}

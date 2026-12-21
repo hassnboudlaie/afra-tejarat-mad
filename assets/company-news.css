@@ -47,3 +47,7 @@ html[lang=fa] .ian :is(.ian-intro,.ian-prose>p:not(:has(>a)),.ian-questions deta
 @media(max-width:365px){
  html[lang=fa] .ian-hero-text,html[lang=fa] .ian-section{padding-inline:10px}
 }
+
+@media(max-width:400px){
+ html[lang=fa]:has(link[rel="canonical"][href$="/news/iapex-tehran-2026/"]) .ian .ian-questions details:first-child p{font-size:15.5px}
+}
