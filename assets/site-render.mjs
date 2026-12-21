@@ -1,3 +1,4 @@
+import editorialNews from "../content/editorial-news.mjs";
 export const pages = ['mahlePiston','network','gb','hb','epiroc','cat','komatsu','home','products','detail','d65','capabilities','trade','process','markets','about','contact','quote','credits','privacy','news'];
 export const routes = {mahlePiston:'products/mahle-2294100/',network:'markets/network/',gb:'about/ghadar-boudaghi/',hb:'about/hasan-boudlaie/',epiroc:'products/epiroc/',cat:'products/caterpillar/',komatsu:'products/komatsu/',home:'',products:'products/',detail:'products/detail.html',d65:'products/smartroc-d65/',capabilities:'capabilities/',trade:'capabilities/trade-services/',process:'how-we-work/',markets:'markets/',about:'about/',contact:'contact-us/',quote:'request-quote/',credits:'credits/',privacy:'privacy/',news:'news/'};
 export const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -67,13 +68,13 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  const referenceLink=(extraClass='')=>`<a class="text-link ${extraClass}" href="${referenceHref}">${localized('مشخصات و استعلام قطعه','Part details and enquiries')}${arrow}</a>`;
  const storySection=(archive)=>{
   const companyStory=["2026-12-18","۲۷ آذر ۱۴۰۵","18 Dec 2026","بازدید دکتر قادر بوداغی از نمایشگاه بین‌المللی قطعات خودرو ۱۴۰۵","Dr. Ghadar Boudaghi visits Tehran Auto Parts Exhibition 2026","اخبار افرا تجارت ماد","Afra Tejarat Mad company news","news/iapex-tehran-2026/","iapex-2026-cover","رویدادها","Industry events","دکتر قادر بوداغی، مدیرعامل افرا تجارت ماد، در دومین روز بیست‌ویکمین نمایشگاه بین‌المللی قطعات، لوازم و مجموعه‌های خودرو تهران از غرفه‌های نمایشگاه بازدید کرد.","Dr. Ghadar Boudaghi, CEO of Afra Tejarat Mad, visited the 21st International Exhibition of Auto Parts, Components and Assemblies in Tehran on 18 December 2026."];
-  const stories=[companyStory,...(d.industryNews||[])].filter(item=>item[7]===companyStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
+  const stories=[companyStory,...(archive?editorialNews:[]),...(d.industryNews||[])].filter(item=>item[7]===companyStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
   const title=archive?localized('اخبار افرا و صنعت','Afra & industry news'):localized('اخبار صنعت و معدن','Industry & mining news');
   const monthFormat=new Intl.DateTimeFormat(fa?'fa-IR':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   const monthOf=iso=>monthFormat.format(new Date(iso+'T12:00:00Z'));
   const options=values=>[...new Set(values)].map(value=>`<option value="${esc(value)}">${esc(value)}</option>`).join('');
   const list=archive?stories:stories.slice(0,10);
-  const cards=list.map(([iso,fd,ed,ft,et,fs,es,url,photo,fc,ec,summaryFa,summaryEn])=>{
+  const cards=list.map(([iso,fd,ed,ft,et,fs,es,url,photo,fc,ec,summaryFa,summaryEn,storyId])=>{
    const topic=localized(fc,ec);
    const name=localized(ft,et);
    const source=localized(fs,es);
@@ -81,6 +82,15 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
    const month=monthOf(iso);
    const companyNews=url===companyStory[7];
    const storyHref=companyNews?link('news')+'iapex-tehran-2026/':url;
+   if(!photo) return `<li id="${esc(storyId)}" data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
+    <a class="af-story" href="${esc(storyHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name+' · '+source)}">
+     <div class="af-story-copy" style="grid-column:1/-1">
+      <div class="af-story-meta"><time datetime="${esc(iso)}">${esc(localized(fd,ed))}</time></div>
+      <${archive?'h2':'h3'} class="af-story-title">${esc(name)}</${archive?'h2':'h3'}>
+      <p class="af-story-summary" style="display:block">${esc(summary)}</p>
+      <span class="af-story-source">${esc(source)}</span>
+     </div>
+    </a></li>`;
    return `<li data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
     <a class="af-story" href="${esc(storyHref)}"${companyNews?'':' target="_blank" rel="noopener noreferrer"'} aria-label="${esc(name + (source ? " · " + source : ""))}">
      <div class="af-story-media" data-caption="${companyNews?localized('تصویر بازدید از نمایشگاه','Exhibition visit photograph'):localized('تصویر موضوعی','Illustrative photo')}">${img('assets/photos/'+photo+'.webp',companyNews?localized('دکتر قادر بوداغی در نمایشگاه قطعات خودرو','Dr. Ghadar Boudaghi at the auto parts exhibition'):'')}</div>
