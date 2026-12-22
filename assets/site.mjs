@@ -356,3 +356,8 @@ for(const entry of document.querySelectorAll('.afra-dock a,#main-nav a')){
   panel.showModal();
  });
 }
+
+// Seasonal homepage greeting: Iran local time, only the Persian home page.
+if(page==='home'&&document.documentElement.lang==='fa'&&Date.now()>=Date.parse('2026-12-22T18:00:00+03:30')&&Date.now()<Date.parse('2026-12-24T00:00:00+03:30')){
+ import('./seasonal-fathers-day-1405.mjs').then(({mountSeasonalGreeting})=>mountSeasonalGreeting()).catch(()=>{});
+}
