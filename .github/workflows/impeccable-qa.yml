@@ -24,7 +24,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: browsers
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Verify deployed asset bytes
@@ -49,9 +49,9 @@ jobs:
               cmp -s /tmp/expected /tmp/actual || { echo "Waiting for $file"; return 1; }
             done
           }
-          for attempt in $(seq 1 36); do
+          for attempt in $(seq 1 70); do
             if verify; then echo "PASS: Pages forwarding and production pages match this revision"; exit 0; fi
-            sleep 18
+            sleep 30
           done
           echo "::error::Afra production verification failed"
           exit 1

@@ -25,6 +25,7 @@ on:
       - 'robots.txt'
       - 'sitemap.xml'
       - 'scripts/build.mjs'
+      - '.github/workflows/iranhost-publish.yml'
 permissions:
   contents: read
 concurrency:
@@ -33,7 +34,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -84,6 +85,7 @@ jobs:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          PYTHONUNBUFFERED: 1
           NEWS_LAYOUT_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-layout]') }}
           NEWS_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-prose]') }}
           GLOBAL_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-global-prose]') }}
@@ -118,25 +120,42 @@ jobs:
               out=io.BytesIO()
               ftp.retrbinary('RETR '+name,out.write)
               return out.getvalue()
+          def publish_order(p):
+              rel=p.relative_to(root)
+              # Templates/catalog routes need assets first; category pages before home links;
+              # publish sitemap only after the referenced static pages are present.
+              if str(rel) in ('robots.txt','sitemap.xml'): return (3,0,str(rel))
+              if p.suffix!='.html': return (0,0,str(rel))
+              if str(rel) in ('index.html','en/index.html','ar/index.html','tr/index.html','zh/index.html'): return (2,0,str(rel))
+              return (1,-len(rel.parts),str(rel))
           try:
+              print('FTPS: connecting to configured host',flush=True)
               with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=30) as ftp:
                   ftp.connect(os.environ['FTP_SERVER'],21)
                   ftp.auth()
+                  print('FTPS: encrypted control connection established',flush=True)
                   ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
                   ftp.prot_p()
                   base=ftp.pwd()
                   if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]:
                       raise RuntimeError('Unexpected website root')
-                  files=[root/name for name in public] if scoped else sorted((p for p in root.rglob('*') if p.is_file()),key=lambda p:(p.suffix=='.html',p.name=='index.html',str(p)))
+                  files=[root/name for name in public] if scoped else sorted((p for p in root.rglob('*') if p.is_file()),key=publish_order)
+                  print('FTPS: authenticated, public root verified; checking',len(files),'allowlisted files',flush=True)
                   count=0
-                  for p in files:
+                  current_dir=None
+                  for position,p in enumerate(files,1):
                       rel=p.relative_to(root)
-                      ftp.cwd(base)
-                      for part in rel.parts[:-1]:
-                          try: ftp.cwd(part)
-                          except ftplib.error_perm:
-                              ftp.mkd(part)
-                              ftp.cwd(part)
+                      if position==1 or position%10==0 or position==len(files):
+                          print('FTPS progress:',position,'/',len(files),'checked so far;',count,'updated; next:',rel.as_posix(),flush=True)
+                      parent=rel.parts[:-1]
+                      if parent!=current_dir:
+                          ftp.cwd(base)
+                          for part in parent:
+                              try: ftp.cwd(part)
+                              except ftplib.error_perm:
+                                  ftp.mkd(part)
+                                  ftp.cwd(part)
+                          current_dir=parent
                       data=p.read_bytes()
                       try:
                           if read(ftp,rel.name)==data: continue
@@ -167,7 +186,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          files=(index.html en/index.html capabilities/trade-services/index.html en/capabilities/trade-services/index.html assets/site-render.mjs products/index.html en/products/index.html request-quote/index.html en/request-quote/index.html assets/site.css assets/commercial-type.css assets/home-bodaghi.css assets/brand/clients/gohar.png assets/brand/clients/novin-raja.png assets/photos/mercedes-2624-dump-truck.webp about/index.html en/about/index.html about/ghadar-boudaghi/index.html en/about/ghadar-boudaghi/index.html assets/photos/ghadar-boudaghi.png markets/network/index.html en/markets/network/index.html assets/management.css zh/index.html tr/index.html ar/index.html robots.txt sitemap.xml assets/site.mjs assets/buying-guides.css news/index.html en/news/index.html news/guides/index.html en/news/guides/index.html news/guides/smartroc-d65-parts/index.html en/news/guides/smartroc-d65-parts/index.html)
+          files=(index.html en/index.html capabilities/trade-services/index.html en/capabilities/trade-services/index.html assets/site-render.mjs products/index.html en/products/index.html request-quote/index.html en/request-quote/index.html assets/site.css assets/commercial-type.css assets/home-bodaghi.css assets/brand/clients/gohar.png assets/brand/clients/novin-raja.png assets/photos/mercedes-2624-dump-truck.webp about/index.html en/about/index.html about/ghadar-boudaghi/index.html en/about/ghadar-boudaghi/index.html assets/photos/ghadar-boudaghi.png markets/network/index.html en/markets/network/index.html assets/management.css zh/index.html tr/index.html ar/index.html robots.txt sitemap.xml assets/site.mjs assets/buying-guides.css news/index.html en/news/index.html news/guides/index.html en/news/guides/index.html news/guides/smartroc-d65-parts/index.html en/news/guides/smartroc-d65-parts/index.html products/categories/mining/index.html en/products/categories/mining/index.html assets/fonts/Vazirmatn.woff2 assets/fonts/Manrope.woff2 assets/photos/afra-cat-480.webp)
           if [[ "$NEWS_LAYOUT_SCOPE" == true ]]; then files=(assets/site.css assets/site-render.mjs assets/site.mjs news/index.html en/news/index.html); fi
           if [[ "$NEWS_PROSE_SCOPE" == true ]]; then files=(assets/site.css assets/company-news.css news/index.html en/news/index.html {,en/,ar/,tr/,zh/}news/iapex-tehran-2026/index.html); fi
           if [[ "$GLOBAL_PROSE_SCOPE" == true ]]; then files=(assets/site.css); fi
