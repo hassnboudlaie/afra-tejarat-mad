@@ -766,7 +766,7 @@ body[data-page="quote"] .contact-panel :is(h2,h3,dd,p,dt){color:#f0f2ed}
 body[data-page="quote"] .contact-panel .eyebrow{display:none}
 body[data-page="quote"] .contact-panel dt .icon{color:#f5c621}
 body[data-page="quote"] .contact-help{border-color:#8e978f}
-body:is([data-page="products"],[data-page="quote"]) #site .site-footer{background:#202625;border-top:4px solid #f5c621}
+
 body:is([data-page="products"],[data-page="quote"]) #site .afra-dock{background:#202625;border-top:2px solid #f5c621}
 body:is([data-page="products"],[data-page="quote"]) #site .afra-dock .afra-dock-link[aria-current]{background:#414a43;box-shadow:inset 0 3px #f5c621}
 body:is([data-page="products"],[data-page="quote"]) #site .afra-dock .afra-dock-quote{color:#f5c621}
@@ -790,8 +790,8 @@ body:is([data-page="products"],[data-page="quote"]) #site .afra-dock .afra-dock-
  body[data-page="quote"] .form-grid{gap:13px}
  body[data-page="quote"] .contact-panel{padding:20px}
 }
-body:is([data-page="products"],[data-page="quote"]) #site .site-footer :is(a,p,span,div.footer-bottom){color:#e8ebe6!important}
-body:is([data-page="products"],[data-page="quote"]) #site .site-footer img{background:#fff;padding:6px;max-width:100%}
+
+
 body[data-page="products"] .catalog-toolbar .search-wrap{flex:1;max-width:none}
 body[data-page="products"] .af-detail-reference{display:block}
 body[data-page="products"] .af-detail-reference .sourcing-list{margin:8px 0 0}
@@ -812,9 +812,9 @@ body[data-page] #site .button-gold {background:#f5c621;color:#202625;border-colo
 body[data-page] #site .afra-dock {background:#202625;border-top:2px solid #f5c621}
 body[data-page] #site .afra-dock .afra-dock-link[aria-current] {background:#414a43;box-shadow:inset 0 3px #f5c621}
 body[data-page] #site .afra-dock .afra-dock-quote {color:#f5c621}
-body[data-page] #site .site-footer {background:#202625;border-top:4px solid #f5c621}
-body[data-page] #site .site-footer :is(a,p,span,div.footer-bottom) {color:#e8ebe6!important}
-body[data-page] #site .site-footer img {background:white;padding:6px;max-width:100%}
+
+
+
 body[data-page] #site :is(.button,.header-rfq):focus-visible {outline:3px solid #9a6f00;outline-offset:3px}
 
 /* Static progressive fallback: keep navigation/contact useful when scripting is disabled. */
@@ -831,3 +831,10 @@ body[data-page] #site :is(.button,.header-rfq):focus-visible {outline:3px solid 
 
 /* Opaque caption: guarantee contrast independent of the gallery photography. */
 body[data-page="home"] .af-gallery figcaption {background:#202625;color:#fff;padding:12px 16px}
+
+/* Owner feedback: brighten the contact footer without altering the fixed industrial navigation. */
+html body #site .site-footer {background:#F5F4EE;color:#202625;border-top:4px solid #F5C621}
+html body #site .site-footer :is(a,p,span,h2,.footer-bottom) {color:#202625!important}
+html body #site .site-footer .footer-logo,html body #site .site-footer .footer-logo img {background:transparent!important;mix-blend-mode:normal;filter:none!important;opacity:1;padding:0}
+html body #site .site-footer .footer-bottom {border-top-color:#C4C8BF}
+html body #site .site-footer a:focus-visible {outline:3px solid #6C5200;outline-offset:3px}

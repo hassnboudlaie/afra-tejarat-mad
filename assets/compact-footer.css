@@ -8,9 +8,14 @@ footer.af-contact-band :is(a,p,span){font-size:14px!important;color:#102e40;line
 .af-contact-band .af-band-links{flex-basis:100%;border-top:1px solid #d7cebb}
 .af-contact-band .af-band-links a{margin-inline-end:16px}
 /* Industrial identity on all standalone language and editorial contact bands. */
-footer.af-contact-band { background:#202625; color:#fff; border-top:3px solid #F5C621; padding:24px 5% }
-footer.af-contact-band :is(a,p,span) { color:#fff }
-footer.af-contact-band .af-band-inner > a:first-child { background:#F5F4EE; border-radius:4px; padding:8px; max-width:100% }
+footer.af-contact-band { background:#F5F4EE; color:#202625; border-top:4px solid #F5C621; padding:24px 5% }
+html body footer.af-contact-band :is(a,p,span,small,h2),html body.afra-intl footer.af-contact-band.intl-footer :is(a,p,span,small,h2) { color:#202625!important }
+footer.af-contact-band .af-band-inner > a:first-child { background:transparent; border-radius:0; padding:0; max-width:100% }
 footer.af-contact-band img { mix-blend-mode:normal; width:180px; max-width:100% }
-footer.af-contact-band .af-band-links { border-top-color:#69716B }
-footer.af-contact-band a:focus-visible { outline:3px solid #F5C621; outline-offset:3px }
+footer.af-contact-band .af-band-links { border-top-color:#C4C8BF }
+footer.af-contact-band a:focus-visible { outline:3px solid #6C5200; outline-offset:3px }
+
+/* Standalone language, guide and news shells must match the shared light contact footer. */
+html body footer.af-contact-band {background:#F5F4EE!important;color:#202625!important;border-top:4px solid #F5C621!important}
+html body footer.af-contact-band img {mix-blend-mode:normal;filter:none;opacity:1}
+html body footer.af-contact-band a:focus-visible {outline:3px solid #6C5200;outline-offset:3px}
