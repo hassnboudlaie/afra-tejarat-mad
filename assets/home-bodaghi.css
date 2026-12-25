@@ -223,3 +223,33 @@ body[data-page=home] .af-lookup-brands img[alt="MAHLE"]{inline-size:88px;max-inl
 @media(max-width:340px){
  html[lang=fa] body[data-page=home] #site .af-bod-about>div>p{font-size:15px!important;margin-inline:-5px;width:calc(100% + 10px);max-width:none}
 }
+
+/* Approved V2 industrial direction, integrated with current search and six category cards. */
+body[data-page=home] #site .af-lookup-hero{background:#202625;color:white;border-block-end:4px solid #f5c621}
+body[data-page=home] #site .af-lookup-hero .af-intro-copy h1{color:white;font-size:clamp(32px,3.8vw,48px);font-weight:850;line-height:1.55;max-inline-size:25ch}
+body[data-page=home] #site .af-lookup-hero .af-intro-copy>p.af-lookup-scope{color:#e1e4df;font-size:16px;line-height:1.8}
+body[data-page=home] #af-home-search label{color:#e1e4df;font-weight:650;font-size:16px}
+body[data-page=home] .af-lookup-controls input{border-radius:0;border-color:#acb3ad;color:#202625}
+body[data-page=home] .af-lookup-controls button{border-radius:0;border:1px solid #aeb8b0;color:white;background:transparent}
+body[data-page=home] .af-lookup-controls button:hover{background:#fff;color:#202625}
+body[data-page=home] .af-lookup-rfq{min-height:48px;padding:8px 24px;margin-block-start:16px;background:#f5c621;color:#202625;text-decoration:none;font-weight:800;justify-content:center}
+body[data-page=home] .af-lookup-rfq:hover{background:#ffdf57}
+body[data-page=home] .af-lookup-photo{border-inline-start:5px solid #f5c621;gap:8px}
+body[data-page=home] .af-lookup-photo img{border-radius:0}
+body[data-page=home] .af-lookup-results{border-radius:0;background:#f5f4ee}
+body[data-page=home] .af-lookup-brands{padding-block:16px}
+body[data-page=home] .af-lookup-brands a{border:0;border-radius:0;background:#f5f4ee}
+body[data-page=home] #site .af-bod-catalog .af-bod-sector{border:0;background:#f5f4ee;border-radius:0}
+body[data-page=home] #site .af-bod-catalog .af-bod-sector .af-sector-copy{border-top:4px solid #d7d9d3}
+body[data-page=home] #site .af-bod-catalog .af-bod-sector:first-child{background:#202625;color:white}
+body[data-page=home] #site .af-bod-catalog .af-bod-sector:first-child .af-sector-copy{border-color:#f5c621}
+body[data-page=home] #site .af-bod-catalog .af-bod-sector:first-child :is(h3,p){color:white}
+body[data-page=home] .af-bod-contact{background:#f5f4ee}
+body[data-page=home] .af-bod-about .af-gallery{background:#202625;border-radius:0}
+@media(max-width:900px){body[data-page=home] #site .af-lookup-hero .af-intro-copy h1{font-size:clamp(29px,7vw,34px);line-height:1.5}body[data-page=home] .af-lookup-rfq{width:100%}body[data-page=home] .af-lookup-photo{border-inline-start-width:4px}}
+/* Replace former absolute dropdown with a visible, non-overlapping language row. */
+body[data-page=home] .afra-languages{position:relative;inset:auto;z-index:10;min-height:44px;background:white;color:#202625;border-bottom:1px solid #d7d9d3;justify-content:center;gap:4px;padding:0 12px}
+body[data-page=home] .afra-languages a{font-size:14px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+body[data-page=home] #site .header-rfq{background:white;color:#202625;border-color:#a6afaa}
+body[data-page=home] #site .header-rfq:hover{background:#f5f4ee}
+@media(max-width:520px){body[data-page=home] .afra-languages{gap:1px}body[data-page=home] .afra-languages a{font-size:13px;padding:6px;min-width:44px}}

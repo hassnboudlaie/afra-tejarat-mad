@@ -1,13 +1,13 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=about-20261225-r2';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=hb-identity-20261225-r9';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
-const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=query.get('id')||'';
+const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=body.dataset.category||query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
 const requestedLang=query.get('lang');
-if(requestedLang&&['fa','en'].includes(requestedLang)&&requestedLang!==lang){query.delete('lang');const q=query.toString();location.replace(root+(requestedLang==='en'?'en/':'')+routes[page]+(q?'?'+q:''));}
+if(requestedLang&&['fa','en'].includes(requestedLang)&&requestedLang!==lang){query.delete('lang');const q=query.toString();location.replace(root+(requestedLang==='en'?'en/':'')+(page==='detail'&&categoryId?'products/categories/'+encodeURIComponent(categoryId)+'/':routes[page])+(q?'?'+q:''));}
 storage.set('afra-language',lang);
 let site;
 // A category URL can render immediately from the embedded snapshot while fresh content loads.
-if(page==='detail'&&categoryId){
+if(page==='detail'&&categoryId&&!body.dataset.category){
  const snapshot=JSON.parse(document.getElementById('site-fallback').textContent);
  const initial=renderSite(snapshot,lang,page,root,[],categoryId);
  document.getElementById('site').innerHTML=initial.html;
@@ -18,7 +18,13 @@ try{
  if(!response.ok||!creditResponse.ok)throw Error('Content unavailable');
  site=await response.json(); const credits=await creditResponse.json();
  const result=renderSite(site,lang,page,root,credits.photos,categoryId);
- document.getElementById('site').innerHTML=result.html;
+ // Keep the prerendered DOM when CMS data produces the same markup. This avoids
+ // reloading hero images, losing focus, and re-triggering LCP on slow links.
+ const mount=document.getElementById('site'), comparison=document.createElement('template');
+ comparison.innerHTML=result.html;
+ const changed=mount.innerHTML!==comparison.innerHTML;
+ if(changed)mount.innerHTML=result.html;
+ body.dataset.renderRefresh=changed?'changed':'unchanged';
  document.title=result.title; document.querySelector('meta[name=description]').content=result.description;
 }catch(e){console.warn('Using the pre-rendered website.',e.message);site=JSON.parse(document.getElementById('site-fallback').textContent);}
 
@@ -119,7 +125,7 @@ if(page==='home'){
   [local('قطعات کاترپیلار','Caterpillar parts'),'cat caterpillar کاترپیلار کاترپيلار',localePath(routes.cat),local('حوزهٔ تأمین','Sourcing category')],
   [local('قطعات کوماتسو','Komatsu parts'),'komatsu کوماتسو كوماتسو',localePath(routes.komatsu),local('حوزهٔ تأمین','Sourcing category')],
   [local('پیستون ماهله MAN 229 41 00','MAHLE MAN piston 229 41 00'),'mahle مان ماهله پیستون 2294100 229 41 00 piston 128',localePath(routes.mahlePiston),local('مشخصات قطعه','Part details')],
-  ...site.categories.map(c=>[c.title[lang],[c.title[lang],...(c.items?.[lang]??[])].join(' '),localePath(routes.detail)+'?id='+encodeURIComponent(c.id),local('حوزهٔ تأمین','Sourcing category')])
+  ...site.categories.map(c=>[c.title[lang],[c.title[lang],...(c.items?.[lang]??[])].join(' '),localePath('products/categories/'+encodeURIComponent(c.id)+'/'),local('حوزهٔ تأمین','Sourcing category')])
  ];
  function renderHomeResults(raw,focus=false){
   const term=normalizeSearch(raw);
@@ -199,6 +205,11 @@ if(page==='products'){
   if(unknown)unknown.href=partInquiry(search.value);
   clear.hidden=!term;
   empty.hidden=Boolean(count||hasReference);
+  const categoryHeading=document.getElementById('catalog-categories-heading');
+  if(categoryHeading)categoryHeading.hidden=count===0;
+  const common=document.querySelector('.af-detail-reference');
+  if(common)common.hidden=Boolean(term);
+
   const number=new Intl.NumberFormat(lang).format(count);
   const referenceStatus=hasReference?(lang==='en'?` and ${referenceCount} part result${referenceCount===1?'':'s'}`:' و '+new Intl.NumberFormat('fa').format(referenceCount)+' نتیجهٔ قطعه'):'';
   status.textContent=lang==='en'?`${number} categor${count===1?'y':'ies'}${referenceStatus}`:`${number} حوزه${referenceStatus}`;

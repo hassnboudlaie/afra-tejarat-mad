@@ -12,6 +12,8 @@ if(repo==="naavsanat-culture-app"){
  assert.ok(fs.existsSync(path.join(root,"next/assets/fonts/fonts.css")));
 }else if(repo==="afra-tejarat-mad"){
  assert.ok(fs.statSync(path.join(root,"assets/fonts/Vazirmatn.ttf")).size>100000);
+ assert.ok(fs.statSync(path.join(root,"assets/fonts/Vazirmatn.woff2")).size>100000);
+ assert.ok(html.includes("Vazirmatn.woff2"));
  assert.ok(html.includes('href="./products/"'));
 }else{
  assert.ok(html.includes("impeccable.css?v=20261114"));
@@ -54,9 +56,9 @@ async function main(){
        return {ratio:title.width/card.clientWidth,stacked:title.top>=media.bottom-.5};
       }));
       assert.equal(cards.length,6,"Missing Afra sourcing categories");
-      assert.equal(await page.locator('.af-bod-catalog a[href$="id=mahle"]').count(),1,"Missing MAHLE category");
-      assert.equal(await page.locator('.af-bod-catalog a[href$="id=rail"]').count(),1,"Missing railway category");
-      assert.equal(await page.locator('.af-lookup-brands a[href$="id=mahle"]').count(),1,"Missing MAHLE brand");
+      assert.equal(await page.locator('.af-bod-catalog a[href$="categories/mahle/"]').count(),1,"Missing MAHLE category");
+      assert.equal(await page.locator('.af-bod-catalog a[href$="categories/rail/"]').count(),1,"Missing railway category");
+      assert.equal(await page.locator('.af-lookup-brands a[href$="categories/mahle/"]').count(),1,"Missing MAHLE brand");
       for(const card of cards){assert.ok(card.stacked&&card.ratio>=.77,"Afra sourcing titles must sit beneath the image at a readable width");}
      }
      if(repo==="afra-tejarat-mad"&&width===390){

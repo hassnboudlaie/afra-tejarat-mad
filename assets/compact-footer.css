@@ -7,3 +7,10 @@ footer.af-contact-band :is(a,p,span){font-size:14px!important;color:#102e40;line
 .af-contact-band a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
 .af-contact-band .af-band-links{flex-basis:100%;border-top:1px solid #d7cebb}
 .af-contact-band .af-band-links a{margin-inline-end:16px}
+/* Industrial identity on all standalone language and editorial contact bands. */
+footer.af-contact-band { background:#202625; color:#fff; border-top:3px solid #F5C621; padding:24px 5% }
+footer.af-contact-band :is(a,p,span) { color:#fff }
+footer.af-contact-band .af-band-inner > a:first-child { background:#F5F4EE; border-radius:4px; padding:8px; max-width:100% }
+footer.af-contact-band img { mix-blend-mode:normal; width:180px; max-width:100% }
+footer.af-contact-band .af-band-links { border-top-color:#69716B }
+footer.af-contact-band a:focus-visible { outline:3px solid #F5C621; outline-offset:3px }

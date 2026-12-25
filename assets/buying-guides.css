@@ -69,3 +69,12 @@ html[lang=en] .ag{font-family:Manrope,Arial,sans-serif;line-height:1.7}
 .ag .ag-editorial-button:hover{background:#ebbd45}
 .ag .ag-card-brief a{grid-template-columns:1fr}
 @media(max-width:580px){.ag .ag-editorial .ag-hero{margin-block-start:5px}.ag .ag-editorial-end p{margin-block-end:10px}}
+
+/* Afra editorial identity: same graphite / mineral / safety-yellow as catalogue. */
+.ag { --ag-ink:#202625; --ag-paper:#F5F4EE; --ag-gold:#F5C621; --ag-line:#D8DAD5; --ag-text:#303937; --ag-muted:#53605C; }
+.ag .ag-editorial-end, .ag .ag-cta { background:var(--ag-paper); border-radius:4px }
+.ag .ag-list li { border-radius:4px }
+.ag .ag-editorial-button,.ag .ag-cta .ag-button { border-radius:4px; padding:8px 16px }
+.ag .ag-editorial-button:hover,.ag .ag-cta .ag-button:hover { background:#E6B920 }
+.ag .ag-hero { margin-block-end:24px; padding-block-end:24px }
+.ag .ag-editorial .ag-hero { padding-block-end:16px; margin-block-end:16px }

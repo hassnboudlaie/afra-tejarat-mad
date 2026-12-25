@@ -5,3 +5,26 @@
 .afra-intl .intl-hero-copy{grid-column:1;grid-row:1;width:auto;margin:0;padding:0;min-width:0}
 .afra-intl .intl-hero-img{grid-column:2;grid-row:1;position:static;width:100%;height:auto;object-fit:contain;filter:none;opacity:1;border-radius:12px}
 @media(max-width:760px){.afra-intl .intl-hero{grid-template-columns:minmax(0,1fr)}.afra-intl .intl-hero-img{grid-column:1;grid-row:2;max-height:215px}}
+
+/* Five language links visible on the home pages; preserve language names and routes. */
+.afra-languages,.afra-intl .afra-languages,body[data-page=home] .afra-languages{background:#fff;color:#202625;justify-content:center;padding:0 12px;border-bottom:1px solid #d7d9d3;gap:4px;flex-wrap:wrap}
+.afra-languages a{color:#202625;background:white;min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;font-size:14px;line-height:1.5;font-weight:650;text-align:center}
+.afra-languages a[aria-current]{background:#f5c621;color:#202625;font-weight:800}
+.afra-languages a:hover{background:#f5f4ee;color:#202625}
+.afra-languages a:focus-visible{outline:2px solid #80571b;outline-offset:-2px}
+.afra-intl .intl-hero{background:#202625;border-bottom:4px solid #f5c621}
+.afra-intl .intl-hero-img{border-radius:0;border-inline-start:4px solid #f5c621}
+.afra-intl .intl-button{background:#f5c621;color:#202625;border:1px solid #f5c621;border-radius:0}
+.afra-intl .intl-secondary{background:#fff;color:#202625;border-color:#a6afaa}
+.afra-intl .intl-outline{background:#202625;color:#fff;border-color:#a6afaa}
+.afra-intl .intl-footer{background:#202625;border-top:4px solid #f5c621}
+.afra-intl .intl-soft{background:#f5f4ee}
+.afra-intl :is(.intl-grid,.intl-steps,.intl-markets) article{border-color:#d7d9d3;border-radius:0}
+@media(max-width:520px){.afra-languages a{padding:8px 5px;min-width:44px;font-size:13px}.afra-languages{gap:1px}}
+.afra-intl .intl-footer,.afra-intl .intl-footer :is(a,p,span,small){color:#e8ebe6!important}
+/* Clear short translated navigation keeps the first product view close to the top. */
+@media (max-width: 700px) {
+ .intl-header .intl-wrap { gap:8px; padding-block:8px }
+ .intl-header nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; flex:1 1 100%; width:100%; align-items:center; }
+ .intl-header nav a { display:flex; align-items:center; justify-content:center; text-align:center; min-height:44px; padding:4px 2px; font-size:14px; line-height:1.35; overflow-wrap:anywhere; }
+}

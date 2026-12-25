@@ -1,3 +1,4 @@
+import {publicFooter} from "./public-footer.mjs";
 import fs from 'node:fs';
 import path from 'node:path';
 import {esc} from '../assets/site-render.mjs';
@@ -22,21 +23,21 @@ function frame({dir,origin,slug,lang,title,desc,child,media,imageAlt,date}) {
  const home=root+loc(lang);
  const canonical=origin+relative;
  const image=media?origin+'assets/photos/'+media:null;
- const schema=date?{'@context':'https://schema.org','@type':'Article',headline:title,description:desc,inLanguage:lang,datePublished:date,...(image?{image:[image]}:{}),mainEntityOfPage:canonical,publisher:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},author:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},sponsor:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin}}:null;
+ const schema=date?{'@context':'https://schema.org','@type':'Article',headline:title,description:desc,inLanguage:lang,datePublished:date,...(image?{image:[image]}:{}),mainEntityOfPage:canonical,publisher:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},author:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin},sponsor:{'@type':'Organization',name:'Afra Tejarat Mad',url:origin}}:{'@context':'https://schema.org','@type':'CollectionPage',name:title,description:desc,url:canonical,inLanguage:lang,isPartOf:{'@type':'WebSite',name:'Afra Tejarat Mad',url:origin}};
  const doc=`<!doctype html>
 <html lang="${lang}" dir="${lang==='fa'?'rtl':'ltr'}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#092c3e">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#202625">
 <title>${esc(title)} | ${esc(l.company)}</title><meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="${lang}" href="${esc(canonical)}"><link rel="alternate" hreflang="${other}" href="${esc(origin+alt)}"><link rel="alternate" hreflang="x-default" href="${esc(origin+section+(slug?slug+'/':''))}">
 <meta property="og:type" content="${date?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${image?`<meta property="og:image" content="${esc(image)}"><meta property="og:image:alt" content="${esc(imageAlt)}">`:''}<meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${root}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${root}assets/site.css?v=afra-mobile-4"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=4">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
-</head><body class="ag">
+<link rel="stylesheet" href="${root}assets/site.css?v=hb-identity-20261225-r8"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=hb-identity-20261225-r4">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
+<link rel="stylesheet" href="${root}assets/compact-footer.css?v=hb-identity-20261225-r4"></head><body class="ag">
 <a class="skip-link" href="#main">${esc(l.skip)}</a>
 <header class="ag-head"><div class="ag-wrap"><a class="ag-brand" href="${home}" aria-label="${esc(l.home)}"><img src="${root}assets/brand/afra-logo-industrial.svg" width="220" height="78" alt="${esc(l.company)}"></a><nav class="ag-nav" aria-label="${esc(l.name)}">
 <a href="${home}news/">${esc(l.news)}</a><a href="${root+alt}" lang="${other}" dir="${other==='fa'?'rtl':'ltr'}">${esc(l.sw)}</a></nav></div></header>
 <main id="main" class="ag-wrap">${child({l,root,home})}</main>
-<footer class="ag-footer"><div class="ag-wrap"><span>${esc(l.company)}</span><nav class="ag-nav" aria-label="${esc(l.company)}"><a href="${home}privacy/">${esc(l.privacy)}</a><a href="${home}credits/">${esc(l.credits)}</a></nav></div></footer>
+${publicFooter({root,home,lang,klass:"ag-footer",links:[[home+"privacy/",l.privacy],[home+"credits/",l.credits]]})}
 </body></html>
 `;
  const dst=path.join(dir,relative,'index.html');

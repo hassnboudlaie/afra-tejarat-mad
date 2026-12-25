@@ -59,9 +59,9 @@ function renderUrl(url){
  const depth=output.split('/').length-1;
  return renderSite(data,lang,page,depth?'../'.repeat(depth):'./',credits,url.searchParams.get('id')||'').html;
 }
-function checkPage(lang,page,category=''){
- const route=(lang==='en'?'en/':'')+routes[page];
- const current=new URL(route+(category?'?id='+category:''),origin);
+function checkPage(lang,page,category='',staticCategory=false){
+ const route=(lang==='en'?'en/':'')+(staticCategory?'products/categories/'+category+'/':routes[page]);
+ const current=new URL(route+(!staticCategory&&category?'?id='+category:''),origin);
  const html=renderUrl(current);
  counts.renderedPages++;
  ok((html.match(/<h1\b/g)||[]).length===1,current.href+': expected one h1');
@@ -105,7 +105,7 @@ function checkPage(lang,page,category=''){
  if(switchTag){
   const dest=new URL(attributes(switchTag).href,current);
   ok(dest.pathname.includes('/en/')===(lang==='fa'),current.href+': language switch has wrong destination');
-  if(category)ok(dest.searchParams.get('id')===category,current.href+': category lost on language switch');
+  if(category)ok(dest.pathname.endsWith('/products/categories/'+category+'/')||dest.searchParams.get('id')===category,current.href+': category lost on language switch');
  }
  if(page!=='detail'){
   const generated=fs.readFileSync(fileFor(current),'utf8');
@@ -115,7 +115,7 @@ function checkPage(lang,page,category=''){
 }
 for(const lang of ['fa','en']){
  for(const page of pages)checkPage(lang,page);
- for(const c of data.categories)checkPage(lang,'detail',c.id);
+ for(const c of data.categories){checkPage(lang,'detail',c.id);checkPage(lang,'detail',c.id,true);}
 }
 
 // Run the production RFQ handlers against a deliberately small DOM contract.

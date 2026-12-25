@@ -32,3 +32,7 @@ body[data-page=home] .af-bod-hero .af-intro-actions{margin:0}
 }
 @media(max-width:760px){.afra-intl .af-show{grid-column:1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.af-view{transition:none}}
+/* An opaque caption ensures readable text on any approved machinery photo. */
+.af-stage .af-view span { background:#202625; padding:8px 4%; color:#fff }
+.af-stage .af-view span b { color:#F5C621 }
+.af-play { background:#202625; border-color:#F5C621 }
