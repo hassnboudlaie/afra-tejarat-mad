@@ -78,7 +78,7 @@ export function generateBuyingGuides(dir,origin) {
   <header class="ag-hero">
    <h1>${esc(l.name)}</h1>
   </header>
-  <ul class="ag-list">${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li class="ag-card-brief"><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div></a></li>`;}).join('')}</ul>`}));
+  <ul class="ag-list"><li class="ag-card-brief"><a href="./exhibitions-industrial-export/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span></p><h2>${lang==='fa'?'چگونه نمایشگاه‌ها را به فرصت صادرات صنعتی تبدیل کنیم؟ ۵ اقدام کاربردی':'How to turn exhibitions into industrial export opportunities: five practical steps'}</h2><p class="ag-card-desc">${lang==='fa'?'از انتخاب هدف بازدید تا استعلام کامل و پیگیری تجاری.':'From preparing a focused visit to qualified enquiries and commercial follow-up.'}</p><span class="ag-card-action">${esc(l.read)}</span></div></a></li>${[...items].reverse().map((item,i)=>{const d=item[lang];return `<li class="ag-card-brief"><a href="./${item.slug}/"><div><p class="ag-meta"><span class="ag-badge">${esc(l.sponsor)}</span></p><h2>${ltr(d.title)}</h2><p class="ag-card-desc">${esc(d.summary)}</p><span class="ag-card-action">${esc(l.read)}</span></div></a></li>`;}).join('')}</ul>`}));
   items.forEach((item,i)=>{const d=item[lang];
    urls.push(frame({dir,origin,lang,slug:item.slug,title:d.title,desc:d.summary,media:item.verifiedImage===true?item.image:null,imageAlt:d.photoAlt,date:item.date,child:({l,home,root})=>renderEditorial(item,d,l,lang,i,home,root)}));
   });

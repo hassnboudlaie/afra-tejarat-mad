@@ -71,7 +71,8 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  const referenceLink=(extraClass='')=>`<a class="text-link ${extraClass}" href="${referenceHref}">${localized('مشخصات و استعلام قطعه','Part details and enquiries')}${arrow}</a>`;
  const storySection=(archive)=>{
   const companyStory=["2026-12-18","۲۷ آذر ۱۴۰۵","18 Dec 2026","بازدید دکتر قادر بوداغی از نمایشگاه بین‌المللی قطعات خودرو ۱۴۰۵","Dr. Ghadar Boudaghi visits Tehran Auto Parts Exhibition 2026","اخبار افرا تجارت ماد","Afra Tejarat Mad company news","news/iapex-tehran-2026/","iapex-2026-cover","رویدادها","Industry events","دکتر قادر بوداغی، مدیرعامل افرا تجارت ماد، در دومین روز بیست‌ویکمین نمایشگاه بین‌المللی قطعات، لوازم و مجموعه‌های خودرو تهران از غرفه‌های نمایشگاه بازدید کرد.","Dr. Ghadar Boudaghi, CEO of Afra Tejarat Mad, visited the 21st International Exhibition of Auto Parts, Components and Assemblies in Tehran on 18 December 2026."];
-  const stories=[companyStory,...(archive?editorialNews:[]),...(d.industryNews||[])].filter(item=>item[7]===companyStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
+  const eventStory=["2026-12-26","۵ دی ۱۴۰۵","26 Dec 2026","نمایشگاه تبلیغات، برندسازی و زنجیره صادرات تهران ۱۴۰۵؛ زمان، ساعات و سالن انجمن","Tehran Advertising, Branding and Export Chain Exhibition 2026: dates, hours and association stand","اخبار صنعت افرا","Afra industry news","news/tehran-advertising-export-exhibition-1405/","afra-advertising-export-event","رویدادها","Industry events","بیست‌ودومین نمایشگاه تبلیغات و زنجیره صادرات؛ ۴ تا ۷ دی، ساعت ۸ تا ۱۵؛ انجمن مدیریت کسب‌وکار ایران در سالن ۸، غرفه ۴.","The 22nd exhibition runs 25–28 December, 08:00–15:00; Iran Business Management Association is in Hall 8, stand 4."];
+  const stories=[eventStory,companyStory,...(archive?editorialNews:[]),...(d.industryNews||[])].filter(item=>item[7]===companyStory[7]||item[7]===eventStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
   const title=archive?localized('اخبار افرا و صنعت','Afra & industry news'):localized('اخبار صنعت و معدن','Industry & mining news');
   const monthFormat=new Intl.DateTimeFormat(fa?'fa-IR':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   const monthOf=iso=>monthFormat.format(new Date(iso+'T12:00:00Z'));
@@ -84,7 +85,8 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
    const summary=localized(summaryFa,summaryEn);
    const month=monthOf(iso);
    const companyNews=url===companyStory[7];
-   const storyHref=companyNews?link('news')+'iapex-tehran-2026/':url;
+   const eventNews=url===eventStory[7];
+   const storyHref=companyNews?link('news')+'iapex-tehran-2026/':eventNews?link('news')+'tehran-advertising-export-exhibition-1405/':url;
    if(!photo) return `<li id="${esc(storyId)}" data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
     <a class="af-story" href="${esc(storyHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name+' · '+source)}">
      <div class="af-story-copy" style="grid-column:1/-1">
@@ -95,8 +97,8 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
      </div>
     </a></li>`;
    return `<li data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
-    <a class="af-story" href="${esc(storyHref)}"${companyNews?'':' target="_blank" rel="noopener noreferrer"'} aria-label="${esc(name + (source ? " · " + source : ""))}">
-     <div class="af-story-media" data-caption="${companyNews?localized('تصویر بازدید از نمایشگاه','Exhibition visit photograph'):localized('تصویر موضوعی','Illustrative photo')}">${img('assets/photos/'+photo+'.webp',companyNews?localized('دکتر قادر بوداغی در نمایشگاه قطعات خودرو','Dr. Ghadar Boudaghi at the auto parts exhibition'):'')}</div>
+    <a class="af-story" href="${esc(storyHref)}"${companyNews||eventNews?'':' target="_blank" rel="noopener noreferrer"'} aria-label="${esc(name + (source ? " · " + source : ""))}">
+     <div class="af-story-media" data-caption="${companyNews?localized('تصویر بازدید از نمایشگاه','Exhibition visit photograph'):eventNews?localized('طرح گرافیکی افرا','Afra editorial graphic'):localized('تصویر موضوعی','Illustrative photo')}">${eventNews?'<img src="'+esc(asset('assets/photos/'+photo+'.webp'))+'" alt="'+esc(localized('طرح گرافیکی اطلاع‌رسانی نمایشگاه تبلیغات و زنجیره صادرات تهران','Editorial graphic announcing Tehran advertising and export exhibition'))+'" width="1280" height="720" loading="lazy" decoding="async">':img('assets/photos/'+photo+'.webp',companyNews?localized('دکتر قادر بوداغی در نمایشگاه قطعات خودرو','Dr. Ghadar Boudaghi at the auto parts exhibition'):'')}</div>
      <div class="af-story-copy">
       <${archive?'h2':'h3'} class="af-story-title">${esc(name)}</${archive?'h2':'h3'}>
 

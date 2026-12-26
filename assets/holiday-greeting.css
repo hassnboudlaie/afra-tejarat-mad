@@ -1,0 +1,9 @@
+#afra-holiday-greeting{box-sizing:border-box;width:100%;margin:0;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:12px;background:#224438;color:#fff;text-align:start;border-block-end:3px solid #f5c621;line-height:1.55;font:inherit;position:relative}
+#afra-holiday-greeting .holiday-star{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;color:#f5c621;border:1px solid #aeb9a6;border-radius:50%;font-size:24px}
+#afra-holiday-greeting strong{font-size:15px;display:block;font-weight:800}
+#afra-holiday-greeting span span{display:block;color:#f2f4ee;font-size:12px}
+@media(min-width:768px){#afra-holiday-greeting span span{display:inline;margin-inline-start:16px}#afra-holiday-greeting strong{display:inline}}
+
+#afra-holiday-greeting .holiday-star{background:#18372e;border-color:#d4be70;box-shadow:inset 0 -3px #a2393c}
+#afra-holiday-greeting .holiday-santa{font-size:23px;flex:none}
+#afra-holiday-greeting::before,#afra-holiday-greeting::after{content:"❄";position:absolute;color:#dce7dd;font-size:12px;opacity:.65;pointer-events:none;inset-inline-start:5px;inset-block-start:5px}#afra-holiday-greeting::after{inset-inline-start:auto;inset-inline-end:5px;inset-block-start:auto;inset-block-end:5px}
