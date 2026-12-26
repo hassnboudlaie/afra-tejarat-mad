@@ -1,9 +1,17 @@
-#afra-holiday-greeting{box-sizing:border-box;width:100%;margin:0;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:12px;background:#224438;color:#fff;text-align:start;border-block-end:3px solid #f5c621;line-height:1.55;font:inherit;position:relative}
-#afra-holiday-greeting .holiday-star{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;color:#f5c621;border:1px solid #aeb9a6;border-radius:50%;font-size:24px}
-#afra-holiday-greeting strong{font-size:15px;display:block;font-weight:800}
-#afra-holiday-greeting span span{display:block;color:#f2f4ee;font-size:12px}
-@media(min-width:768px){#afra-holiday-greeting span span{display:inline;margin-inline-start:16px}#afra-holiday-greeting strong{display:inline}}
-
-#afra-holiday-greeting .holiday-star{background:#18372e;border-color:#d4be70;box-shadow:inset 0 -3px #a2393c}
-#afra-holiday-greeting .holiday-santa{font-size:23px;flex:none}
-#afra-holiday-greeting::before,#afra-holiday-greeting::after{content:"❄";position:absolute;color:#dce7dd;font-size:12px;opacity:.65;pointer-events:none;inset-inline-start:5px;inset-block-start:5px}#afra-holiday-greeting::after{inset-inline-start:auto;inset-inline-end:5px;inset-block-start:auto;inset-block-end:5px}
+#afra-holiday-greeting{box-sizing:border-box;isolation:isolate;position:relative;overflow:hidden;width:100%;margin:0;padding:16px 18px;min-height:160px;display:flex;align-items:center;background:#102e23;color:#fff;border-block-end:3px solid #f5c621;line-height:1.55;font:inherit}
+#afra-holiday-greeting .holiday-art{position:absolute;inset:0;pointer-events:none;background:#102e23 url('./photos/afra-christmas-2026.webp') center center/cover no-repeat;z-index:-2}
+[dir=rtl] #afra-holiday-greeting .holiday-art{transform:scaleX(-1)}
+#afra-holiday-greeting::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#09261ce8 0%,#09261cce 34%,#09261c63 57%,transparent 82%);z-index:-1;pointer-events:none}
+[dir=rtl] #afra-holiday-greeting::after{transform:scaleX(-1)}
+#afra-holiday-greeting .holiday-copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:min(64%,590px);min-width:0;text-shadow:0 2px 6px #001c}
+#afra-holiday-greeting .holiday-year{color:#f5c621;font-size:12px;letter-spacing:1.7px;font-weight:800;border-block-end:1px solid #c9ab59;padding-block-end:3px}
+#afra-holiday-greeting strong{font-size:clamp(18px,4.7vw,27px);display:block;font-weight:850;line-height:1.32}
+#afra-holiday-greeting .holiday-copy>span:last-child{display:block;color:#f5f4ea;font-size:13px;line-height:1.45}
+@media(min-width:768px){#afra-holiday-greeting{min-height:168px;padding:20px max(5%,32px)}#afra-holiday-greeting .holiday-art{background-size: auto 440px;background-position:right center}#afra-holiday-greeting .holiday-copy{margin-inline-start:5%;gap:5px}#afra-holiday-greeting strong{font-size:30px}#afra-holiday-greeting .holiday-copy>span:last-child{font-size:15px}#afra-holiday-greeting .holiday-year{font-size:14px}}
+#afra-holiday-greeting .holiday-art{background-position:right center;background-size:auto 100%}
+#afra-holiday-greeting .holiday-art.holiday-santa{background-image:url('./photos/afra-christmas-santa-2026.webp')}
+#afra-holiday-greeting::after{background:linear-gradient(to right,#09261cf0 0%,#09261ccb 33%,#09261c60 57%,transparent 78%)}
+@media(min-width:768px){#afra-holiday-greeting .holiday-art{background-size:auto 210%;background-position:right 32%}#afra-holiday-greeting .holiday-art.holiday-santa{background-size:auto 115%;background-position:right center}#afra-holiday-greeting::after{background:linear-gradient(to right,#09261ce9 0%,#09261cb8 44%,#09261c4d 70%,transparent 90%)}}
+#afra-holiday-greeting .holiday-art{mask-image:linear-gradient(to right,transparent 27%,#000 56%);-webkit-mask-image:linear-gradient(to right,transparent 27%,#000 56%)}
+@media(min-width:768px){#afra-holiday-greeting .holiday-art{mask-image:linear-gradient(to right,transparent 62%,#000 82%);-webkit-mask-image:linear-gradient(to right,transparent 62%,#000 82%)}}
+@media(min-width:768px){#afra-holiday-greeting .holiday-art,#afra-holiday-greeting .holiday-art.holiday-santa{background-size:auto 155%;background-position:right 12%;mask-image:linear-gradient(to right,transparent 67%,#000 93%);-webkit-mask-image:linear-gradient(to right,transparent 67%,#000 93%)}}
