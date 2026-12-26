@@ -1,0 +1,13 @@
+.evt-share{box-sizing:border-box;width:min(calc(100% - 32px),960px);max-width:100%;margin:24px auto 28px;padding:18px 16px;border:1px solid #d5d8d1;background:#f6f5ef;color:#202625;border-radius:6px;grid-column:1/-1}
+.ag article .evt-share,.ian-main article .evt-share{width:100%;margin-inline:0}
+.evt-share h2{margin:0 0 12px;font-size:19px;line-height:1.45;color:#202625;font-weight:800;text-align:start}
+.evt-share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.evt-share .evt-share-link{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 auto;padding:9px 10px;border:1px solid #bbbfb6;border-radius:4px;background:#fff;color:#202625;text-decoration:none;font:inherit;font-size:14px;font-weight:700;cursor:pointer;line-height:1.25}
+.evt-share .evt-share-link:hover,.evt-share .evt-share-link:focus-visible{border-color:#202625;background:#fffdf1;outline:2px solid #202625;outline-offset:2px}
+.evt-share .evt-share-icon{width:20px;height:20px;flex:none;display:inline-grid;place-items:center}
+.evt-share .evt-share-icon svg{width:20px;height:20px}
+.evt-share .evt-linkedin{font:800 13px/1 Arial,sans-serif;border:1px solid currentColor;border-radius:3px}
+.evt-share .evt-share-status{font-size:13px;color:#303b36;margin:8px 0 0;line-height:1.45;text-align:start}
+.evt-share .evt-share-status:empty{margin:0}
+.evt-share .evt-share-manual{box-sizing:border-box;width:100%;margin-block-start:8px;padding:10px;border:1px solid #bbbfb6;background:#fff;color:#202625;font-size:13px;direction:ltr}
+.evt-share .evt-share-manual[hidden]{display:none}

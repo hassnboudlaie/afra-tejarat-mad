@@ -10,6 +10,7 @@ import {generateCategoryPages} from './category-pages.mjs';
 import {generateBuyingGuides} from './buying-guides.mjs';
 import {generateCompanyNews} from './company-news.mjs';
 import {generateAdvertisingEvent} from './advertising-event.mjs';
+import {attachPublicShares} from './public-share.mjs';
 const urls=[];
 for(const lang of ['fa','en'])for(const page of pages){
  const relative=(lang==='en'?'en/':'')+routes[page]; const output=relative.endsWith('.html')?relative:relative+'index.html';
@@ -32,6 +33,7 @@ urls.push(...generateCategoryPages(dir,origin,d,credits));
 urls.push(...generateBuyingGuides(dir,origin));
 urls.push(...generateCompanyNews(dir,origin));
 urls.push(...generateAdvertisingEvent(dir,origin));
+attachPublicShares(dir,urls,origin);
 fs.writeFileSync(path.join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>\n');
 fs.writeFileSync(path.join(dir,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /afra-tejarat-mad/admin/\nSitemap: '+origin+'sitemap.xml\n');
 

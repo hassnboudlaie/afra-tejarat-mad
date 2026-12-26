@@ -12,3 +12,10 @@
 .ag-editorial .ag-body>p{text-align:start;line-height:1.85}
 .ag-editorial .evt-photo figcaption a{text-decoration:underline;text-underline-offset:2px}
 .ag-editorial .ag-sources li a{font-size:16px;line-height:1.5}
+.ag .evt-photo figcaption.evt-caption{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-block-start:6px;color:#4e5651;font-size:12px;line-height:1.45;text-align:start}
+.ag .evt-caption .evt-caption-credit{font-size:11px;line-height:1.45;color:#515a54;max-width:100%;white-space:normal}
+.ag .evt-caption .evt-caption-credit a{color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:2px}
+
+.ag .evt-photo figcaption.evt-caption{gap:0;line-height:1.35}
+.ag .evt-caption .evt-caption-label{font-size:12px;line-height:1.35}
+.ag .evt-caption .evt-caption-credit{font-size:11px;line-height:1.35}
