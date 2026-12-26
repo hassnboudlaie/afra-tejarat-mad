@@ -15,3 +15,9 @@
 #afra-holiday-greeting .holiday-art{mask-image:linear-gradient(to right,transparent 27%,#000 56%);-webkit-mask-image:linear-gradient(to right,transparent 27%,#000 56%)}
 @media(min-width:768px){#afra-holiday-greeting .holiday-art{mask-image:linear-gradient(to right,transparent 62%,#000 82%);-webkit-mask-image:linear-gradient(to right,transparent 62%,#000 82%)}}
 @media(min-width:768px){#afra-holiday-greeting .holiday-art,#afra-holiday-greeting .holiday-art.holiday-santa{background-size:auto 155%;background-position:right 12%;mask-image:linear-gradient(to right,transparent 67%,#000 93%);-webkit-mask-image:linear-gradient(to right,transparent 67%,#000 93%)}}
+
+/* Same approved artwork at the actual mobile display geometry. */
+@media(max-width:767px){html[lang=fa] #afra-holiday-greeting .holiday-art{background-image:url('./photos/afra-christmas-2026-mobile.webp')}html[lang=en] #afra-holiday-greeting .holiday-art.holiday-santa{background-image:url('./photos/afra-christmas-santa-2026-mobile.webp')}}
+
+/* Time-gated early reservation removes the insertion shift without stale blank space. */
+@media(min-width:768px){html[data-afra-holiday-active=true] main:not(:has(> #afra-holiday-greeting))::before{content:"";display:block;width:100%;height:168px;background:#102e23;pointer-events:none}}
