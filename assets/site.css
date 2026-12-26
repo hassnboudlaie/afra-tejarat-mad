@@ -838,3 +838,11 @@ html body #site .site-footer :is(a,p,span,h2,.footer-bottom) {color:#202625!impo
 html body #site .site-footer .footer-logo,html body #site .site-footer .footer-logo img {background:transparent!important;mix-blend-mode:normal;filter:none!important;opacity:1;padding:0}
 html body #site .site-footer .footer-bottom {border-top-color:#C4C8BF}
 html body #site .site-footer a:focus-visible {outline:3px solid #6C5200;outline-offset:3px}
+
+/* Symbol audit candidate: distinguish RFQ from share; normalize interactive targets. */
+#site .menu-toggle{min-width:44px;min-height:44px}
+#site main a.text-link:has(svg.icon){min-height:44px}
+body[data-page=home] .af-lookup-brands a:has(img[src$="/epiroc.svg"]){background:#202625;border-radius:0}
+body[data-page=home] .af-lookup-brands li:has(img[src$="/epiroc.svg"]){background:#202625}
+
+#site main a.round-link{min-width:44px;min-height:44px}

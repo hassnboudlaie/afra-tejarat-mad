@@ -31,7 +31,7 @@ function frame({dir,origin,slug,lang,title,desc,child,media,imageAlt,date}) {
 <link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="${lang}" href="${esc(canonical)}"><link rel="alternate" hreflang="${other}" href="${esc(origin+alt)}"><link rel="alternate" hreflang="x-default" href="${esc(origin+section+(slug?slug+'/':''))}">
 <meta property="og:type" content="${date?'article':'website'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${image?`<meta property="og:image" content="${esc(image)}"><meta property="og:image:alt" content="${esc(imageAlt)}">`:''}<meta property="og:url" content="${esc(canonical)}">
 <link rel="icon" href="${root}assets/brand/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${root}assets/site.css?v=afra-footer-20261225-r10"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=hb-identity-20261225-r4">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
+<link rel="stylesheet" href="${root}assets/site.css?v=afra-symbols-20261226-r12"><link rel="stylesheet" href="${root}assets/buying-guides.css?v=hb-identity-20261225-r4">${schema?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':''}
 <link rel="stylesheet" href="${root}assets/compact-footer.css?v=afra-footer-20261225-r10"></head><body class="ag">
 <a class="skip-link" href="#main">${esc(l.skip)}</a>
 <header class="ag-head"><div class="ag-wrap"><a class="ag-brand" href="${home}" aria-label="${esc(l.home)}"><img src="${root}assets/brand/afra-logo-industrial.svg" width="220" height="78" alt="${esc(l.company)}"></a><nav class="ag-nav" aria-label="${esc(l.name)}">

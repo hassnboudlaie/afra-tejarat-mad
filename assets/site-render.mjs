@@ -296,13 +296,13 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
  const quickLinks=[
   ['home',localized('خانه','Home'),'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4a1 1 0 0 1-1-1V10Z"/>'],
   ['products',localized('کالاها','Products'),'<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v10m-4.5-16 9 4"/>'],
-  ['quote',localized('استعلام','Quote'),'<path d="m22 2-7 20-4-9-9-4Zm0 0L11 13"/>'],
+  ['quote',localized('استعلام','Quote'),'<path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 11h8M8 15h8M8 19h5"/>'],
   ['network',localized('مشتریان افرا','Network'),'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10 8l-4 7m8-7 4 7M8 18h8"/>'],
   ['news',localized('اخبار','News'),'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>'],
   ['about',localized('درباره افرا','About Afra'),'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/>'],
   ['contact',localized('تماس','Contact'),icons.phone]
  ];
- const quickNav='<nav class="afra-dock" aria-label="'+localized('دسترسی سریع','Quick navigation')+'">'+(page==='home'?quickLinks.filter(([key])=>['products','quote','contact'].includes(key)):quickLinks).map(([key,label,shape])=>{
+ const quickNav='<nav class="afra-dock" aria-label="'+localized('دسترسی سریع','Quick navigation')+'">'+quickLinks.filter(([key])=>['products','quote','contact'].includes(key)).map(([key,label,shape])=>{
   const current=page===key?' aria-current="page"':key==='products'&&['detail','d65'].includes(page)?' aria-current="location"':'';
   return '<a class="afra-dock-link'+(key==='quote'?' afra-dock-quote':'')+'"'+current+' href="'+link(key)+(lang==='fa'&&key==='network'?'#domestic-clients':'')+'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg><span>'+label+'</span></a>';
  }).join('')+'</nav>';

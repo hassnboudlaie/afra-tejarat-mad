@@ -1,4 +1,4 @@
-body .afra-dock{grid-template-columns:repeat(7,minmax(0,1fr))}
+body .afra-dock{grid-template-columns:repeat(3,minmax(0,1fr))}
 body .afra-dock .afra-dock-link span{white-space:normal;text-align:center}
 @media(max-width:620px){body .afra-dock .afra-dock-link span{font-size:clamp(12px,3.5vw,16px);line-height:1.18}body .afra-dock .afra-dock-link svg{width:23px;height:23px}body .afra-dock .afra-dock-link{gap:2px;min-height:62px}}
 .atm-panel{border:0;padding:0 24px 24px;position:fixed;inset:0;margin:0;margin-inline-end:auto;background:#fff;color:#092c3e;width:min(380px,90vw);height:100dvh;max-height:100dvh;box-sizing:border-box}
@@ -92,3 +92,5 @@ html[lang=fa] #domestic-clients{scroll-margin-top:100px}
  html[lang=fa] .atm-panel h2{font-size:1.3rem}
  html[lang=fa] .atm-panel>a{font-size:1rem}
 }
+
+@media(max-width:850px),(max-width:1024px) and (pointer:coarse) and (hover:none){body .afra-dock .afra-dock-link span{font-size:14px;line-height:1.2}body .afra-dock .afra-dock-link svg{width:24px;height:24px}}

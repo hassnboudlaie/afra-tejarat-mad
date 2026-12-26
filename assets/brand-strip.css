@@ -36,3 +36,6 @@ body[data-page=home] .af-bod-hero .af-intro-actions{margin:0}
 .af-stage .af-view span { background:#202625; padding:8px 4%; color:#fff }
 .af-stage .af-view span b { color:#F5C621 }
 .af-play { background:#202625; border-color:#F5C621 }
+
+/* Preserve exact supplied OEM mark; use contrast surface instead of recoloring. */
+.af-stage .af-badge[src$="/epiroc.svg"],.af-choices a:has(img[src$="/epiroc.svg"]){background:#202625}
