@@ -1,13 +1,22 @@
-.evt-share{box-sizing:border-box;width:min(calc(100% - 32px),960px);max-width:100%;margin:24px auto 28px;padding:18px 16px;border:1px solid #d5d8d1;background:#f6f5ef;color:#202625;border-radius:6px;grid-column:1/-1}
+.evt-share{box-sizing:border-box;width:min(calc(100% - 32px),960px);max-width:100%;margin:16px auto 20px;display:flex;justify-content:flex-end;grid-column:1/-1}
 .ag article .evt-share,.ian-main article .evt-share{width:100%;margin-inline:0}
-.evt-share h2{margin:0 0 12px;font-size:19px;line-height:1.45;color:#202625;font-weight:800;text-align:start}
-.evt-share-actions{display:flex;flex-wrap:wrap;gap:8px}
-.evt-share .evt-share-link{box-sizing:border-box;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 auto;padding:9px 10px;border:1px solid #bbbfb6;border-radius:4px;background:#fff;color:#202625;text-decoration:none;font:inherit;font-size:14px;font-weight:700;cursor:pointer;line-height:1.25}
-.evt-share .evt-share-link:hover,.evt-share .evt-share-link:focus-visible{border-color:#202625;background:#fffdf1;outline:2px solid #202625;outline-offset:2px}
-.evt-share .evt-share-icon{width:20px;height:20px;flex:none;display:inline-grid;place-items:center}
-.evt-share .evt-share-icon svg{width:20px;height:20px}
-.evt-share .evt-linkedin{font:800 13px/1 Arial,sans-serif;border:1px solid currentColor;border-radius:3px}
-.evt-share .evt-share-status{font-size:13px;color:#303b36;margin:8px 0 0;line-height:1.45;text-align:start}
-.evt-share .evt-share-status:empty{margin:0}
-.evt-share .evt-share-manual{box-sizing:border-box;width:100%;margin-block-start:8px;padding:10px;border:1px solid #bbbfb6;background:#fff;color:#202625;font-size:13px;direction:ltr}
-.evt-share .evt-share-manual[hidden]{display:none}
+.evt-share-trigger,.evt-share-close{box-sizing:border-box;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid #d5d8d1;background:#fff;color:#202625;border-radius:50%;cursor:pointer;padding:9px}
+.evt-share-trigger svg,.evt-share-close svg{width:24px;height:24px;display:block}
+.evt-share-trigger:hover,.evt-share-close:hover,.evt-share-trigger:focus-visible,.evt-share-close:focus-visible{border-color:#202625;background:#fff9de;outline:2px solid #202625;outline-offset:2px}
+.evt-share-dialog{box-sizing:border-box;width:min(400px,calc(100vw - 32px));max-width:100%;max-height:min(80vh,560px);overflow:auto;margin:auto;padding:20px;border:1px solid #d5d8d1;border-top:3px solid #f5c621;background:#f6f5ef;color:#202625;border-radius:12px;box-shadow:0 12px 40px #17211a33}
+.evt-share-dialog:not([open]){display:none}
+.evt-share-dialog::backdrop{background:#17211a80}
+.evt-share-header{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.evt-share-dialog h2{margin:0;font-size:19px;line-height:1.45;color:#202625;font-weight:800;text-align:start}
+.evt-share-close{width:44px;height:44px;border:0;background:transparent}
+.evt-share-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.evt-share-dialog .evt-share-link{box-sizing:border-box;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;padding:10px 4px;border:1px solid #bbbfb6;border-radius:8px;background:#fff;color:#202625;text-decoration:none;font:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.evt-share-dialog .evt-share-link:hover,.evt-share-dialog .evt-share-link:focus-visible{border-color:#202625;background:#fffdf1;outline:2px solid #202625;outline-offset:2px}
+.evt-share-dialog .evt-share-icon{width:27px;height:27px;flex:none;display:inline-grid;place-items:center}
+.evt-share-dialog .evt-share-icon svg{width:25px;height:25px}
+.evt-share-dialog .evt-linkedin{font:800 17px/1 Arial,sans-serif;border:1px solid currentColor;border-radius:3px}
+.evt-share-dialog .evt-share-status{font-size:13px;color:#303b36;margin:12px 0 0;line-height:1.45;text-align:start}
+.evt-share-dialog .evt-share-status:empty{margin:0}
+.evt-share-dialog .evt-share-manual{box-sizing:border-box;width:100%;margin-block-start:8px;padding:10px;border:1px solid #bbbfb6;background:#fff;color:#202625;font-size:13px;direction:ltr}
+.evt-share-dialog .evt-share-manual[hidden]{display:none}
+@media(max-width:600px){.evt-share-dialog{inset:auto 0 0;width:100%;max-width:100%;margin:0 0 0;padding:18px 16px max(20px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}}

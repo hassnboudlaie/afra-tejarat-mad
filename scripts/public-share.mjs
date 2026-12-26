@@ -13,8 +13,8 @@ export function attachPublicShares(dir,urls,origin){
   if(!isPublicShareRoute(relative))continue;
   const file=path.join(dir,relative,'index.html'),root='../'.repeat(relative.split('/').filter(Boolean).length);
   let html=fs.readFileSync(file,'utf8');
-  if(!html.includes('assets/article-share.css'))html=html.replace('</head>',`<link rel="stylesheet" href="${root}assets/article-share.css?v=1"></head>`);
-  if(!html.includes('assets/article-share.mjs'))html=html.replace('</body>',`<script type="module" src="${root}assets/article-share.mjs?v=1"></script></body>`);
+  if(!html.includes('assets/article-share.css'))html=html.replace('</head>',`<link rel="stylesheet" href="${root}assets/article-share.css?v=2"></head>`);
+  if(!html.includes('assets/article-share.mjs'))html=html.replace('</body>',`<script type="module" src="${root}assets/article-share.mjs?v=2"></script></body>`);
   fs.writeFileSync(file,html);routes.push(relative);
  }
  return routes;

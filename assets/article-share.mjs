@@ -5,7 +5,11 @@ const local={
  tr:{heading:'Bu sayfayı paylaş',analysis:'Bu analizi paylaş',wa:'WhatsApp',copy:'Bağlantıyı kopyala',done:'Bağlantı kopyalandı.',manual:'Bağlantıyı seçip kopyalayın.',url:'Sayfa bağlantısı'},
  zh:{heading:'分享此页面',analysis:'分享此分析',wa:'WhatsApp',copy:'复制链接',done:'链接已复制。',manual:'请选择并复制链接。',url:'页面链接'}
 };
+const dialogLabels={
+ fa:{trigger:'اشتراک‌گذاری',close:'بستن'},en:{trigger:'Share',close:'Close'},ar:{trigger:'مشاركة',close:'إغلاق'},tr:{trigger:'Paylaş',close:'Kapat'},zh:{trigger:'分享',close:'关闭'}
+};
 const locale=document.documentElement.lang.toLowerCase().split('-')[0],l=local[locale];
+const ui=dialogLabels[locale];
 const canonical=document.querySelector('link[rel=canonical]')?.href;
 function publicPath(){
  if(!canonical||!l)return '';
@@ -28,8 +32,13 @@ function mount(){
  if(!url||document.querySelector('.evt-share'))return;
  const main=document.querySelector('main'),h1=main?.querySelector('h1');if(!main||!h1)return;
  const title=h1.textContent.trim().replace(/\s+/g,' ');if(!title)return;
- const section=document.createElement('section');section.className='evt-share';section.setAttribute('aria-labelledby','share-title');
+ const section=document.createElement('div');section.className='evt-share';
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='evt-share-trigger';trigger.setAttribute('aria-label',ui.trigger);trigger.title=ui.trigger;trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','share-dialog');
+ trigger.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 9.5 14.5M22 2l-7.8 20-4.7-7.5L2 9.8 22 2Z"/></svg>';
+ const dialog=document.createElement('dialog');dialog.id='share-dialog';dialog.className='evt-share-dialog';dialog.setAttribute('aria-labelledby','share-title');
+ const header=document.createElement('div');header.className='evt-share-header';
  const h2=document.createElement('h2');h2.id='share-title';h2.textContent=path.includes('/exhibitions-industrial-export/')?l.analysis:l.heading;
+ const close=document.createElement('button');close.type='button';close.className='evt-share-close';close.setAttribute('aria-label',ui.close);close.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';header.append(h2,close);
  const actions=document.createElement('div');actions.className='evt-share-actions';
  const linkedin=control('a','linkedin','LinkedIn');linkedin.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
  const wa=control('a','whatsapp',l.wa);wa.href='https://wa.me/?text='+encodeURIComponent(title+' '+url);
@@ -44,7 +53,15 @@ function mount(){
   if(copied){manual.hidden=true;status.textContent=l.done;button.focus();}
   else{manual.hidden=false;manual.focus();manual.select();status.textContent=l.manual;}
  });
- actions.append(linkedin,wa,button);section.append(h2,actions,status,manual);
+ function reset(){trigger.setAttribute('aria-expanded','false');manual.hidden=true;status.textContent='';trigger.focus({preventScroll:true});}
+ function dismiss(){if(!dialog.open)return;if(typeof dialog.close==='function')dialog.close();else{dialog.removeAttribute('open');reset();}}
+ trigger.addEventListener('click',()=>{if(dialog.open)return;if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');trigger.setAttribute('aria-expanded','true');wa.focus();});
+ close.addEventListener('click',dismiss);
+ dialog.addEventListener('close',reset);
+ dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();dismiss();}});
+ dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();});
+ actions.append(wa,linkedin,button);dialog.append(header,actions,status,manual);section.append(trigger,dialog);
  (main.querySelector('article')||main).append(section);
 }
 if(url){
