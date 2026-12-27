@@ -1,3 +1,4 @@
+import {attachHomeDepth} from './home-depth.mjs';
 import {attachHolidayPreloads} from './holiday-preload.mjs';
 import {attachSocialPreviews} from './social-preview.mjs';
 import fs from 'node:fs';
@@ -38,6 +39,7 @@ urls.push(...generateAdvertisingEvent(dir,origin));
 attachPublicShares(dir,urls,origin);
 attachSocialPreviews(dir,origin);
 attachHolidayPreloads(dir);
+attachHomeDepth(dir);
 fs.writeFileSync(path.join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>\n');
 fs.writeFileSync(path.join(dir,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /afra-tejarat-mad/admin/\nSitemap: '+origin+'sitemap.xml\n');
 
