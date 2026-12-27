@@ -4,7 +4,7 @@ ini_set('display_errors','0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
-function reply(array $v,int $code=200): never { http_response_code($code); echo json_encode($v, JSON_UNESCAPED_UNICODE); exit; }
+function reply(array $v,int $code=200): never { http_response_code($code); echo json_encode($v, JSON_UNESCAPED_UNICODE|JSON_INVALID_UTF8_SUBSTITUTE); exit; }
 function fail(string $m,int $code=400): never { reply(['ok'=>false,'error'=>$m],$code); }
 const MAILBOX='info@aframad.com';
 const HOSTS=['ircln05-g2.ihglobaldns.com','mail.aframad.com'];
@@ -82,4 +82,73 @@ if($op==='read'){
  $found=@imap_search($m,'SUBJECT "'.$id.'"',SE_UID);imap_close($m);
  reply(['ok'=>true,'received'=>is_array($found)&&count($found)>0,'test_id'=>$id,'mailbox'=>MAILBOX]);
 }
+
+function afraUtf8(string $s,string $charset='UTF-8'): string {
+ if($charset!==''&&strcasecmp($charset,'UTF-8')!==0&&strcasecmp($charset,'default')!==0){
+  if(function_exists('mb_convert_encoding')){try{return mb_convert_encoding($s,'UTF-8',$charset);}catch(Throwable $e){}}
+  if(function_exists('iconv')){$v=@iconv($charset,'UTF-8//IGNORE',$s);if($v!==false)return $v;}
+ }
+ return $s;
+}
+function afraCut(string $s,int $n): string {return function_exists('mb_substr')?mb_substr($s,0,$n,'UTF-8'):substr($s,0,$n);}
+function afraHeader(string $s): string {
+ $chunks=@imap_mime_header_decode($s);$v='';
+ if(is_array($chunks)){foreach($chunks as $c){$v.=afraUtf8((string)$c->text,(string)$c->charset);}}
+ else $v=$s;
+ return afraCut(trim(preg_replace('/[\r\n\t]+/',' ',$v)??$v),400);
+}
+function afraTextParts($part,string $path,array &$parts,int $depth=0): void {
+ if($depth>12||count($parts)>24)return;
+ if(isset($part->parts)&&is_array($part->parts)){
+  foreach($part->parts as $i=>$c)afraTextParts($c,$path===''?(string)($i+1):$path.'.'.($i+1),$parts,$depth+1);
+  return;
+ }
+ if((int)($part->type??-1)!==0||in_array(strtoupper((string)($part->disposition??'')),['ATTACHMENT'],true))return;
+ $sub=strtoupper((string)($part->subtype??''));
+ if(!in_array($sub,['PLAIN','HTML'],true)||!isset($part->bytes)||(int)$part->bytes>150000)return;
+ $charset='UTF-8';
+ foreach(($part->parameters??[]) as $p){$attr=strtolower((string)($p->attribute??''));if($attr==='name'||$attr==='filename')return;if($attr==='charset')$charset=(string)$p->value;}
+ foreach(($part->dparameters??[]) as $p){if(in_array(strtolower((string)($p->attribute??'')),['name','filename'],true))return;}
+ $parts[]=['path'=>$path===''?'1':$path,'whole'=>$path==='','html'=>$sub==='HTML','enc'=>(int)($part->encoding??0),'charset'=>$charset];
+}
+function afraPreview($m,int $uid): string {
+ $struct=@imap_fetchstructure($m,$uid,FT_UID);
+ if(!$struct)return '';
+ $parts=[];afraTextParts($struct,'',$parts);
+ usort($parts,fn($a,$b)=>(int)$a['html']<=>(int)$b['html']);
+ foreach($parts as $p){
+  $raw=$p['whole']?@imap_body($m,$uid,FT_UID|FT_PEEK):@imap_fetchbody($m,$uid,$p['path'],FT_UID|FT_PEEK);
+  if(!is_string($raw)||$raw==='')continue;
+  if($p['enc']===3){$v=base64_decode($raw,false);if($v===false)continue;$raw=$v;}elseif($p['enc']===4)$raw=quoted_printable_decode($raw);
+  $raw=afraUtf8($raw,$p['charset']);
+  if($p['html']){$raw=preg_replace('~<(script|style|head)\b[^>]*>.*?</\1\s*>~is',' ',$raw)??$raw;$raw=preg_replace('~<(br|/p|/div|/li|/tr)\b[^>]*>~i',"\n",$raw)??$raw;$raw=html_entity_decode(strip_tags($raw),ENT_QUOTES|ENT_HTML5,'UTF-8');}
+  $raw=preg_replace('/[^\P{C}\n\t]/u','',$raw)??$raw;
+  $raw=trim(preg_replace('/[\t ]+/',' ',$raw)??$raw);
+  if($raw!=='')return afraCut($raw,1800);
+ }
+ return '';
+}
+if($op==='list_recent'){
+ $host=configured($s);$pass=pw($d);$limit=filter_var($d['limit']??10,FILTER_VALIDATE_INT);
+ if($limit===false||$limit<1||$limit>15)fail('Invalid limit');
+ $m=openInbox($host,$pass);if(!$m)fail('IMAP login rejected',401);
+ try{
+  $count=imap_num_msg($m);$rows=[];
+  if($count>0){
+   $from=max(1,$count-$limit-5);
+   $items=@imap_fetch_overview($m,$from.':'.$count,0);
+   if(!is_array($items))fail('Unable to list Inbox',502);
+   usort($items,fn($a,$b)=>(int)$b->uid<=>(int)$a->uid);
+   foreach($items as $o){
+    $subject=afraHeader((string)($o->subject??''));
+    if(preg_match('/^AFRA-POC-[a-f0-9]{16}$/D',$subject)&&str_contains(strtolower((string)($o->from??'')),MAILBOX))continue;
+    $uid=(int)($o->uid??0);if($uid<1)continue;
+    $rows[]=['uid'=>$uid,'from'=>afraHeader((string)($o->from??'')),'subject'=>$subject,'date'=>(string)($o->date??''),'seen'=>(bool)($o->seen??false),'preview'=>afraPreview($m,$uid)];
+    if(count($rows)>=$limit)break;
+   }
+  }
+  reply(['ok'=>true,'mailbox'=>MAILBOX,'folder'=>'INBOX','total_messages'=>$count,'messages'=>$rows,'read_only'=>true,'test_messages_excluded'=>true]);
+ }finally{imap_close($m);}
+}
+
 fail('Unsupported operation',400);
