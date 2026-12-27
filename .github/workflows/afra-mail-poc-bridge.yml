@@ -1,0 +1,51 @@
+name: Afra Mail - publish isolated test bridge
+on:
+  push:
+    branches: [afra-mail-poc-20261227]
+    paths: ['.github/workflows/afra-mail-poc-bridge.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: php -l mail-poc/bridge.php
+      - name: Deploy exact test endpoint via existing secured publishing route
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ssl, os, ftplib, io, pathlib, urllib.request, urllib.error, json, uuid
+          ctx=ssl.create_default_context()
+          data=pathlib.Path('mail-poc/bridge.php').read_bytes()
+          name='afra-mail-bridge-poc-20261227.php'
+          with ftplib.FTP_TLS(context=ctx,timeout=30) as ftp:
+              ftp.connect(os.environ['FTP_SERVER'],21); ftp.auth()
+              ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD']); ftp.prot_p()
+              names=[n.rstrip('/').split('/')[-1] for n in ftp.nlst()]
+              if 'index.html' not in names: raise RuntimeError('Unexpected public root')
+              if name in names:
+                  existing=io.BytesIO(); ftp.retrbinary('RETR '+name,existing.write)
+                  if existing.getvalue()!=data: raise RuntimeError('Unexpected existing endpoint')
+              else:
+                  tmp='.afra-mail-upload-'+uuid.uuid4().hex
+                  try:
+                      ftp.storbinary('STOR '+tmp,io.BytesIO(data))
+                      out=io.BytesIO(); ftp.retrbinary('RETR '+tmp,out.write)
+                      if out.getvalue()!=data: raise RuntimeError('Upload test failed')
+                      ftp.rename(tmp,name)
+                  finally:
+                      if tmp in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]: ftp.delete(tmp)
+              print('PASS: isolated endpoint uploaded; no website files changed')
+          try:
+              with urllib.request.urlopen('https://aframad.com/'+name,timeout=20,context=ctx) as r:
+                  raise RuntimeError('Unsigned request unexpectedly authorized')
+          except urllib.error.HTTPError as e:
+              assert e.code==404 and json.loads(e.read(1024)).get('error')=='Not found'
+              print('PASS: unauthorized request rejected by bridge')
+          PY
