@@ -1,0 +1,69 @@
+name: Afra Mail - isolated capability test
+on:
+  push:
+    branches: [afra-mail-poc-20261227]
+    paths: ['.github/workflows/afra-mail-poc.yml']
+permissions:
+  contents: read
+concurrency:
+  group: afra-mail-poc
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check PHP and encrypted email connection prerequisites; remove temporary probe
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ftplib, ssl, os, io, secrets, json, urllib.request, urllib.error
+          ctx = ssl.create_default_context()
+          name = 'afra-mail-probe-' + secrets.token_hex(18) + '.php'
+          nonce = secrets.token_hex(32)
+          source = """<?php
+          header('Cache-Control: no-store');
+          header('Content-Type: application/json');
+          if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !hash_equals('NONCE', $_SERVER['HTTP_X_AFRA_PROBE'] ?? '')) {
+              http_response_code(404); exit;
+          }
+          echo json_encode(['php'=>true,'imap_extension'=>function_exists('imap_open'),'tls_stream'=>function_exists('stream_socket_client') && extension_loaded('openssl'),'curl'=>function_exists('curl_init')]);
+          """.replace('NONCE', nonce).encode()
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect(), urllib.request.HTTPSHandler(context=ctx))
+          try:
+              with ftplib.FTP_TLS(context=ctx, timeout=30) as ftp:
+                  ftp.connect(os.environ['FTP_SERVER'], 21); ftp.auth()
+                  ftp.login(os.environ['FTP_USERNAME'], os.environ['FTP_PASSWORD']); ftp.prot_p()
+                  names = [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]
+                  if 'index.html' not in names or name in names:
+                      raise RuntimeError('Unexpected public root')
+                  print('PASS: existing deployment route authenticated', flush=True)
+                  try:
+                      ftp.storbinary('STOR '+name,io.BytesIO(source))
+                      check=io.BytesIO(); ftp.retrbinary('RETR '+name,check.write)
+                      if check.getvalue()!=source: raise RuntimeError('Probe integrity mismatch')
+                      req=urllib.request.Request('https://aframad.com/'+name,data=b'',headers={'X-Afra-Probe':nonce,'Cache-Control':'no-cache'},method='POST')
+                      with opener.open(req,timeout=25) as response:
+                          result=json.loads(response.read(1024))
+                      keys=['php','imap_extension','tls_stream','curl']
+                      if set(result)!=set(keys) or not all(type(result[k]) is bool for k in keys): raise RuntimeError('Unexpected probe response')
+                      print('CAPABILITIES: '+json.dumps(result),flush=True)
+                      if not result['php'] or not result['tls_stream']: raise RuntimeError('Necessary runtime unavailable')
+                  finally:
+                      try:
+                          ftp.delete(name)
+                      except ftplib.error_perm:
+                          if name in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]: raise
+                      if name in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]: raise RuntimeError('Probe cleanup failed')
+                      print('PASS: temporary probe removed; existing site files untouched',flush=True)
+          except Exception as exc:
+              print('FAIL: '+type(exc).__name__,flush=True)
+              raise SystemExit(1)
+          PY
