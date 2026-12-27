@@ -25,7 +25,7 @@ function enhance(){
  root.dataset.view='depth';
  const note=$('#afra-holiday-greeting');
  if(note&&fa)note.querySelector('strong').textContent='کریسمس و سال نوی میلادی مبارک';
- if(note)import('./winter.mjs').then(({decorate})=>{if(note.isConnected)decorate(note,lang)}).catch(()=>{/* Original greeting stays visible. */});
+ if(note)import('./winter.mjs?v=20261227-3').then(({decorate})=>{if(note.isConnected)decorate(note,lang)}).catch(()=>{/* Original greeting stays visible. */});
 if(!basic){
  const title=$('#af-title');
  $('#af-home-query').addEventListener('input',()=>{
@@ -39,7 +39,8 @@ if(!basic){
  rfq.insertAdjacentHTML('beforebegin','<div class="hero-cta"></div>');
  $('.hero-cta').append(rfq);
  $('.hero-cta').insertAdjacentHTML('beforeend','<a class="explore-model depth-only" href="#piston">'+icons.cube+loc('بررسی سه‌بعدی پیستون','Explore 3D piston')+'</a>');
- mountStage(hero,lang,base);
+ const stage=mountStage(hero,lang,base);
+ import('./truck.mjs').then(({install})=>install(stage,lang)).catch(()=>{/* The original linked photograph is the fallback. */});
  $$('.af-bod-sector').forEach(tilt);
  const product=$('#home-categories');
  product.insertAdjacentHTML('afterend',
@@ -75,6 +76,8 @@ if(!basic){
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
 } else {
  $$('.af-view').forEach((a,i)=>{if(i<2&&$('.af-machine',a))layerImage(a,$('.af-machine',a),i===0?1:0)});
+ const truck=$$('.af-view').find(v=>v.querySelector('.af-machine')?.src.includes('/afra-cat.'));
+ if(truck)import('./truck.mjs').then(({install})=>install(truck,lang,true)).catch(()=>{});
  $$('.intl-grid a,.intl-grid article').forEach(tilt);
 }
 }

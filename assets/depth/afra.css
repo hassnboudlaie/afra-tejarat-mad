@@ -396,27 +396,24 @@ html body #afra-holiday-greeting.winter-on .ice-open svg{
  position:absolute;bottom:2%;inset-inline-end:0;box-sizing:border-box;width:32px;height:32px;
  padding:5px;border:1px solid #ffffff96;color:#fff;background:#05221ee8;border-radius:50%;
 }
-#afra-holiday-greeting.winter-on .ice-motion{position:absolute;inset-inline-end:calc(var(--indent) - 46px);top:50%;transform:translateY(-50%)}
 html body #afra-holiday-greeting.winter-on button:hover svg,html body .ice-window button:hover svg{color:#ffd460}
 html body #afra-holiday-greeting.winter-on button:focus-visible,html body .ice-window :focus-visible{outline:2px solid #ffe48e;outline-offset:1px}
 html.ice-lock,html.ice-lock body{overflow:hidden}
 .ice-window{
  box-sizing:border-box;position:fixed;inset:0;max-height:96dvh;width:min(96vw,690px);max-width:96vw;
- padding:18px 10px 24px;overflow:auto;border:1px solid #9ebab1;border-radius:22px;margin:auto;
+ padding:18px 10px 24px;overflow:auto;border:0;border-radius:20px;margin:auto;
  font-family:var(--af-depth-font);background:radial-gradient(ellipse at 50% 34%,#176a58,#0a322d 56%,#061d19);color:white;text-align:center;
 }
 .ice-window[open]{display:flex;flex-direction:column;align-items:center;gap:8px}
 .ice-window::backdrop{background:#010a09d9}
 .ice-window canvas{display:block;flex:none;cursor:grab;touch-action:none;width:min(89vw,62vh,548px);height:auto;aspect-ratio:1;max-width:100%;border-radius:50%;user-select:none}
 .ice-window canvas.grabbing{cursor:grabbing}
-.ice-window .ice-exit,.ice-window .ice-motion{position:absolute;top:11px;z-index:2}
+.ice-window .ice-exit{position:absolute;top:11px;z-index:2}
 .ice-window .ice-exit{inset-inline-end:11px}
-.ice-window .ice-motion{inset-inline-start:11px}
 .ice-window .holiday-copy{display:grid;justify-items:center;gap:5px;font:500 16px/1.62 var(--af-depth-font);text-wrap:balance}
 .ice-window .holiday-copy strong{font:800 clamp(19px,4vw,27px)/1.42 var(--af-depth-font);color:white}
 .ice-window .holiday-copy .holiday-year{font-size:21px}
 .ice-window .holiday-year:before{clip-path:none;width:50px;height:1px;background:linear-gradient(90deg,transparent,#e0bc63,transparent)}
-.ice-window p{margin:5px 0 0;color:#d4ede6;font:500 14px/1.6 var(--af-depth-font);text-wrap:balance}
 @media(max-width:1100px){
  #afra-holiday-greeting.winter-on{--indent:20vw}
  #afra-holiday-greeting.winter-on .holiday-art{mask-image:linear-gradient(to right,transparent 78%,#000 93%);-webkit-mask-image:linear-gradient(to right,transparent 78%,#000 93%)}
@@ -433,9 +430,8 @@ html.ice-lock,html.ice-lock body{overflow:hidden}
  html body #afra-holiday-greeting.winter-on .holiday-copy strong{font-size:clamp(17px,4.7vw,21px);line-height:1.34}
  html body #afra-holiday-greeting.winter-on .holiday-copy>span:last-child{font-size:13px;line-height:1.45}
  html body #afra-holiday-greeting.winter-on .holiday-year{font-size:15px}
- html body #afra-holiday-greeting.winter-on .ice-motion{height:36px;width:36px;min-height:36px;min-width:36px;top:auto;bottom:5px;transform:none;inset-inline-end:calc(var(--orb) - 31px)}
  html body #afra-holiday-greeting.winter-on .ice-open svg{width:29px;height:29px;bottom:1%}
- .ice-window{padding:53px 12px 22px}
+ .ice-window{padding:30px 12px 25px}
 }
 @media(max-width:365px){
  #afra-holiday-greeting.winter-on{--orb:40vw;--indent:.5vw;min-height:158px}
@@ -461,3 +457,96 @@ html[data-view=depth] #site .af-intro-copy>.af-lookup-rfq{min-height:48px;margin
 @media(min-width:600px) and (max-width:900px){
  html[data-view=depth] body #site .af-lookup-hero:not(:has(>.quarry)) .af-intro-grid{--pending-h:max(290px,min(53vw,38svh))}
 }
+
+html body .ice-window button.ice-exit{background:transparent;border:0;width:44px;height:44px;inset-block-start:5px;inset-inline-end:5px}
+html body .ice-window button.ice-exit svg{width:24px;height:24px;stroke-width:1.75}
+html body #afra-holiday-greeting.winter-on .ice-open svg{border:0;background:transparent;color:#fff;filter:drop-shadow(0 1px 3px #011b18);width:29px;height:29px;opacity:.85}
+.ice-window[open]{gap:3px}
+
+/* Haul truck. Leave the existing search and secondary view outside the viewport. */
+.quarry.truck-ready .scene-0,.quarry.has-haul::after,
+.afra-intl .af-view.truck-ready>.planes{display:none!important}
+.quarry.has-haul .stage-control{z-index:6}
+html[data-view=depth] #site .af-lookup-hero:has(.af-lookup-results:not([hidden])) .quarry.has-haul .stage-control{top:auto;bottom:22px}
+.haul-scene{
+ position:absolute;inset:0;z-index:2;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 34% 67%,#817767 0%,#343f42 41%,#131b1c 75%);
+}
+.haul-scene[hidden]{display:none}
+.haul-scene::before,.haul-full::before{
+ content:"";position:absolute;inset:0 12% 18% 0;z-index:-2;pointer-events:none;
+ background:url(../photos/afra-cat.webp) right 25% / 326% auto no-repeat;opacity:.72;
+ filter:saturate(.6) blur(2px);mask-image:linear-gradient(180deg,#000 46%,transparent 93%);
+}
+.haul-scene::after,.haul-full::after{
+ content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,transparent 13%,#131b1c09 44%,#131b1c 88%),
+ linear-gradient(0deg,#101718 0%,#1d282b90 12%,transparent 27%,#19222540 84%,#15242775 100%),
+ radial-gradient(ellipse at 5% 33%,#ffc06c63,transparent 53%);
+}
+[dir=ltr] .quarry .haul-scene{background:radial-gradient(ellipse at 66% 67%,#817767 0%,#343f42 41%,#131b1c 75%)}
+[dir=ltr] .quarry .haul-scene::before{inset:0 0 18% 12%;transform:scaleX(-1)}
+[dir=ltr] .quarry .haul-scene::after{transform:scaleX(-1)}
+.haul-space,.haul-podium{
+ position:absolute;left:1.75vw;width:min(51.5vw,920px);top:3%;bottom:64px;
+ display:block;pointer-events:auto;touch-action:pan-y pinch-zoom;outline-offset:-3px;
+ cursor:grab;user-select:none;-webkit-tap-highlight-color:transparent;
+}
+[dir=ltr] .quarry .haul-space{left:auto;right:1.75vw}
+.haul-space.grabbing,.haul-podium.grabbing{cursor:grabbing}
+.haul-object,.haul-object canvas{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.haul-parts{position:absolute;left:min(39vw,714px);bottom:22px;z-index:3;display:flex;align-items:center;justify-content:center;min-height:44px;padding:3px 4px;gap:8px;
+ font:600 15px/1.5 var(--af-depth-font);color:#fff!important;text-shadow:0 2px 6px #000;white-space:nowrap;pointer-events:auto}
+[dir=rtl] .haul-parts{direction:rtl}
+.haul-parts:hover{text-decoration:underline;text-underline-offset:5px}
+[dir=ltr] .quarry .haul-parts{left:auto;right:min(39vw,714px)}
+.haul-space:focus-visible,.haul-full :focus-visible{outline:2px solid #ffdd73;outline-offset:-2px}
+[dir=rtl] .haul-parts svg{transform:scaleX(-1)}
+html.haul-lock,html.haul-lock body{overflow:hidden}
+.haul-full{box-sizing:border-box;position:fixed;inset:0;padding:0;border:0;border-radius:0;margin:auto;overflow:hidden;
+ width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;isolation:isolate;color:#fff;
+ background:radial-gradient(ellipse at 50% 62%,#8d8778 0%,#414b4d 41%,#131b1c 81%)}
+.haul-full::backdrop{background:#121b1c}
+.haul-full::before{inset:0 0 22%;background-size:326% 200%;opacity:.5}
+.haul-full::after{background:radial-gradient(ellipse at 50% 42%,transparent 21%,#111b1db8 90%),linear-gradient(0deg,#101718 0%,transparent 30%,transparent 74%,#0d1a1f99)}
+.haul-full .haul-podium{inset:6.5% 2.5% 10%;touch-action:none;width:auto;height:auto}
+.haul-full .haul-close{position:absolute;top:max(15px,env(safe-area-inset-top));inset-inline-end:22px;display:grid;place-items:center;z-index:3;border:0;background:transparent;color:#fff;cursor:pointer;width:48px;height:48px;padding:0}
+.haul-full .haul-close svg{width:26px;height:26px}
+.haul-full .haul-parts{inset:auto 0 4%;margin:auto;width:max-content;font-size:17px}
+@media(max-width:1130px) and (min-width:901px){
+ .quarry .haul-space{width:50vw}
+ .quarry .haul-parts{left:35vw}
+ [dir=ltr] .quarry .haul-parts{right:35vw}
+}
+@media(max-width:900px){
+ .quarry .haul-space,[dir=ltr] .quarry .haul-space{inset:1% 3% 37px;width:auto}
+ .quarry .haul-scene{background:radial-gradient(ellipse at 48% 65%,#756f64,#313c3d 57%,#131b1c 88%)}
+ .quarry .haul-scene::before,[dir=ltr] .quarry .haul-scene::before{inset:0 0 20%}
+ .quarry .haul-scene::after{background:linear-gradient(0deg,#131b1c 0%,#131b1ce8 9%,transparent 32%,#0a1a1d44 84%,#131b1c70 100%),radial-gradient(ellipse at 6% 33%,#ffc06855,transparent 48%)}
+ .quarry .haul-parts,[dir=ltr] .quarry .haul-parts{bottom:1px;left:5vw;right:auto;font-size:14px;min-height:42px}
+ [dir=ltr] .quarry .haul-parts{right:5vw;left:auto}
+ html[data-view=depth] #site .af-lookup-hero .quarry.has-haul .stage-control,html[data-view=depth] #site .af-lookup-hero:has(.af-lookup-results:not([hidden])) .quarry.has-haul .stage-control{top:auto;bottom:2px}
+ .haul-full .haul-podium{inset:8% 0 10%}
+ .haul-full .haul-object{height:min(100%,108vw);margin:auto}
+}
+@media(max-width:369px){
+ .quarry .haul-parts,[dir=ltr] .quarry .haul-parts{font-size:12px;padding:1px 0}
+ .quarry.has-haul .stage-control{gap:12px}
+ .quarry.has-haul .stage-control button{font-size:13px}
+}
+.afra-intl .af-stage .af-view.truck-ready .af-badge{z-index:4;height:12%;width:17%}
+.afra-intl .af-view.truck-ready .haul-scene{background:radial-gradient(ellipse at 50% 62%,#756e64,#303c3e 59%,#131b1c 88%)}
+.afra-intl .haul-space{inset:6% 3% 15%;width:auto}
+.afra-intl .haul-scene::before{inset:0 0 18%}
+.afra-intl .haul-scene::after{background:linear-gradient(0deg,#131b1c,transparent 40%,#13212369)}
+
+@media(min-width:1650px){.quarry .haul-space{width:855px}}
+@media(max-width:599px){
+ html[data-view=depth] body #site .af-lookup-hero .af-intro-grid{padding-top:23px}
+ html[data-view=depth] body #site .af-lookup-hero .af-intro-copy>p.af-lookup-scope{margin:5px 0 12px}
+ #afra-holiday-greeting.winter-on{min-height:148px;--orb:clamp(124px,38vw,143px)}
+}
+.afra-intl .af-stage:has(.truck-ready) .af-play:not(:focus-visible){opacity:0;pointer-events:none}
+.afra-intl .af-stage:has(.truck-ready) .af-play:focus-visible{z-index:5}
+.afra-intl .af-stage:has(.truck-ready) .af-view span{padding-inline-end:4%!important}
+.afra-intl .af-stage .af-view.truck-ready .haul-space{inset:11% 3% 16%}

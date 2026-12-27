@@ -186,13 +186,13 @@ function renderer(){
 }
 
 const local={
- fa:['نمای بزرگ گوی برفی','توقف حرکت','پخش حرکت','بستن','برای چرخاندن درخت، گوی را بکشید یا از کلیدهای جهت استفاده کنید.'],
- en:['Enlarge the snow globe','Pause animation','Play animation','Close','Drag the globe or use the arrow keys to turn the tree.'],
- ar:['تكبير الكرة الثلجية','إيقاف الحركة مؤقتاً','تشغيل الحركة','إغلاق','اسحب الكرة أو استخدم أسهم لوحة المفاتيح لتدوير الشجرة.'],
- zh:['放大水晶球','暂停动画','播放动画','关闭','拖动水晶球或使用方向键转动圣诞树。'],
- tr:['Kar küresini büyüt','Duraklat','Oynat','Kapat','Ağacı döndürmek için küreyi sürükleyin veya ok tuşlarını kullanın.']
+ fa:['نمای بزرگ گوی برفی','بستن','گوی برفی کریسمس'],
+ en:['Enlarge the snow globe','Close','Christmas snow globe'],
+ ar:['تكبير الكرة الثلجية','إغلاق','كرة عيد الميلاد الثلجية'],
+ zh:['放大水晶球','关闭','圣诞水晶球'],
+ tr:['Kar küresini büyüt','Kapat','Noel kar küresi']
 };
-const paths={pause:'M8 5v14M16 5v14',play:'M6 4v16l13-8Z',exit:'M5 5l14 14m0-14L5 19',expand:'M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5'};
+const paths={exit:'M5 5l14 14m0-14L5 19',expand:'M5 10V5h5m4 0h5v5M5 14v5h5m4 0h5v-5'};
 const svg=id=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>';
 function control(type,label,icon){
  const b=document.createElement('button');b.type='button';b.className='ice-'+type;
@@ -202,17 +202,16 @@ export function decorate(note,lang){
  if(note.classList.contains('winter-on')||!window.HTMLDialogElement)return;
  const small=document.createElement('canvas'),big=document.createElement('canvas');
  if(!small.getContext('2d')||!big.getContext('2d'))return;
- const [openLabel,pause,play,close,hint]=local[lang];
+ const [openLabel,close,description]=local[lang];
  const draw=renderer(),opener=control('open',openLabel,'expand'),panel=document.createElement('dialog');
- const smallToggle=control('motion',pause,'pause'),bigToggle=control('motion',pause,'pause'),exit=control('exit',close,'exit');
+ const exit=control('exit',close,'exit');
  let t=0,angle=.2,paused=reduced.matches,visible=false,held=false,raf=0,then=0;
  small.setAttribute('aria-hidden','true');small.width=small.height=360;draw(small,angle,0);
  opener.setAttribute('aria-haspopup','dialog');opener.prepend(small);
  panel.className='ice-window';panel.setAttribute('aria-label',note.getAttribute('aria-label'));
  const text=note.querySelector('.holiday-copy').cloneNode(true);
- const prompt=document.createElement('p');prompt.textContent=hint;
- big.tabIndex=0;big.setAttribute('role','group');big.setAttribute('aria-label',hint);
- panel.append(exit,bigToggle,big,text,prompt);note.append(opener,smallToggle);note.classList.add('winter-on');
+ big.tabIndex=0;big.setAttribute('role','button');big.setAttribute('aria-label',description);
+ panel.append(exit,big,text);note.append(opener);note.classList.add('winter-on');
  const paint=()=>draw(panel.open?big:small,angle,t);
  const active=()=>note.isConnected&&!document.hidden&&(visible||panel.open)&&!held&&!paused;
  function step(now){
@@ -230,13 +229,8 @@ export function decorate(note,lang){
  }
  function setPaused(stop){
   paused=stop;
-  for(const button of [smallToggle,bigToggle]){
-   button.setAttribute('aria-label',paused?play:pause);button.title=paused?play:pause;
-   button.innerHTML=svg(paused?'play':'pause');
-  }
-  sync();
+  big.setAttribute('aria-pressed',String(!paused));sync();
  }
- for(const button of [smallToggle,bigToggle])button.onclick=()=>setPaused(!paused);
  function resize(){
   const target=panel.open?big:small;
   const pixels=Math.min(1110,Math.ceil(target.clientWidth*Math.min(2.5,devicePixelRatio||1)));
@@ -246,6 +240,7 @@ export function decorate(note,lang){
  const seen=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});seen.observe(opener);
  function motionChange(){setPaused(reduced.matches)}
  reduced.addEventListener('change',motionChange);document.addEventListener('visibilitychange',sync);
+ opener.onkeydown=e=>{if(e.key===' '){e.preventDefault();setPaused(!paused)}};
  opener.onclick=()=>{
   document.body.append(panel);panel.showModal();document.documentElement.classList.add('ice-lock');
   resize();paint();sync();big.focus({preventScroll:true});
@@ -256,9 +251,13 @@ export function decorate(note,lang){
   document.documentElement.classList.remove('ice-lock');panel.remove();held=false;
   if(note.isConnected){opener.focus({preventScroll:true});paint();sync()}
  };
- drag(big,()=>{held=true;sync()},dx=>{angle+=dx*tau/big.clientWidth;paint()},()=>{held=false;sync()});
+ drag(big,()=>{held=true;sync()},dx=>{angle+=dx*tau/big.clientWidth;paint()},(moved,event)=>{
+  held=false;
+  if(!moved&&event.type==='pointerup')setPaused(!paused);
+  else sync();
+ });
  big.onkeydown=e=>{
-  if(e.key===' '){e.preventDefault();setPaused(!paused)}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();setPaused(!paused)}
   if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
    e.preventDefault();angle+=(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)*PI/9;paint();
   }
