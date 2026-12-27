@@ -40,8 +40,8 @@ if(!basic){
  $('.hero-cta').append(rfq);
  $('.hero-cta').insertAdjacentHTML('beforeend','<a class="explore-model depth-only" href="#piston">'+icons.cube+loc('بررسی سه‌بعدی پیستون','Explore 3D piston')+'</a>');
  const stage=mountStage(hero,lang,base);
- import('./truck.mjs').then(({install})=>install(stage,lang)).catch(()=>{/* The original linked photograph is the fallback. */});
- $$('.af-bod-sector').forEach(tilt);
+ import('./truck.mjs?v=4').then(({install})=>install(stage,lang)).catch(()=>{/* The original linked photograph is the fallback. */});
+
  const product=$('#home-categories');
  product.insertAdjacentHTML('afterend',
  '<section id="piston" class="depth-only specimen" aria-labelledby="sample-title"><div class="container part-container">'+
@@ -62,6 +62,8 @@ if(!basic){
   '<h2>'+$('#home-markets-title').textContent+'</h2><div class="trade-select" role="group" aria-label="'+loc('انتخاب بازار','Select market')+'"></div>'+
   '<p id="trade-info" aria-live="polite"></p><div class="gcta"><a id="open-market" href="'+base+'markets/">'+loc('اطلاعات بازار','Market details')+'</a><a href="'+base+'how-we-work/">'+loc('نحوهٔ همکاری','How we work')+'</a></div></div>'+
   '<div class="globe-view"><canvas class="map" role="group" tabindex="0" aria-label="'+loc('کرهٔ زمین، برای چرخاندن بکشید یا از کلیدهای جهت استفاده کنید','Globe, drag to rotate or use the arrow keys')+'"></canvas><button class="map-reset" aria-label="'+loc('بازنشانی نقشه','Reset globe')+'">'+icons.reset+'</button><span class="map-note">'+loc('مسیرها شماتیک‌اند','Illustrative routes')+'</span></div></div></section>');
+ const gallery=$('.af-bod-about .af-gallery');
+ if(gallery){gallery.classList.add('gallery-depth');tilt(gallery)}
  const lazy=(el,fn,immediate=false)=>{
   let loaded=false;
   const load=()=>{if(loaded)return; loaded=true;ob.disconnect();fn()};
@@ -72,13 +74,19 @@ if(!basic){
  };
  const go=lazy($('#piston'),()=>import('./model.mjs').then(m=>m.mount($('.model-bay'),lang)).catch(()=>$('.model-bay').classList.add('photo-mode')));
  $$('a[href="#piston"]').forEach(a=>a.addEventListener('click',go));
- lazy($('#trade-map'),()=>import('./globe.mjs').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
+ lazy($('#trade-map'),()=>import('./globe.mjs?v=4').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
 } else {
  $$('.af-view').forEach((a,i)=>{if(i<2&&$('.af-machine',a))layerImage(a,$('.af-machine',a),i===0?1:0)});
  const truck=$$('.af-view').find(v=>v.querySelector('.af-machine')?.src.includes('/afra-cat.'));
- if(truck)import('./truck.mjs').then(({install})=>install(truck,lang,true)).catch(()=>{});
- $$('.intl-grid a,.intl-grid article').forEach(tilt);
+ if(truck)import('./truck.mjs?v=4').then(({install})=>install(truck,lang,true)).catch(()=>{});
+ const markets=$('#markets');
+ if(markets){
+  const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();
+   import('./globe.mjs?v=4').then(m=>m.regional(markets,lang)).catch(()=>{});
+  },{rootMargin:'260px'});observer.observe(markets);
+ }
+
 }
 }
 if(basic || document.body.dataset.ready==='true')enhance();

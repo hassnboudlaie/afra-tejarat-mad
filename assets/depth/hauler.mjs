@@ -9,7 +9,7 @@ const frame=0x292d30, shadow=0x13181b, rail=0x262c30, black=0x141719, rubber=0x2
 const steel=0x737b80, polished=0xb3bab8, chrome=0xd6e0e1, glass=0x29506a, light=0xfff4cd, amber=0xff7213;
 const tire=1,metal=2,windowpane=3,lamp=4,paint=5,mesh=6;
 
-export function hauler(lite=false){
+export function kit(lite=false){
  const coords=[],faces=[],normals=[],materials=[];
  const v=p=>{coords.push(...p);return coords.length/3-1};
  function triangle(a,b,c,color,finish=0){
@@ -59,6 +59,40 @@ export function hauler(lite=false){
  function pipe(points,r=.032,col=rail,f=metal){
   for(let i=1;i<points.length;i++)round(points[i-1],points[i],r,col,f,7);
  }
+ // Group transforms use original vertices at each step. Child groups precede their parents.
+ const parts=[];
+ function joint(){
+  const p=coords.length,f=faces.length;
+  return transform=>parts.push({p,f,end:coords.length,last:faces.length,transform});
+ }
+ function pack(options={}){
+  const pos=new Float32Array(coords);
+  for(let f=0;f<faces.length;f+=3){
+   const point=i=>coords.slice(i*3,i*3+3),a=point(faces[f]);
+   normals.push(...unit(cross(sub(point(faces[f+1]),a),sub(point(faces[f+2]),a))));
+  }
+  const ns=new Float32Array(normals),shape={positions:pos,faces:new Uint32Array(faces),normals:ns,materials:new Uint32Array(materials),...options};
+  if(parts.length){
+   const base=pos.slice(),initial=ns.slice();
+   shape.animate=time=>{
+    pos.set(base);ns.set(initial);
+    for(const {p,f,end,last,transform} of parts){
+     const [a=0,x=0,y=0,dx=0,dy=0]=transform(time),c=cos(a),s=sin(a);
+     for(let i=p;i<end;i+=3){
+      const u=pos[i]-x,v=pos[i+1]-y;
+      pos[i]=x+dx+u*c-v*s;pos[i+1]=y+dy+u*s+v*c;
+     }
+     if(a)for(let i=f;i<last;i+=3){const u=ns[i],v=ns[i+1];ns[i]=u*c-v*s;ns[i+1]=u*s+v*c}
+    }
+   };
+  }
+  return shape;
+ }
+ return {v,quad,prism,slab,box,round,zc,xc,yc,bar,pipe,joint,pack};
+}
+
+export function hauler(lite=false){
+ const {v,quad,prism,slab,box,round,zc,xc,yc,bar,pipe,pack}=kit(lite);
  function ribbedWheel(cx,cz,side,outer,back){
   const y=1.985,half=back?.645:.705;
   const N=lite?28:52;
@@ -299,10 +333,5 @@ export function hauler(lite=false){
   bar([2.218,7.146,z],[6.792,7.14,z],.147,.152,ochre,paint);
   box(7.025,7.389,z,.021,.325,.043,ochre);
  }
- // The renderer uses the same indexed triangles in both GPU and software modes.
- for(let f=0;f<faces.length;f+=3){
-  const point=i=>coords.slice(i*3,i*3+3),a=point(faces[f]);
-  normals.push(...unit(cross(sub(point(faces[f+1]),a),sub(point(faces[f+2]),a))));
- }
- return {positions:new Float32Array(coords),faces:new Uint32Array(faces),normals:new Float32Array(normals),materials:new Uint32Array(materials)};
+ return pack({fit:[14.2,9.3],pitch:.171,yaw:.84});
 }

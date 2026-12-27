@@ -1,6 +1,6 @@
 // Rotating camera, one original mesh. High resolution directional shadow baked once per context.
 const {sin,cos,min,max,abs}=Math;
-export function camera(w,h,angle,elevation,positions,magnification=1){
+export function camera(w,h,angle,elevation,positions,magnification=1,fit=[14.2,9.3]){
  const c=cos(angle),s=sin(angle),u=cos(elevation),v=sin(elevation);
  let l=20,r=-20,b=20,t=-20;
  for(let i=0;i<positions.length;i+=3){
@@ -8,7 +8,7 @@ export function camera(w,h,angle,elevation,positions,magnification=1){
   const d=x*s+z*c,zoom=1/(1-(d*u+y*v)/39),X=(x*c-z*s)*zoom,Y=(y*u-d*v)*zoom;
   l=min(l,X);r=max(r,X);b=min(b,Y);t=max(t,Y);
  }
- const scale=magnification*min(w/(max(r-l,14.2)+.7),h/(max(t-b,9.3)+.58));
+ const scale=magnification*min(w/(max(r-l,fit[0])+.7),h/(max(t-b,fit[1])+.58));
  const ox=w/2-(l+r)*.5*scale,oy=h/2+(t+b)*.5*scale;
  const project=(x,y,z)=>{
   y-=3.9;const d=x*s+z*c,D=d*u+y*v,k=scale/(1-D/39);
@@ -17,7 +17,7 @@ export function camera(w,h,angle,elevation,positions,magnification=1){
  return {w,h,c,s,u,v,scale,ox,oy,project};
 }
 // Contact patches are projected onto the ground plane, independently of the vehicle.
-export function ground(ctx,view){
+export function ground(ctx,view,foot){
  const {w,h,project}=view;
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);
  function shadow(x,z,rx,rz,a){
@@ -26,6 +26,12 @@ export function ground(ctx,view){
   const g=ctx.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,'rgba(3,5,6,'+a+')');
   g.addColorStop(.59,'rgba(3,5,6,'+a*.71+')');g.addColorStop(1,'#03050600');
   ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);
+ }
+ if(foot){
+  const [offset,length,depth]=foot;
+  shadow(offset-.31,-.27,length*1.23,depth*1.32,.42);shadow(offset,0,length,depth,.69);
+  for(const a of [-1,1])shadow(offset,depth*.52*a,length*.81,depth*.403,.74);
+  return;
  }
  shadow(-.86,-.47,8.36,5.1,.69);shadow(-.18,0,6.98,4.24,.78);
  for(const sign of [-1,1])for(const x of [-3.76,3.65]){
@@ -97,7 +103,7 @@ void main(){
  float back=max(0.,dot(n,rim));
  vec3 refl=reflect(-eye,n);
  float sky=smoothstep(-.4,.73,n.y);
- vec3 base=albedo*(vec3(.55,.59,.65)+sky*.125+back*vec3(.33,.31,.30)+diff*vec3(.54,.46,.39)*sunlit);
+ vec3 base=albedo*(vec3(.585,.62,.65)+sky*.125+back*vec3(.33,.31,.30)+diff*vec3(.54,.46,.39)*sunlit);
  base*=mix(.78,1.,sunlit)*ao;
  if(paint>.5)base.g=min(.825,base.g);
  // Cool sky bounce, warm key, edge strip, glass reflections and finish variation.
@@ -107,10 +113,10 @@ void main(){
  float grain=rnd(floor(P*88.))-.5;
  float wear=rnd(floor(P*vec3(37.,5.,37.)))-.5;
  base+=broad+vec3(1.,.86,.65)*(strip+glint)+vec3(.68,.83,1.)*fresnel*(.063+sky*.11+steel*.32);
- base+=grain*(.038+rubber*.068)+wear*(.016+paint*.015);
+ base+=grain*(.019+rubber*.041)+wear*(.016+paint*.015);
  if(abs(kind-3.)<.1){
   float horizon=smoothstep(-.39,.31,refl.y);
-  base=mix(vec3(.036,.086,.128),vec3(.29,.50,.61),horizon);
+  base=mix(vec3(.034,.091,.119),vec3(.35,.62,.77),horizon);
   base+=.19*fresnel+.24*pow(max(0.,dot(refl,normalize(vec3(.72,.49,.5)))),15.);
   base+=.074*smoothstep(.22,.24,refl.y);base*=.74+.26*sunlit;
  }
@@ -145,7 +151,8 @@ export function hardware(gl,shape){
  'precision highp float;void main(){float v=gl_FragCoord.z*255.;gl_FragColor=vec4(floor(v)/255.,fract(v),0.,1.);}');
  const pg=program(vertex,fragment);
  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
- for(let j=0;j<3;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,j===2?4:3,gl.FLOAT,false,40,j*12)}
+ function bind(){gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(let j=0;j<3;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,j===2?4:3,gl.FLOAT,false,40,j*12)}}
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.DITHER);
  const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
  for(const pname of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,pname,gl.NEAREST);
@@ -157,16 +164,35 @@ export function hardware(gl,shape){
  gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,1024,1024);
  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rb);
  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Shadow buffer unavailable');
- gl.useProgram(pass);gl.viewport(0,0,1024,1024);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- gl.drawArrays(gl.TRIANGLES,0,faces.length);
- gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.deleteRenderbuffer(rb);gl.deleteFramebuffer(fbo);gl.deleteProgram(pass);
- gl.useProgram(pg);gl.clearColor(0,0,0,0);gl.uniform1i(gl.getUniformLocation(pg,'depthTex'),0);
+ function bake(){
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.useProgram(pass);gl.viewport(0,0,1024,1024);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.drawArrays(gl.TRIANGLES,0,faces.length);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ }
+ bind();bake();
+ gl.useProgram(pg);gl.uniform1i(gl.getUniformLocation(pg,'depthTex'),0);
+ let lastShadow=0;
  const rotation=gl.getUniformLocation(pg,'rot'),lens=gl.getUniformLocation(pg,'lens');
- return ({w,h,s,c,u,v,scale,ox,oy})=>{
+ const render=({w,h,s,c,u,v,scale,ox,oy})=>{
+  bind();
+  if(shape.animate){
+   for(let i=0;i<faces.length;i++){
+    const p=faces[i]*3,n=i-i%3,j=i*10;
+    for(let k=0;k<3;k++){data[j+k]=positions[p+k];data[j+3+k]=normals[n+k]}
+   }
+   gl.bufferSubData(gl.ARRAY_BUFFER,0,data);
+   const now=performance.now();if(now-lastShadow>95){bake();lastShadow=now}
+  }
+  gl.useProgram(pg);gl.clearColor(0,0,0,0);
   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniform4f(rotation,c,s,u,v);gl.uniform4f(lens,2*scale/w,2*scale/h,2*ox/w-1,1-2*oy/h);
   gl.drawArrays(gl.TRIANGLES,0,faces.length);
  };
+ render.release=()=>{
+  gl.deleteRenderbuffer(rb);gl.deleteFramebuffer(fbo);gl.deleteProgram(pass);
+  gl.deleteProgram(pg);gl.deleteBuffer(buffer);gl.deleteTexture(tex);
+ };
+ return render;
 }
 
 // Rasterize the same 3D surfaces on devices where a GPU context is unavailable.
@@ -218,14 +244,19 @@ export function software(ctx,shape){
    }
   }
  }
+ function bakeShadow(){
+ shadow.fill(-Infinity);
  for(let i=0;i<p.length;i+=3){
   const x=p[i],y=p[i+1]-3.9,z=p[i+2];
   xyz[i]=256+24*(.5547*x-.83205*z);xyz[i+1]=256+24*(-.6749*x+.5849*y-.45*z);
   xyz[i+2]=.4867*x+.8111*y+.32444*z;
  }
- const lights=xyz.slice();render(512,512,shadow);
+ lights.set(xyz);render(512,512,shadow);
+ }
+ const lights=new Float32Array(p.length);bakeShadow();let lastBake=0;
  return camera=>{
   const {w,h,c,s,u,v,ox,oy,scale}=camera;
+  if(shape.animate&&performance.now()-lastBake>148){bakeShadow();lastBake=performance.now()}
   if(!image||w!==image.width||h!==image.height){image=ctx.createImageData(w,h);zbuf=new Float32Array(w*h)}
   zbuf.fill(-Infinity);image.data.fill(0);
   for(let i=0;i<p.length;i+=3){

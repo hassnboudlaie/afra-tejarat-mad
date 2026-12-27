@@ -464,7 +464,7 @@ html body #afra-holiday-greeting.winter-on .ice-open svg{border:0;background:tra
 .ice-window[open]{gap:3px}
 
 /* Haul truck. Leave the existing search and secondary view outside the viewport. */
-.quarry.truck-ready .scene-0,.quarry.has-haul::after,
+.quarry.truck-ready .vista,.quarry.has-haul::after,
 .afra-intl .af-view.truck-ready>.planes{display:none!important}
 .quarry.has-haul .stage-control{z-index:6}
 html[data-view=depth] #site .af-lookup-hero:has(.af-lookup-results:not([hidden])) .quarry.has-haul .stage-control{top:auto;bottom:22px}
@@ -550,3 +550,110 @@ html.haul-lock,html.haul-lock body{overflow:hidden}
 .afra-intl .af-stage:has(.truck-ready) .af-play:focus-visible{z-index:5}
 .afra-intl .af-stage:has(.truck-ready) .af-view span{padding-inline-end:4%!important}
 .afra-intl .af-stage .af-view.truck-ready .haul-space{inset:11% 3% 16%}
+
+/* An independent stage per product. The linked photograph reserves its space and remains the fallback. */
+.factory-plate{position:relative;min-width:0;isolation:isolate;--paper:#edf0ef;--shadow:#b9c3c0}
+.af-sector-grid>.factory-plate{display:flex;flex-direction:column}
+.af-sector-grid>.factory-plate>a.af-bod-sector{height:100%;width:100%;min-width:0}
+html[data-view=depth] body #site .factory-plate>.af-bod-sector>img{display:block;aspect-ratio:1.75;object-fit:cover;flex-shrink:0;transform:none}
+html[data-view=depth] body #site .factory-plate>.af-bod-sector:hover{transform:none}
+#site #home-categories .factory-plate .af-bod-sector{background:white;color:#202625}
+#site #home-categories .factory-plate .af-sector-copy{border-color:#d4d8d2}
+#site #home-categories .factory-plate .af-sector-copy :is(h3,p){color:inherit}
+#site #home-categories .factory-plate:first-child .af-bod-sector{background:#202625;color:white}
+#site #home-categories .factory-plate:first-child .af-sector-copy,
+#site #home-categories .factory-plate:is(:hover,:focus-within) .af-sector-copy{border-color:var(--signal)!important}
+#site #home-categories .factory-plate .af-bod-sector:focus-visible{outline:3px solid #8e6600;outline-offset:3px}
+#site #home-categories .factory-plate .af-bod-sector:hover h3{text-decoration:underline;text-underline-offset:.25em}
+.factory-plate>.haul-scene{
+ height:var(--photo-height,100%);bottom:auto;isolation:isolate;
+ background:radial-gradient(ellipse at 42% 60%,#fff 0%,var(--paper) 50%,var(--shadow) 138%);
+}
+.factory-plate .haul-scene::before{
+ inset:0;opacity:.49;background:linear-gradient(177deg,transparent 58%,#ffffff72 60%,#9fb5b347 98%);
+ filter:none;mask-image:none;
+}
+.factory-plate .haul-scene::after{
+ inset:46% 6% 3%;opacity:.49;border-radius:50%;background:none;
+ border:1px solid #fff9;box-shadow:0 0 0 8px #fff3,inset 0 0 0 6px #fff3;
+ transform:rotate(-3deg) scaleY(.66);
+}
+.factory-plate .haul-space{inset:1% 3% 2%;height:auto;width:auto}
+.factory-plate .haul-space:focus-visible{outline:3px solid #1c6165}
+.factory-plate .haul-space>svg{
+ position:absolute;inset-block-start:13px;inset-inline-end:3px;
+ width:18px;height:18px;color:#303c3c;pointer-events:none;
+}
+.factory-plate .haul-space:hover>svg{color:#040908}
+.factory-plate .haul-scene[data-model=cargo],.haul-full[data-model=cargo]{
+ background:linear-gradient(#87afbd,#d7e3e3 42%,#eee5d7 53%,#618699 54%,#215067 76%,#163847);
+}
+.factory-plate .haul-scene[data-model=cargo]::before,.haul-full[data-model=cargo]::before{
+ background:radial-gradient(ellipse at 77% 52%,#fff6d6a8,transparent 33%);opacity:1;inset:0;filter:none;mask-image:none;
+}
+.factory-plate .haul-scene[data-model=cargo]::after,.haul-full[data-model=cargo]::after{
+ inset:54% 0 0;transform:none;box-shadow:none;border:0;border-radius:0;
+ background:linear-gradient(90deg,transparent 56%,#f2cd963f 76%,transparent 94%),
+ repeating-linear-gradient(178deg,#fff1 0 1px,transparent 2px 6px,#fff2 7px,transparent 8px 13px),
+ linear-gradient(0deg,#061e2cbd,transparent 62%);
+}
+.haul-full[data-model=cargo]::after{opacity:.9}
+.haul-full[data-model=cargo] .haul-close{color:#14282d}
+.haul-full .haul-parts{max-width:90vw;white-space:normal;text-align:center;line-height:1.5}
+.haul-parts svg{flex:none;color:#ffcc32}
+.afra-intl #products .intl-grid article .factory-plate,.afra-intl #products .factory-plate div{padding:0}
+.afra-intl #products .factory-plate img{display:block;height:auto;aspect-ratio:1.54}
+.afra-intl #products .factory-plate .haul-scene{height:100%}
+.afra-intl .trade-vessel{width:100%;overflow:hidden;margin-block:22px 10px}
+.afra-intl .trade-vessel{height:clamp(236px,31vw,385px)}
+.afra-intl .trade-vessel .haul-scene{inset:0;height:100%}
+.afra-intl .af-stage:has(.truck-ready) .af-view span{z-index:4}
+.afra-intl .af-stage .af-view.truck-ready .haul-space{inset:7% 1.5% 16.5%}
+.afra-intl .af-stage .af-view.truck-ready>.af-machine{visibility:hidden}
+.quarry.has-haul .stage-control{gap:clamp(14px,1.52vw,28px)}
+.quarry.has-haul .stage-control button{font-size:clamp(14px,1.15vw,17px)}
+.quarry.has-haul .haul-parts{left:min(38vw,674px)}
+[dir=ltr] .quarry.has-haul .haul-parts{right:min(38vw,674px);left:auto}
+.gallery-depth{transform:perspective(1200px) rotateY(var(--tilt-y,0deg)) rotateX(var(--tilt-x,0deg));transition:transform .35s ease,box-shadow .3s ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .gallery-depth:hover{box-shadow:0 13px 32px #18201d30}
+}
+@media(max-width:900px){
+ .quarry.has-haul .stage-control,[dir=ltr] .quarry.has-haul .stage-control{gap:clamp(12px,4vw,27px)}
+ .quarry.has-haul .stage-control button{font-size:clamp(13px,3.8vw,16px)}
+ .quarry.has-haul .haul-parts,[dir=ltr] .quarry.has-haul .haul-parts{
+  inset:auto auto 0 3vw;min-width:42px;min-height:44px;font-size:0;gap:0;padding:0;
+ }
+ [dir=ltr] .quarry.has-haul .haul-parts{left:auto;right:3vw}
+ .quarry.has-haul .haul-parts svg{width:21px;height:21px}
+}
+@media(max-width:368px){
+ .quarry.has-haul .stage-control,[dir=ltr] .quarry.has-haul .stage-control{gap:10px}
+ .quarry.has-haul .stage-control button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.gallery-depth{transform:none}}
+
+
+.afra-intl .regional-globe{background:#141c1c;color:white}
+.afra-intl .regional-globe>.intl-wrap{display:grid;grid-template-columns:1fr 1.17fr;gap:14px 36px;align-items:center}
+.afra-intl .regional-globe>.intl-wrap h2{color:#fff;align-self:end;margin:0}
+.afra-intl .regional-globe .globe-view{grid-column:2;grid-row:1/3}
+.afra-intl .regional-globe .trade-select{display:flex;flex-direction:column;margin:0;gap:5px;align-self:start}
+.afra-intl .regional-globe .trade-select button{font:600 16px/1.65 var(--af-depth-font);text-align:start;border:0;border-bottom:1px solid #536465;background:none;cursor:pointer}
+.afra-intl .regional-globe .trade-select button[aria-pressed=true]{border-color:#f5c621}
+.afra-intl .map-reset{background:transparent;cursor:pointer}
+.map{touch-action:pan-y pinch-zoom}
+@media(max-width:850px){
+ .afra-intl .regional-globe>.intl-wrap{display:flex;flex-direction:column;align-items:stretch}
+ .afra-intl .regional-globe>.intl-wrap h2{align-self:start}
+ .afra-intl .regional-globe .trade-select{align-self:stretch}
+}
+
+.factory-plate .haul-shadow{opacity:.63}
+.factory-plate .haul-scene[data-model=cargo] .haul-shadow{opacity:.76}
+.haul-full:is([data-model=rail],[data-model=piston],[data-model=gears],[data-model=valve],[data-model=drums],[data-model=bricks],[data-model=pipes]){background:radial-gradient(ellipse at 56% 48%,#606d70,#2b3539 52%,#101817)}
+.haul-full:is([data-model=rail],[data-model=piston],[data-model=gears],[data-model=valve],[data-model=drums],[data-model=bricks],[data-model=pipes])::before{display:none}
+.haul-full .haul-parts{overflow-wrap:anywhere;white-space:normal}
+.afra-intl .intl-grid a{padding:3px 0}
+.afra-intl .regional-globe .map-reset{display:grid;place-items:center}
+.afra-intl .trade-select button:focus-visible{outline:2px solid #ffdc61}
