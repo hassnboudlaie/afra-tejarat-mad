@@ -125,7 +125,7 @@ html[data-view=depth] #site main #home-categories-title,html[data-view=depth] #s
 [data-view=depth] #site .af-sector-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 [data-view=depth] #site .af-sector,[data-view=depth] .intl-grid a{position:relative;display:flex;flex-direction:column;transition:box-shadow .3s ease,transform .28s ease;background:#f3f5f2;color:#1c2423;overflow:hidden}
 html[data-view=depth] body #site .af-bod-sector>img{width:100%;height:auto;max-height:none;object-fit:cover;aspect-ratio:2.08;object-position:center 45%;transition:transform .65s ease}
-html[data-view=depth] #site .af-bod-sector .af-sector-copy{padding:18px 22px 24px;border-top-width:3px;flex:auto;width:100%;display:flex;align-items:start;gap:4px;flex-direction:column}
+html[data-view=depth] #site .af-bod-sector .af-sector-copy{padding:18px 22px 24px;border-top-width:3px;flex:auto;width:100%;display:flex;align-items:stretch;gap:4px;flex-direction:column}
 [data-view=depth] #site .af-sector-copy h3,[data-view=depth] #site .af-sector-copy p{margin:0;color:inherit}
 [data-view=depth] #site .af-bod-sector .af-sector-copy p{font-size:15px}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
