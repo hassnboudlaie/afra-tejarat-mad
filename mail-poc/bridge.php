@@ -114,12 +114,12 @@ if(in_array($op,['outreach_check','outreach_send','outreach_receipt'],true)){
    if(!$uid){$matches++;continue;}
    if($item&&str_contains((string)($item->in_reply_to??''),$parent)){
     $preview=afraPreview($m,$u);
-    if($preview===''||$item->udate>=strtotime('2026-12-28T00:00:00Z')||preg_match('/visit|invitation|inspect the orchards/i',$preview))$matches++;
+    if($preview===''||$item->udate>=strtotime('2026-12-28T00:00:00Z')||preg_match('/visit (?:our |the )?(?:orchards|farms|Iran)|host .{0,55}in Iran|invitation to Iran|inspect the orchards/i',$preview))$matches++;
     else $earlier++;
    }
   }
  }
- if($matches)reply(['ok'=>true,'state'=>'prior_contact']);
+ if($matches)reply(['ok'=>true,'state'=>'prior_contact','empty'=>empty($preview),'recent'=>(($item->udate??0)>=strtotime('2026-12-28T00:00:00Z'))]);
  if($op==='outreach_check')reply(['ok'=>true,'state'=>'ready','older_non_invitation'=>$earlier,'thread'=>(bool)$uid,'sent_folder'=>(bool)$sent]);
  $id='<'.bin2hex(random_bytes(16)).'@aframad.com>';
  $sub='Subject: ';preg_match_all('/.{1,14}/us',$subject,$parts);

@@ -24,7 +24,7 @@ jobs:
           ctx=ssl.create_default_context()
           data=pathlib.Path('mail-poc/bridge.php').read_bytes()
           name='afra-mail-bridge-poc-20261227.php'
-          with ftplib.FTP_TLS(context=ctx,timeout=30) as ftp:
+          with ftplib.FTP_TLS(context=ctx,timeout=50) as ftp:
               ftp.connect(os.environ['FTP_SERVER'],21); ftp.auth()
               ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD']); ftp.prot_p()
               names=[n.rstrip('/').split('/')[-1] for n in ftp.nlst()]
@@ -35,7 +35,7 @@ jobs:
                   if previous!=data:
                       import hashlib
                       blob=hashlib.sha1(b'blob '+str(len(previous)).encode()+b'\x00'+previous).hexdigest()
-                      if blob!='e5c07881863c1677d303ae0ab091ddb30419a959': raise RuntimeError('Unexpected endpoint revision; stop without changes')
+                      if blob not in ('e5c07881863c1677d303ae0ab091ddb30419a959','ddc16b5efdf5556d33ca44d16f2d08cb6a1a862a'): raise RuntimeError('Unexpected endpoint revision; stop without changes')
               else:
                   raise RuntimeError('Expected existing endpoint not found')
               if previous!=data:
