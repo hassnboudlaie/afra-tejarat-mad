@@ -65,6 +65,64 @@ if($op==='connect'){
  saveState($p,['host'=>$h,'cipher'=>$cipher]);reply(['ok'=>true,'configured'=>true,'mailbox'=>MAILBOX,'host'=>$h,'imap_authenticated'=>true]);
 }
 if($op==='get'){configured($s);reply(['ok'=>true,'cipher'=>$s['cipher']]);}
+
+if(in_array($op,['outreach_check','outreach_send','outreach_receipt'],true)){
+ $rawLetter=$d['letter']??'';
+ if(!is_string($rawLetter)||!in_array($digest=hash('sha256',$rawLetter),["590cbf4e434359ff82d5fa37dea1e00d692c8fd83bc47655c3a14e7943d78d7d","a1597f972451ffc330abef2a8a8174d74349905753b6dfe7b8f7f9e0ab703554","fefc334af227dbf062396e3e90542c310ad4f68a9ab2ed6785a36e94dfcdff1b","91ecb84e8682bce37beff5e936350fbb0109faf4a4c5fab7a1176de9dc4e9ab4","f24041ebef285538d03ffa22af12bec40fd07342ec09e51a1ab148fbc19904b4","f3e4074798ab8020ef14c3c0a6b93de7929d8cbf122833b8f46cddebd1148511"],true))fail('Unapproved letter',403);
+ $path=$dir.'/out-'.$digest.'.json';
+ if(is_file($path)){
+  $prior=json_decode(file_get_contents($path),true);
+  if(!is_array($prior))fail('Review required',409);
+  reply(['ok'=>true,'prior'=>true]+$prior);
+ }
+ if($op==='outreach_receipt')reply(['ok'=>true,'state'=>'absent']);
+ if(time()>strtotime('2026-12-30T00:00:00Z'))fail('Expired',403);
+ $v=json_decode($rawLetter,true);$to=$v['to'];$uid=$v['uid'];
+ if(!filter_var($to,FILTER_VALIDATE_EMAIL)||preg_match('/[\r\n]/',$to.$v['subject']))fail('Invalid headers');
+ $h=configured($s);$pass=pw($d);$m=openInbox($h,$pass);if(!$m)fail('Inbox unavailable',502);
+ $extra='';$subject=$v['subject'];
+ if($uid){
+  $o=imap_fetch_overview($m,(string)$uid,FT_UID)[0]??null;
+  if(!$o||!str_contains(strtolower($o->from),strtolower($to)))fail('Unexpected sender',409);
+  $parent=trim($o->message_id??'');
+  if(!preg_match('/^<[^<>\s]+>$/D',$parent))fail('Missing thread reference',409);
+  $extra="In-Reply-To: $parent\r\nReferences: $parent\r\n";
+  $subject='Re: '.preg_replace('/^Re:\s*/i','',afraHeader($o->subject));
+ }
+ $base='{'.$h.':993/imap/ssl/validate-cert}';
+ $folders=imap_list($m,$base,'*')?:[];$sent=null;
+ foreach($folders as $box)if(preg_match('/(?:^|[.\/}])Sent(?: Items| Messages)?$/i',$box)){$sent=$box;break;}
+ $matches=0;
+ if($sent){
+  if(!@imap_reopen($m,$sent,OP_READONLY,1))fail('Cannot inspect sent folder',502);
+  $hits=@imap_search($m,'TO "'.$to.'"',SE_UID)?:[];
+  foreach($hits as $u){
+   $item=imap_fetch_overview($m,(string)$u,FT_UID)[0]??null;
+   if(!$uid||($item&&str_contains((string)($item->in_reply_to??''),$parent)))$matches++;
+  }
+ }
+ if($matches)reply(['ok'=>true,'state'=>'prior_contact']);
+ if($op==='outreach_check')reply(['ok'=>true,'state'=>'ready','thread'=>(bool)$uid,'sent_folder'=>(bool)$sent]);
+ $id='<'.bin2hex(random_bytes(16)).'@aframad.com>';
+ $sub='Subject: ';preg_match_all('/.{1,14}/us',$subject,$parts);
+ $sub.=implode("\r\n ",array_map(fn($x)=>'=?UTF-8?B?'.base64_encode($x).'?=',$parts[0]));
+ $body="From: Dr Hasan Boudlaie <".MAILBOX.">\r\nTo: $to\r\n".$sub."\r\n".$extra."Date: ".gmdate('D, d M Y H:i:s')." +0000\r\nMessage-ID: $id\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n".chunk_split(base64_encode(str_replace("\n","\r\n",$v['body'])));
+ $receipt=['id'=>$id,'state'=>'pending','at'=>gmdate('c')];saveState($path,$receipt);
+ $in=fopen('php://temp','r+');fwrite($in,$body);rewind($in);
+ $ch=curl_init('smtps://'.$h.':465');
+ curl_setopt_array($ch,[CURLOPT_USERNAME=>MAILBOX,CURLOPT_PASSWORD=>$pass,CURLOPT_MAIL_FROM=>MAILBOX,CURLOPT_MAIL_RCPT=>[$to],CURLOPT_UPLOAD=>true,CURLOPT_INFILE=>$in,CURLOPT_INFILESIZE=>strlen($body),CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_CONNECTTIMEOUT=>8,CURLOPT_TIMEOUT=>20,CURLOPT_RETURNTRANSFER=>true,CURLOPT_VERBOSE=>false]);
+ $ok=curl_exec($ch)!==false; $smtp=(int)curl_getinfo($ch,CURLINFO_RESPONSE_CODE);curl_close($ch);fclose($in);
+
+ $receipt['smtp']=$smtp;
+ $receipt['state']=($ok&&$smtp>=200&&$smtp<300)?'accepted':'review';
+ saveState($path,$receipt);
+ if($receipt['state']==='accepted'&&$sent){
+  $receipt['filed']=@imap_append($m,$sent,$body,'\\Seen');
+  saveState($path,$receipt);
+ }
+ reply(['ok'=>true]+$receipt);
+}
+
 if($op==='send'){
  $h=configured($s);$pass=pw($d);$id='AFRA-POC-'.bin2hex(random_bytes(8));
  $body="From: ".MAILBOX."\r\nTo: ".MAILBOX."\r\nSubject: ".$id."\r\nDate: ".gmdate('D, d M Y H:i:s')." +0000\r\nMessage-ID: <".$id."@aframad.com>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nAfra Mail connection test. No action required.\r\n";
