@@ -1,4 +1,4 @@
-import {mountStage,layerImage,tilt,icons} from './stage.mjs';
+import {tilt,icons} from './stage.mjs';
 const root = document.documentElement, locale=root.lang.split('-')[0];
 const lang=locale==='fa'?'fa':locale;
 const basic=!['en','fa'].includes(lang), fa=lang==='fa';
@@ -6,6 +6,44 @@ const loc=(a,b)=>fa?a:b;
 const $=(s,node=document)=>node.querySelector(s);
 const $$=(s,node=document)=>[...node.querySelectorAll(s)];
 const base='./',media=new URL('../',import.meta.url).href;
+
+// Public Cat exterior viewers, hosted by the manufacturer. Keep each spin set intact.
+function equipment(parent,regional=false){
+ const sources=["https://s7d2.scene7.com/s7viewers/html5/SpinViewer.html?serverUrl=https://s7d2.scene7.com/is/image/&config=Caterpillar/Catdotcom%20Spin%20Sets&contentRoot=https://s7d2.scene7.com/skins/&asset=Caterpillar/777%2005B%20%2D%20Exterior","https://s7d2.scene7.com/s7viewers/html5/SpinViewer.html?serverUrl=https://s7d2.scene7.com/is/image/&config=Caterpillar/CC%2DSS&contenturl=https://s7d2.scene7.com/skins/&asset=Caterpillar/320NA%20Exterior%20Spin%20Set","https://s7d2.scene7.com/s7viewers/html5/SpinViewer.html?serverUrl=https://s7d2.scene7.com/is/image/&config=Caterpillar/Catdotcom%20Spin%20Sets&contentRoot=https://s7d2.scene7.com/skins/&asset=Caterpillar/MD6250%20Config%201%20Exterior"];
+ const labels={
+  fa:['دامپتراک','بیل مکانیکی','حفاری','نمای کامل','قطعات کاترپیلار'],
+  en:['Haul truck','Excavator','Drill','Full view','Cat parts'],
+  ar:['شاحنة','حفارة','مثقاب','عرض كامل','قطع كاتربيلر'],
+  tr:['Kamyon','Ekskavatör','Sondaj','Tam görünüm','Cat parçaları'],
+  zh:['矿用卡车','挖掘机','钻机','完整视图','卡特彼勒配件']
+ }[lang];
+ const models=['777','320','MD6250'];
+ const panel=document.createElement('section');
+ panel.className='af-spin '+(regional?'regional-spin':'quarry depth-only');
+ panel.setAttribute('aria-label','Caterpillar 360°');
+ panel.innerHTML='<div class="spin-body"><div class="spin-window"></div><div class="spin-nav"></div><div class="spin-source"><a target="_blank" rel="noopener noreferrer"></a><a></a></div></div>';
+ const pane=$('.spin-window',panel),nav=$('.spin-nav',panel);
+ const [source,parts]=$('.spin-source a',panel);
+ parts.href=(regional?'../en/':'./')+'products/caterpillar/';parts.textContent=labels[4];
+ function show(i){
+  if(nav.children[i].getAttribute('aria-pressed')==='true')return;
+  Array.from(nav.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+  source.href=sources[i];source.textContent='Cat '+models[i]+' · 360° ↗';
+  source.setAttribute('aria-label',labels[3]+' Cat '+models[i]+' 360°');
+  const viewer=document.createElement('iframe');
+  viewer.src=sources[i];viewer.title='Cat '+models[i]+' · '+labels[i]+' 360°';
+  viewer.allowFullscreen=true;viewer.referrerPolicy='no-referrer';
+  viewer.loading=regional?'lazy':'eager';
+  pane.replaceChildren(viewer);
+ }
+ models.forEach((name,i)=>{
+  const button=document.createElement('button');button.type='button';
+  button.textContent=labels[i];button.onclick=()=>show(i);nav.append(button);
+ });
+ if(regional)parent.after(panel);else parent.prepend(panel);
+ show(0);
+}
+
 function enhance(){
  const bar=$('.afra-languages');
  if(!bar || !('IntersectionObserver' in window) || !('ResizeObserver' in window))return;
@@ -39,8 +77,7 @@ if(!basic){
  rfq.insertAdjacentHTML('beforebegin','<div class="hero-cta"></div>');
  $('.hero-cta').append(rfq);
  $('.hero-cta').insertAdjacentHTML('beforeend','<a class="explore-model depth-only" href="#piston">'+icons.cube+loc('بررسی سه‌بعدی پیستون','Explore 3D piston')+'</a>');
- const stage=mountStage(hero,lang,base);
- import('./truck.mjs?v=5').then(({install})=>install(stage,lang)).catch(()=>{/* The original linked photograph is the fallback. */});
+ equipment(hero);
 
  const product=$('#home-categories');
  product.insertAdjacentHTML('afterend',
@@ -77,9 +114,8 @@ if(!basic){
  lazy($('#trade-map'),()=>import('./globe.mjs?v=4').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
 } else {
- $$('.af-view').forEach((a,i)=>{if(i<2&&$('.af-machine',a))layerImage(a,$('.af-machine',a),i===0?1:0)});
- const truck=$$('.af-view').find(v=>v.querySelector('.af-machine')?.src.includes('/afra-cat.'));
- if(truck)import('./truck.mjs?v=5').then(({install})=>install(truck,lang,true)).catch(()=>{});
+ const intro=$('.intl-hero');
+ if(intro)equipment(intro,true);
  const markets=$('#markets');
  if(markets){
   const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();
