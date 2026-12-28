@@ -23,3 +23,11 @@ The model helps a buyer recognize a family of equipment. It illustrates the prod
 2. Check 320, 390, 768 and 1366 px layouts, both writing directions and each of FA, EN, AR, TR and ZH. Check card contrast, category destinations, market links, the mobile menu and access to the RFQ form.
 3. Switch machines and compare successive frames. Check tap, drag, scroll, zoom, focus return and Escape. Check reduced motion and a browser without WebGL. Confirm static product links still work with scripts disabled.
 4. Verify the production release and open each live homepage. Check that the stylesheet, entry module and nested modules load together. Repeat a model change, a product dialog and a market selection on the live site.
+
+## Surface and photo reference
+
+The catalog shows the site's original images on inactive cards. The card nearest the middle of the screen, the focused card or the open dialog takes priority. A separate static product link remains under each image. Retain the supplied media when editing a card.
+
+The same mesh and UV layout are used by both renderers in the interactive view. The optional greyscale WebP maps store surface variation and diffuse visibility sampled from 52 directions. Direct shadows, highlights and glass reflections respond at runtime. The maps load locally when the model becomes active. In their absence the direct lighting still works.
+
+Run `node scripts/bake-home-light.mjs truck` to rebuild one map after changing geometry or UVs. Run it without arguments for the complete set. The offline tool needs FFmpeg with libwebp. Update the version for each changed resource and run the model checks before publishing. The additional simplified geometry is covered by the tests for compatibility.

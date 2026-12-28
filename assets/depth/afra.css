@@ -657,3 +657,29 @@ html[data-view=depth] body #site .factory-plate>.af-bod-sector:hover{transform:n
 .afra-intl .intl-grid a{padding:3px 0}
 .afra-intl .regional-globe .map-reset{display:grid;place-items:center}
 .afra-intl .trade-select button:focus-visible{outline:2px solid #ffdc61}
+
+/* Preserve the catalog photography until its interactive subject is in focus. */
+.factory-plate .haul-scene.photographic{transition:opacity .42s ease;opacity:0}
+.factory-plate .haul-scene.photographic.inspecting{opacity:1}
+.factory-plate .haul-scene:not([data-model=cargo])::after{display:none}
+.factory-plate .haul-scene:not([data-model=cargo]){
+ background:linear-gradient(to bottom,#ced2d1 0%,#e6e9e9 34%,#f3f4f2 63%,#cbd0cc 100%);
+}
+.factory-plate .haul-scene:not([data-model=cargo])::before{
+ inset:0;background:radial-gradient(ellipse at 42% 34%,#fff7,transparent 71%);opacity:.68;
+}
+.factory-plate .haul-shadow{opacity:.94}
+.haul-scene:not(.photographic) .haul-vehicle{filter:drop-shadow(0 1px 1px #0e141824)}
+.factory-plate .haul-space{inset:0 1% 1%}
+.factory-plate .haul-space>svg{inset-inline-end:9px}
+@media (prefers-reduced-motion:reduce){
+ .factory-plate .haul-scene.photographic{transition:none}
+}
+
+.factory-plate:has(.haul-space:focus-visible){outline:3px solid #995900;outline-offset:3px}
+.factory-plate:has(.photographic)::before{
+ content:"";display:block;width:25px;height:25px;border:1px solid #fff9;border-radius:50%;
+ position:absolute;inset-block-start:10px;inset-inline-end:10px;pointer-events:none;
+ z-index:4;background:#152222bb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10'/%3E%3C/svg%3E") center/16px 16px no-repeat;
+}
+.factory-plate:has(.inspecting)::before{display:none}

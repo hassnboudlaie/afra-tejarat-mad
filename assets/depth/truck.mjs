@@ -1,6 +1,7 @@
-import {hauler} from './hauler.mjs?v=4';
-import {equipment} from './equipment.mjs?v=4';
-import {camera,ground,hardware,software} from './turntable.mjs?v=4';
+import {mapping} from './finish.mjs?v=5';
+import {hauler} from './hauler.mjs?v=5';
+import {equipment} from './equipment.mjs?v=5';
+import {camera,ground,hardware,software} from './turntable.mjs?v=5';
 
 const text={
  fa:['دامپتراک','دستگاه حفاری','بیل مکانیکی','قطعات کاترپیلار','قطعات اپیراک','قطعات کوماتسو','بستن','سه‌بعدی'],
@@ -38,10 +39,36 @@ function renderer(id){
   const first=pool.keys().next().value;
   pool.get(first).draw.release?.();pool.delete(first);
  }
- const mesh=id==='truck'?hauler(!gl):equipment(id,!gl);
+ const mesh=id==='truck'?hauler():equipment(id);
+ const finish=mesh.finish=mapping(mesh,id);
  const surface=gl?offscreen:el('canvas','');
  const draw=gl?hardware(gl,mesh):software(surface.getContext('2d'),mesh);
- const entry={mesh,draw,surface};pool.set(id,entry);return entry;
+ const entry={mesh,draw,surface};pool.set(id,entry);
+ // One greyscale light map per product. Keep the photograph if an asset cannot load.
+ const image=new Image();image.decoding='async';
+ const repaint=()=>{
+  if(pool.get(id)!==entry)return;
+  finish.done=true;
+  for(const item of state)if(item.id===id&&item.visible())item.repaint();
+ };
+ image.onerror=repaint;
+ image.onload=()=>{
+  if(pool.get(id)!==entry)return;
+  try{
+   if(image.naturalWidth!==finish.w||image.naturalHeight!==finish.h)return;
+   if(gl)finish.image=image;
+   else{
+    const preview=el('canvas','');preview.width=finish.w;preview.height=finish.h;
+    const c=preview.getContext('2d');c.drawImage(image,0,0);
+    const bytes=c.getImageData(0,0,finish.w,finish.h).data;
+    const pixels=new Uint8Array(finish.w*finish.h);
+    for(let i=0;i<pixels.length;i++)pixels[i]=bytes[4*i];
+    finish.pixels=pixels;
+   }
+  }catch{/* The underlying mesh still has direct lighting. */}finally{repaint()}
+ };
+ image.src=new URL('./light/'+id+'.webp?v=5',import.meta.url).href;
+ return entry;
 }
 function choose(){
  pending=0;
@@ -56,7 +83,7 @@ function choose(){
  if(modal)next=modal;
  if(document.hidden||document.querySelector('.ice-window[open]'))next=null;
  if(current!==next){
-  const prev=current;current=next;prev?.rest();current?.wake();
+  const prev=current;current=next;prev?.rest();current?.activate();
  }
 }
 function select(){if(!pending)pending=requestAnimationFrame(choose)}
@@ -100,14 +127,25 @@ function mount(host,lang,id,mode,caption,url,title,source=host){
  let paused=reduce.matches,dragging=null,raf=0,previous=0,vx=0,until=0,time=0;
  let angle,tilt,initial,pitch,zoom=1,dirty=true;
  let width=0,height=0,pinch=null,ready=false;
- const item={wake,resize,element:holder,visible:()=>visible&&selected,
-  rest(){vx=0}};
+ const isPhotoTile=tile&&!!host.querySelector('img');
+ if(isPhotoTile)shell.classList.add('photographic');
+ const item={id,wake,resize,element:holder,visible:()=>visible&&selected,
+  repaint(){dirty=true;wake()},
+  activate(){dirty=true;wake()},
+  rest(){vx=0;if(isPhotoTile)shell.classList.remove('inspecting')}};
+
  function paint(){
   if(!width||!height)return;
+  if(isPhotoTile&&current!==item&&!panel.open&&!dragging){
+   shell.style.visibility='';dirty=false;return;
+  }
   const {mesh,draw,surface}=renderer(id);
   if(initial===undefined){
    initial=lang==='en'&&!tile?Math.PI-mesh.yaw:mesh.yaw;
    pitch=mesh.pitch+(tile?.054:0);angle=initial;tilt=pitch;
+  }
+  if(isPhotoTile&&!panel.open&&!dragging&&!mesh.finish.done){
+   shell.style.visibility='';dirty=false;return;
   }
   if(surface.width!==width)surface.width=width;
   if(surface.height!==height)surface.height=height;
@@ -116,10 +154,11 @@ function mount(host,lang,id,mode,caption,url,title,source=host){
   ground(shadow,cam,mesh.foot);draw(cam);
   ctx.clearRect(0,0,width,height);ctx.drawImage(surface,0,0);
   dirty=false;
+  if(isPhotoTile)shell.classList.toggle('inspecting',current===item&&!panel.open);
+  if(mesh.finish.image||mesh.finish.pixels)shell.dataset.finish='ready';
   if(!ready){
    ready=true;shell.style.visibility='';host.classList.add('truck-ready');
    if(hero)host.classList.add('has-haul');
-   if(tile)host.querySelector('img')?.setAttribute('aria-hidden','true');
   }
  }
  function render(){
@@ -135,6 +174,7 @@ function mount(host,lang,id,mode,caption,url,title,source=host){
  function resize(){
   const w=view.clientWidth,h=view.clientHeight;
   if(!w||!h||!selected)return;
+  if(!visible&&!panel.open){width=0;return}
   const preview=tile&&!panel.open;
   const limit=gl?(preview?820:panel.open?1760:1380):(preview?510:panel.open?922:690);
   const scale=Math.min(Math.max(1.35,devicePixelRatio||1),gl?2.45:1.55,limit/w,limit*.794/h);
@@ -147,9 +187,9 @@ function mount(host,lang,id,mode,caption,url,title,source=host){
   raf=0;
   if(document.hidden||!panel.open&&(!selected||!visible))return;
   const live=current===item,dt=clamp((stamp-previous)/1000,0,.135);
-  if(dirty||dt>=(gl?.031:.053)){
+  if(dirty||dt>=(gl?.031:.059)){
    previous=stamp;
-   if(!dragging&&live){
+   if(!dragging&&live&&initial!==undefined){
     if(Math.abs(vx)>.012){angle+=vx*dt;vx*=Math.exp(-5.3*dt);dirty=true}
     else if(!paused&&stamp>until){time+=dt;angle-=dt*tau/(panel.open?21:tile?19:15);dirty=true}
    }
@@ -191,7 +231,10 @@ function mount(host,lang,id,mode,caption,url,title,source=host){
     node.setPointerCapture?.(e.pointerId);d.moved=true;vx=0;return;
    }
    if(e.button!==0||!e.isPrimary||dragging)return;
-   hover=item;choose();pauseCarousel();dragging={id:e.pointerId,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,a:angle,p:tilt,last:angle,time:e.timeStamp,moved:false};
+   hover=item;choose();pauseCarousel();
+   if(initial===undefined)render();
+   if(!Number.isFinite(angle))return;
+   dragging={id:e.pointerId,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,a:angle,p:tilt,last:angle,time:e.timeStamp,moved:false};
    node.setPointerCapture?.(e.pointerId);vx=0;node.classList.add('grabbing');
   });
   node.addEventListener('pointermove',e=>{
@@ -227,7 +270,10 @@ function mount(host,lang,id,mode,caption,url,title,source=host){
   node.onclick=e=>{e.preventDefault();e.stopPropagation();if(e.detail===0&&!large)enlarge()};
   node.onkeydown=e=>{
    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' ','Home','+','-'].includes(e.key))return;
-   e.preventDefault();e.stopPropagation();vx=0;until=performance.now()+1200;
+   e.preventDefault();e.stopPropagation();
+   if(initial===undefined){hover=item;choose();render()}
+   if(!Number.isFinite(angle))return;
+   vx=0;until=performance.now()+1200;
    if(e.key==='Enter'&&!large){enlarge();return}
    if(e.key===' '||e.key==='Enter'){paused=!paused;until=0}
    if(e.key==='ArrowRight')angle-=Math.PI/8;

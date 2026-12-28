@@ -1,5 +1,5 @@
 // The shapes are visual product families. Real products are linked separately.
-import {kit} from './hauler.mjs?v=4';
+import {kit} from './hauler.mjs?v=5';
 const {sin,cos,hypot,PI,atan2}=Math,turn=PI*2,S=[-1,1];
 const gold=0xf5a815,light=0xffc237,lip=0xcb7609,shadow=0x14191c,graphite=0x282f32,steel=0x707c80,
  silver=0xadb9be,chrome=0xc4d2d7,coal=0x393e40,grey=0x515557,glass=0x275674,cream=0xeee9d9,
@@ -85,6 +85,18 @@ export function equipment(id,lite=false){
    box(f+.24,y+h-.382,zz+.34*side,.033,.31,.16,silver,metal);
   }
   slab([[f+.026,y+.8],[f-.248,y+h-.27],[f-.3,y+h-.27],[f-.036,y+.8]],z,d-.23,glass,pane);
+  for(const s of S){
+   const level=z+s*(d*.5+.054);
+   const p=[[b+.124,y+.731,level],[f-.129,y+.731,level],[f-.409,y+h-.301,level],[f-.574,y+h-.151,level],[b+.151,y+h-.151,level],[b+.124,y+.731,level]];
+   pipe(p,.026,shadow);
+   box(b+.152,y+h*.568,level,.052,h*.746,.042,grey,metal);
+   pipe([[b+.299,y+.656,level],[b+.299,y+h-.371,level]],.049,graphite);
+   box(b+.382,y+.553,level,.57,.091,.11,coal);
+   for(let j=0;j<3;j++)box(b+.41+j*.31,y+h+.073,level,.2,.073,.086,cream,metal);
+   box(f-.387,y+.894,level,.148,.085,.033,graphite,metal);
+   for(const k of [.54,.68,.82])box(b+w*k,y+.397,level,.239,.045,.02,graphite,metal);
+   for(let i=0;i<4;i++)zc(b+w*(.16+.22*i),y+.113,level,.037,.039,steel,metal,6);
+  }
   box(b-.01,y+h*.59,z,.05,h*.51,d*.78,glass,pane);
   pipe([[f+.07,y+.85,z-.34],[f-.08,y+h-.65,z+.06]],.022,graphite);
   for(const s of S)box(f-.27,y+h-.13,z+s*d*.31,.31,.14,.27,lamp,bulb);
@@ -100,6 +112,23 @@ export function equipment(id,lite=false){
    box(x+w*.18,y+.07,a+s*.026,.051,.23,.069,silver,metal);
    box(x-.05*w,y-h*.39,a,w*.875,.12,.055,graphite,metal);
   }
+  for(const s of S){
+   const f=z+s*(d/2+.065);
+   for(let i=0;i<4;i++){
+    const u=x+w*(i*.172-.063);
+    box(u,y,f,.023,h*.83,.028,coal,metal);
+    for(const dy of [-.3,.33])box(u+.035,y+dy*h,f+.019*s,.073,.105,.043,grey,metal);
+    if(i>0)box(u-.086,y+.005,f+.02*s,.091,.143,.045,shadow,metal);
+   }
+   for(let j=0;j<2;j++){
+    box(x-.38*w+.28*j,y-h*.292,f,.22,.094,.035,cream,paint);
+    box(x-.33*w+.28*j,y-h*.29,f+.025*s,.07,.07,.018,coal);
+   }
+   box(x+.188*w,y+h*.273,f,.474,.143,.021,graphite,metal);
+   box(x+.094*w,y+h*.274,f+s*.02,.189,.102,.018,silver,metal);
+   for(let j=0;j<7;j++)zc(x+w*(j/7-.42),y-h*.429,f,.077,.037,steel,metal,6);
+  }
+  for(const s of S)for(let k=0;k<8;k++)box(x+.135*w,y+h*.5+.09,z+s*(.1+k*.115),w*.235,.053,.04,shadow,metal);
   box(x-w/2-.022,y,z,.082,h*.63,d*.71,shadow,mesh);
   for(let j=-3;j<=3;j++)box(x-w/2-.093,y+h*.071*j,z,.09,.047,d*.71,grey,metal);
   const a=x-w*.27,b=y+h/2;
@@ -151,6 +180,12 @@ export function equipment(id,lite=false){
    const p=[[.62,2.76,s*.68],[1.76,3.81,s*.74],[2.24,5.06,s*.89],[2.36,7.3,s*.93],[2.52,7.97,s*.88],[2.92,8.36,s*.8],[3.28,8.45,s*.74],[3.93,8.27,s*.59]];
    pipe(p,.102,shadow);pipe(p.map(([x,y,z])=>[x-.13,y+.27,z]),.071,coal);
   }
+  for(const s of S){
+   const z=.633*s;
+   pipe([[.111,3.52,z],[1.79,4.367,z],[2.127,6.784,z],[2.325,7.996,z],[2.859,8.605,z],[3.366,8.769,z],[3.873,8.276,z]],.059,graphite);
+   for(let j=0;j<9;j++)box(4.038,1.038+j*.877,z,.207,.158,.062,j%2?graphite:steel,metal);
+   for(let j=0;j<3;j++)yc(2.216+.3*j,2.86,z,2.248,.092,grey,metal,10);
+  }
   const drill=joint();
   box(4.557,6.405,0,.604,2.02,1.445,graphite,metal);
   yc(4.899,6.34,0,1.79,.366,light,paint,20);
@@ -181,6 +216,13 @@ export function equipment(id,lite=false){
   slab([[.67,7.18],[1.28,8.36],[2.13,8.56],[6.68,7.893],[6.68,6.88],[2.01,6.68]],0,1.151,light,paint);
   for(const s of S){
    const z=.777*s;
+   pipe([[6.197,8.084,z],[6.677,8.17,z],[7.263,7.621,z],[7.348,6.657,z]],.05,graphite);
+   pipe([[6.137,8.223,z],[6.692,8.323,z],[7.428,7.726,z],[7.566,6.716,z]],.037,coal);
+   bar([.232,5.423,z],[1.077,7.727,z],.117,.181,steel,metal);
+   for(const ix of [-.77,1.004,6.628]){
+    const iy=ix<0?3.215:ix<2?6.58:7.39;
+    for(let j=0;j<6;j++)zc(...polar(ix,iy,.212,j*PI/3,s*1.034),.058,.039,graphite,metal,6);
+   }
    ram([-.356,2.66,z],[.814,6.562,z],.176);
    pipe([[-1.8,3.67,z],[-.18,7.65,z],[.923,8.59,z],[1.78,8.77,z],[6.13,8.058,z]],.051,graphite);
    pipe([[.23,7.76,z],[1.18,8.925,z],[2.22,8.967,z],[5.97,8.25,z]],.044,coal);
@@ -188,6 +230,14 @@ export function equipment(id,lite=false){
     zc(x,y,z,.42,.25,lip,paint);zc(x,y,z+s*.24,.075,.166,steel,metal);
    }
    for(let k=0;k<4;k++)box(2.07+k*1.16,8.74-.135*k,z,.111,.42,.15,steel,metal,.018);
+  }
+  for(const s of S){
+   const z=.622*s;
+   pipe([[-.921,3.505,z],[1.067,7.714,z],[1.98,7.974,z],[5.738,7.61,z]],.039,lip);
+   for(let j=0;j<2;j++)pipe([[-.43+.195*j,3.579,z],[.882+.188*j,6.146,z],[1.101+.184*j,6.559,z]],.028,grey);
+   for(let j=0;j<5;j++)zc(2.266+j*.878,7.891-j*.086,z,.044,.032,grey,metal,6);
+   box(4.229,7.579,z,.914,.212,.025,0xd18c28,paint,-.095);
+   box(4.024,7.594,z+s*.007,.48,.126,.055,graphite,paint,-.095);
   }
   actuator([1.62,8.84,0],[6.97,8.55,0],t=>rotate([6.97,8.55],pivot,motion(t)),.183);
   box(1.651,8.62,0,.58,.596,.534,gold,paint);
@@ -201,13 +251,24 @@ export function equipment(id,lite=false){
    pipe([[6.21,7.589,.531*s],[6.55,6.11,.531*s],[7.04,3.591,.531*s]],.045,graphite);
   }
   const bucket=joint();
-  const blade=[[6.048,.413],[7.862,.203],[8.512,.437],[8.975,1.18],[8.727,2.042],[7.798,2.276],[7.256,1.284]];
+  const blade=[[6.048,.413],[7.626,.182],[8.031,.235],[8.431,.388],[8.795,.69],[8.931,1.124],[8.981,1.426],[8.81,1.819],[8.511,2.022],[7.779,2.181],[7.314,1.178]];
   for(const s of S){
    slab(blade,1.384*s,.154,grey,metal,coal);
    zc(...hinge,s*1.45,.134,.219,silver,metal);
    box(7.936,1.377,.648*s,.795,1.57,.177,graphite,metal);
   }
-  for(let i=0;i<5;i++)bar([...blade[i],0],[...blade[i+1],0],2.804,.16,grey,metal);
+  for(let i=0;i<blade.length-2;i++){
+   bar([...blade[i],0],[...blade[i+1],0],2.804,.134,grey,metal);
+   for(const z of [-1.12,-.56,0,.56,1.12])bar([...blade[i],z],[...blade[i+1],z],.138,.228,steel,metal);
+  }
+  for(const s of S){
+   const z=s*1.479;
+   pipe(blade.slice(0,9).map(([x,y])=>[x,y,z]),.048,steel);
+   zc(...hinge,s*1.512,.048,.155,coal,metal,12);
+   zc(...hinge,s*1.55,.063,.089,grey,metal,6);
+   bar([6.382,.492,z],[7.382,1.197,z],.081,.144,steel,metal);
+   for(let j=0;j<4;j++)zc(6.553+j*.317,.511+j*.206,s*1.537,.066,.059,coal,metal,6);
+  }
   for(let i=0;i<6;i++)box(5.961,.433,-1.296+i*.52,.639,.216,.18,steel,metal,.12);
   bucket(t=>[curl(t),...hinge]);stick(t=>[motion(t),...pivot]);
   return pack({fit:[13.1,10.05],foot:[-3.18,5,2.52],pitch:.161,yaw:.63});
@@ -256,16 +317,52 @@ export function equipment(id,lite=false){
    yc(.789,5.255,s*1.998,1.345,.127,coal,metal);
   }
   slab([[3.407,1.522],[6.94,1.522],[6.94,2.998],[6.7,3.27],[3.525,3.725]],0,3.216,fire,paint);
-  box(6.946,2.37,0,.053,1.243,2.831,grey,metal);
-  for(let i=0;i<8;i++)box(6.988,1.824+.153*i,0,.065,.037,2.83,chrome,metal);
+  // Raised, tapered bonnet with rounded shoulders and a recessed grille.
+  const contour=(x,h,d)=>[[x,h-.29,-d],[x,h-.13,-d+.044],[x,h-.052,-d+.18],[x,h,-d+.36],[x,h+.044,0],[x,h,d-.36],[x,h-.052,d-.18],[x,h-.13,d-.044],[x,h-.29,d]];
+  const sections=[contour(3.55,3.763,1.718),contour(6.483,3.391,1.606),contour(6.866,3.288,1.554),contour(6.971,3.136,1.475)];
+  for(let j=1;j<sections.length;j++)prism(sections[j-1],sections[j],fire,paint);
+  for(const z of [-1.401,1.401])pipe([[3.579,3.757,z],[6.473,3.386,z],[6.833,3.271,z]],.022,orange);
+  for(const s of S){
+   box(6.211,1.103,s*2.424,.127,.685,.129,coal);
+   box(2.282,2.351,s*2.191,2.034,.073,.047,graphite,metal);
+   box(1.335,3.117,s*2.192,.048,1.157,.041,graphite,metal);
+   pipe([[1.297,3.792,s*2.189],[1.297,5.156,s*2.183],[3.328,5.156,s*2.183],[3.548,3.78,s*2.183]],.048,orange);
+   box(3.481,5.199,s*1.285,.73,.106,2.551,graphite,metal,.027);
+   for(let i=0;i<10;i++)box(3.744+i*.199,3.019,s*1.627,.038,.168,.026,shadow,mesh,.061);
+   box(6.94,1.686,s*1.43,.471,.406,.141,graphite,metal);
+   xc(6.761,2.723,2.171*s,.371,.097,orange,bulb);
+  }
+  box(6.946,2.37,0,.053,1.243,2.831,shadow,mesh);
+  for(let i=0;i<=22;i++)box(6.988,2.358,-1.329+i*.12,.063,1.142,.021,grey,metal);
+  box(7.332,1.267,0,.057,.313,1.06,0xcca656,paint);
+  for(const s of S)box(7.342,1.291,s*1.04,.061,.266,.532,coal,metal);
+  for(let i=0;i<8;i++)box(6.988,1.824+.153*i,0,.065,.037,2.83,steel,metal);
   box(6.942,1.267,0,.669,.557,5.032,graphite,metal);
   for(const s of S){
+   for(const x of [3.934,4.529,5.126]){
+    box(x,3.177,s*1.613,.329,.037,.035,lip,paint);
+    box(x,2.993,s*1.613,.346,.023,.039,shadow);
+   }
+   box(2.52,3.216,2.181*s,.437,.116,.061,coal,metal);
+   box(2.551,3.237,2.22*s,.312,.034,.049,silver,metal);
+   for(let i=0;i<5;i++)box(3.691,3.696,s*(.291+i*.37),.055,.084,.162,graphite,metal);
    box(6.519,2.103,1.977*s,.852,1.172,1.029,fire,paint);
-   xc(6.989,2.164,1.969*s,.176,.354,silver,metal,20);xc(7.074,2.164,1.969*s,.112,.279,lamp,bulb,20);
+   xc(6.989,2.164,1.969*s,.176,.354,silver,metal,20);xc(7.074,2.164,1.969*s,.112,.279,graphite,metal,20);
+   xc(7.141,2.164,1.969*s,.041,.224,0xddd4bb,bulb,20);
+   for(let j=-2;j<=2;j++)box(7.173,2.164,1.969*s+j*.068,.027,.297,.019,grey,metal);
+   for(let j=-2;j<=2;j++)box(6.437+j*.181,2.732,1.968*s,.189,.127,.982,orange,paint,-j*.12);
+   
    box(7.294,1.297,1.983*s,.039,.219,.31,fire,bulb);
    for(let j=0;j<4;j++)box(3.993+.159*j,3.163,1.622*s,.066,.329,.051,graphite,mesh,.197);
    for(let j=0;j<2;j++)box(4.102,.714+j*.338,1.88*s,.759,.093,.667,grey,metal);
    box(-7.247,1.599,1.477*s,.307,.371,.929,shadow);box(-7.419,1.599,1.477*s,.054,.274,.689,brake,bulb);
+  }
+  for(const s of S){
+   for(const x of [-4.939,-2.523,4.804]){
+    zc(x,1.103,s*2.338,.047,.861,coal,tire,40);
+    for(let i=0;i<10;i++)zc(...polar(x,1.103,.506,i*PI*.2,s*2.481),.055,.084,shadow,metal,8);
+   }
+   for(let j=0;j<3;j++)box(-3.611+j*.396,2.363,s*2.464,.251,.078,.045,cream,paint);
   }
   const rear=[-6.64,2.53],up=t=>.208+.197*sin(t*.79),bed=joint();
   box(-3.21,2.647,0,7.929,.351,4.818,orange,paint);
@@ -330,6 +427,16 @@ export function equipment(id,lite=false){
    box(7.976,1.867,s*1.683,.103,.286,.306,brake,bulb);
   }
   for(const s of S){box(7.847*s,1.154,0,.544,1.051,2.621,red,paint);box(8.344*s,1.402,0,.811,.511,.688,coal,metal)}
+  for(const s of S){
+   for(let i=0;i<8;i++){
+    const x=-6.553+i*1.141;
+    box(x,3.036,s*1.63,.036,1.772,.05,graphite,metal);
+    for(const y of [2.491,3.216])box(x+.117,y,1.69*s,.092,.057,.086,steel,metal);
+   }
+   box(5.277,3.221,s*1.907,.66,.224,.036,cream,paint);
+   pipe([[5.913,3.873,.23*s],[5.869,4.747,1.108*s]],.029,graphite);
+   for(let j=0;j<3;j++)yc(6.427+.299*j,3.719,.776*s,.158,.058,steel,metal,8);
+  }
   xc(5.732,5.061,0,.331,.171,lamp,bulb);
   return pack({fit:[12.55,7.54],foot:[0,8.35,2.07],pitch:.171,yaw:.94});
  }

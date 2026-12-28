@@ -40,7 +40,7 @@ if(!basic){
  $('.hero-cta').append(rfq);
  $('.hero-cta').insertAdjacentHTML('beforeend','<a class="explore-model depth-only" href="#piston">'+icons.cube+loc('بررسی سه‌بعدی پیستون','Explore 3D piston')+'</a>');
  const stage=mountStage(hero,lang,base);
- import('./truck.mjs?v=4').then(({install})=>install(stage,lang)).catch(()=>{/* The original linked photograph is the fallback. */});
+ import('./truck.mjs?v=5').then(({install})=>install(stage,lang)).catch(()=>{/* The original linked photograph is the fallback. */});
 
  const product=$('#home-categories');
  product.insertAdjacentHTML('afterend',
@@ -79,7 +79,7 @@ if(!basic){
 } else {
  $$('.af-view').forEach((a,i)=>{if(i<2&&$('.af-machine',a))layerImage(a,$('.af-machine',a),i===0?1:0)});
  const truck=$$('.af-view').find(v=>v.querySelector('.af-machine')?.src.includes('/afra-cat.'));
- if(truck)import('./truck.mjs?v=4').then(({install})=>install(truck,lang,true)).catch(()=>{});
+ if(truck)import('./truck.mjs?v=5').then(({install})=>install(truck,lang,true)).catch(()=>{});
  const markets=$('#markets');
  if(markets){
   const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();

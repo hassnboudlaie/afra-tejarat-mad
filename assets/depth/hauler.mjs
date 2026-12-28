@@ -34,6 +34,25 @@ export function kit(lite=false){
  }
  function box(x,y,z,w,h,d,col,finish=0,tilt=0){
   const p=w*.5,q=h*.5,c=cos(tilt),s=sin(tilt);
+  // Folded sheet edges catch narrow highlights. Keep fasteners and the thinnest parts simple.
+  if(!lite && Math.min(w,h,d)>.125 && Math.max(w,h,d)>.68 && (finish===5||finish===2||finish===0)){
+   const r=Math.min(w*.116,h*.116,d*.12,finish===5?.076:.043);
+   function loop(t,k){
+    const l=p-t,m=q-t,e=r-t*.62;
+    return [[-l+e,-m],[l-e,-m],[l,-m+e],[l,m-e],[l-e,m],[-l+e,m],[-l,m-e],[-l,-m+e]]
+     .map(([u,b])=>v([x+c*u-s*b,y+s*u+c*b,z+k]));
+   }
+   const z1=d/2;
+   let a=loop(r,-z1);
+   for(let j=1;j<7;j++)triangle(a[0],a[j],a[j+1],col,finish);
+   for(const [t,k] of [[0,-z1+r],[0,z1-r],[r,z1]]){
+    const b=loop(t,k);
+    for(let i=0;i<8;i++){const j=(i+1)%8;quad(a[i],a[j],b[j],b[i],col,finish)}
+    a=b;
+   }
+   for(let j=1;j<7;j++)triangle(a[0],a[j+1],a[j],col,finish);
+   return;
+  }
   slab([[-p,-q],[p,-q],[p,q],[-p,q]].map(([u,b])=>[x+c*u-s*b,y+s*u+c*b]),z,d,col,finish);
  }
  function round(a,b,r,col,finish=0,N=10,r2=r){
@@ -117,7 +136,7 @@ export function hauler(lite=false){
   band(.955,half-.019,pale,paint);band(.93,half-.10,yellow,paint);
   band(.86,half-.32,ochre,paint);band(.78,half-.36,bronze,paint);
   // Individual angled tread blocks wrap over the shoulder and meet at the centre.
-  const count=lite?23:32,parts=lite||!outer?1:2;
+  const count=lite?23:35,parts=lite||!outer?1:2;
   for(let j=0;j<count;j++)for(let m=0;m<parts;m++){
    const a=j*turn/count,flip=m===0?1:-1;
    const treadEnd=(k,s)=>{
@@ -219,6 +238,35 @@ export function hauler(lite=false){
  }
  box(-5.57,1.61,0,.824,.22,1.321,ochre,paint);
  xc(-5.99,1.65,0,.15,.159,steel,metal);
+ // Service panels, weld flanges and hydraulic supply lines.
+ for(const s of [-1,1]){
+  const z=s*4.324;
+  for(let i=0;i<11;i++){
+   const x=-6.54+i*.781;
+   zc(x,6.943+.043*x,z,.042,.034,0x775120,metal,6);
+  }
+  for(const x of [-4.26,-1.44,.012]){
+   box(x,5.595,s*3.925,.57,.194,.036,0x3e3730,paint);
+   box(x-.128,5.59,s*3.955,.26,.13,.017,0xceb178,paint);
+  }
+  for(let j=0;j<3;j++){
+   const y=3.735+.096*j;
+   pipe([[-2.3,y-.27,2.43*s],[-.857,y,3.126*s],[.77,y,3.129*s],[1.84,y+.276,2.726*s]],.042,black);
+  }
+  for(const y of [2.002,3.231])for(const x of [-1.124,.924])zc(x,y,s*3.54,.12,.064,steel,metal,6);
+  for(const x of [-5.14,-4.72,-4.3])box(x,6.278,s*3.92,.17,.13,.029,0xe3dbc1,paint);
+  for(const x of [-3.76,3.65]){
+   const y=1.985,side=(x>0?3.16+.705:3.26+.645)*s;
+   for(let j=0;j<36;j++){
+    const a=turn*j/36;
+    box(x+1.285*cos(a),y+1.285*sin(a),side+s*.056,.158,.044,.026,0x4a4640,tire,a);
+   }
+   for(let j=0;j<9;j++){
+    const a=turn*j/9;
+    zc(x+.756*cos(a),y+.756*sin(a),side-s*.231,.095,.052,0x3a3430,metal,7);
+   }
+  }
+ }
  // Engine and service deck.
  box(4.24,3.54,0,4.76,1.622,4.09,ochre,paint);
  box(4.26,4.355,0,4.886,.305,8.48,yellow,paint);
@@ -229,6 +277,7 @@ export function hauler(lite=false){
   bar([1.764,4.136,s*3.436],[2.144,4.33,s*3.436],1.613,.188,bright,paint);
   box(6.736,3.923,z,.226,.575,1.43,shadow);
   for(const dz of [-.326,.326]){
+   for(const h of [-.086,0,.086])box(6.977,3.93+h,z+dz,.032,.019,.212,0x746e61,metal);
    box(6.857,3.93,z+dz,.052,.412,.544,steel,metal);
    xc(6.896,3.93,z+dz,.075,.19,black,metal,12);
    xc(6.944,3.93,z+dz,.03,.148,light,lamp,14);
@@ -242,6 +291,11 @@ export function hauler(lite=false){
  for(const z of [-2.197,2.197])box(6.817,2.94,z,.205,3.183,.207,bright,paint);
  for(let j=0;j<=4;j++)box(6.836,1.661+j*.637,0,.095,.058,4.221,frame,metal);
  if(!lite)for(let k=-15;k<=15;k++)box(6.818,2.935,.132*k,.027,2.684,.018,0x444749,metal);
+ for(const s of [-1,1]){
+  for(let i=0;i<7;i++)xc(6.924,1.633+i*.446,s*2.206,.054,.041,steel,metal,6);
+
+  for(const z of [1.32,2.13,3.03,4.04])xc(7.041,7.435,z*s,.041,.045,0x846134,metal,6);
+ }
  box(6.80,4.419,0,.23,.186,4.61,yellow,paint);
  // Bumper, steel tow points and recessed fog lights.
  box(6.84,1.41,0,.946,.425,5.888,ochre,paint);
@@ -327,6 +381,17 @@ export function hauler(lite=false){
  }
  // Deep leading lip and ribs of the canopy over the cab.
  slab([[1.723,7.052],[2.096,7.69],[6.86,7.555],[6.87,7.224]],0,8.64,yellow,paint,bright);
+ for(const s of [-1,1]){
+  for(let k=0;k<4;k++){
+   const z=s*(.47+k*1.059);
+   bar([2.191,7.706,z],[6.746,7.573,z],.114,.105,ochre,paint);
+  }
+  for(let i=0;i<3;i++){
+   const z=s*(1.71+i*.825);
+   box(6.231,7.635,z,.633,.118,.089,bronze,metal);
+  }
+  box(7.051,7.388,s*3.455,.066,.162,.452,0xeeece8,paint);
+ }
  box(6.899,7.389,0,.239,.36,8.707,bright,paint);
  box(6.902,7.575,0,.265,.035,8.731,pale,paint);
  for(const z of [-3.742,-2.559,-1.279,0,1.279,2.559,3.742]){

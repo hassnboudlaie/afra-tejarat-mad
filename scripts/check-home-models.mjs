@@ -1,5 +1,7 @@
 // Dependency-free geometry, motion and fallback image checks. Run from the repository root.
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {mapping} from '../assets/depth/finish.mjs';
 import {hauler} from '../assets/depth/hauler.mjs';
 import {equipment} from '../assets/depth/equipment.mjs';
 import {camera, software} from '../assets/depth/turntable.mjs';
@@ -17,6 +19,14 @@ for (const lite of [true, false]) {
     assert.ok(faces.every(i => i * 3 + 2 < positions.length), label);
     assert.equal(normals.length, faces.length, label);
     assert.equal(materials.length, faces.length / 3 * 2, label);
+    if (!lite) {
+      const {w,h,uv} = mapping(mesh,id);
+      const data = readFileSync(new URL('../assets/depth/light/'+id+'.webp', import.meta.url));
+      assert.equal(data.toString('ascii', 12, 16), 'VP8 ', label);
+      assert.equal(data.readUInt16LE(26) & 16383, w, label);
+      assert.equal(data.readUInt16LE(28) & 16383, h, label);
+      assert.ok(uv.every((v,i) => v>=.49 && v<(i%2?h:w)), label+' atlas bounds');
+    }
     if (articulated.has(id)) assert.equal(typeof mesh.animate, 'function', label);
     mesh.animate?.(0);
     const rest = positions.slice();
@@ -53,4 +63,4 @@ for (const lite of [true, false]) {
     assert.ok(front.some((v,i) => v !== rear[i]), label + ' unchanged after rotation');
   }
 }
-console.log('PASS', ids.length, 'models at both detail levels, 12 views, joint motion and fallback images');
+console.log('PASS', ids.length, 'models at both detail levels, 12 views, UV maps, joint motion and fallback images');
