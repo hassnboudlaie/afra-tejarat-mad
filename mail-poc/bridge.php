@@ -73,6 +73,19 @@ if(in_array($op,['outreach_check','outreach_send','outreach_receipt'],true)){
  if(is_file($path)){
   $prior=json_decode(file_get_contents($path),true);
   if(!is_array($prior))fail('Review required',409);
+  if($op==='outreach_check'&&$prior['state']==='accepted'){
+   $h=configured($s);$pass=pw($d);$m=openInbox($h,$pass);if(!$m)fail('Inbox unavailable',502);
+   $base='{'.$h.':993/imap/ssl/validate-cert}';
+   $v=json_decode($rawLetter,true);$found=0;
+   foreach(imap_list($m,$base,'*')?:[] as $box){
+    if(!preg_match('/(?:^|[.\\/}])Sent(?: Items| Messages)?$/i',$box)||!@imap_reopen($m,$box,OP_READONLY,1))continue;
+    foreach(@imap_search($m,'TO "'.$v['to'].'"',SE_UID)?:[] as $u){
+     $item=imap_fetch_overview($m,(string)$u,FT_UID)[0]??null;
+     if($item&&trim((string)$item->message_id)===$prior['id']&&str_contains(afraPreview($m,$u),'Direct email:'))$found++;
+    }
+   }
+   $prior['verified_copies']=$found;
+  }
   reply(['ok'=>true,'prior'=>true]+$prior);
  }
  if($op==='outreach_receipt')reply(['ok'=>true,'state'=>'absent']);
@@ -92,17 +105,22 @@ if(in_array($op,['outreach_check','outreach_send','outreach_receipt'],true)){
  $base='{'.$h.':993/imap/ssl/validate-cert}';
  $folders=imap_list($m,$base,'*')?:[];$sent=null;
  foreach($folders as $box)if(preg_match('/(?:^|[.\/}])Sent(?: Items| Messages)?$/i',$box)){$sent=$box;break;}
- $matches=0;
+ $matches=0;$earlier=0;
  if($sent){
   if(!@imap_reopen($m,$sent,OP_READONLY,1))fail('Cannot inspect sent folder',502);
   $hits=@imap_search($m,'TO "'.$to.'"',SE_UID)?:[];
   foreach($hits as $u){
    $item=imap_fetch_overview($m,(string)$u,FT_UID)[0]??null;
-   if(!$uid||($item&&str_contains((string)($item->in_reply_to??''),$parent)))$matches++;
+   if(!$uid){$matches++;continue;}
+   if($item&&str_contains((string)($item->in_reply_to??''),$parent)){
+    $preview=afraPreview($m,$u);
+    if($preview===''||$item->udate>=strtotime('2026-12-28T00:00:00Z')||preg_match('/visit|invitation|inspect the orchards/i',$preview))$matches++;
+    else $earlier++;
+   }
   }
  }
  if($matches)reply(['ok'=>true,'state'=>'prior_contact']);
- if($op==='outreach_check')reply(['ok'=>true,'state'=>'ready','thread'=>(bool)$uid,'sent_folder'=>(bool)$sent]);
+ if($op==='outreach_check')reply(['ok'=>true,'state'=>'ready','older_non_invitation'=>$earlier,'thread'=>(bool)$uid,'sent_folder'=>(bool)$sent]);
  $id='<'.bin2hex(random_bytes(16)).'@aframad.com>';
  $sub='Subject: ';preg_match_all('/.{1,14}/us',$subject,$parts);
  $sub.=implode("\r\n ",array_map(fn($x)=>'=?UTF-8?B?'.base64_encode($x).'?=',$parts[0]));

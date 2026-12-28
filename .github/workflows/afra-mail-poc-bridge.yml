@@ -35,7 +35,7 @@ jobs:
                   if previous!=data:
                       import hashlib
                       blob=hashlib.sha1(b'blob '+str(len(previous)).encode()+b'\x00'+previous).hexdigest()
-                      if blob!='04a5eb0bfa01c9ac4d565435774f3a8c67c1ae4e': raise RuntimeError('Unexpected endpoint revision; stop without changes')
+                      if blob!='390b42b9bd403abec3ff22cc5f7f8ada238a6f80': raise RuntimeError('Unexpected endpoint revision; stop without changes')
               else:
                   raise RuntimeError('Expected existing endpoint not found')
               if previous!=data:
