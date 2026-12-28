@@ -149,7 +149,7 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
     return `<li${attrs}${storyId?' id="'+esc(storyId)+'"':''}><details class="af-reader" name="af-archive">
      <summary class="af-headline">${esc(name)}</summary>
      <div class="af-reading"><time datetime="${esc(iso)}">${esc(localized(fd,ed))}</time>
-      <figure><img src="${esc(asset('assets/photos/'+visual+'.webp'))}" loading="lazy" decoding="async" alt=""><figcaption>${localized('تصویر موضوعی','Illustrative photo')}</figcaption></figure>
+      <figure><img src="${esc(asset('assets/photos/'+visual+'.webp'))}" loading="lazy" decoding="async" alt="" role="presentation"><figcaption>${localized('تصویر موضوعی','Illustrative photo')}</figcaption></figure>
       <p>${esc(body)}</p>
       ${insight||`<a class="af-primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${localized('متن کامل در','Full story at')} ${esc(source)} ↗</a>`}
      </div></details></li>`;

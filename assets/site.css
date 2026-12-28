@@ -852,3 +852,4 @@ body[data-page="news"] #site .afra-dock .afra-dock-link:not([aria-current]){colo
 .af-news-archive .af-more .af-headline:focus-visible{outline:2px solid #155866;outline-offset:3px}
 .af-news-archive .af-more .af-reader{scroll-margin-block-start:110px}
 @media print{.af-news-archive .af-more .af-reader:not([open]){display:none}}
+.af-news-archive .af-reading figure img[role="presentation"]{background:#e8e7e2}
