@@ -68,7 +68,7 @@ if($op==='get'){configured($s);reply(['ok'=>true,'cipher'=>$s['cipher']]);}
 
 if(in_array($op,['outreach_check','outreach_send','outreach_receipt'],true)){
  $rawLetter=$d['letter']??'';
- if(!is_string($rawLetter)||!in_array($digest=hash('sha256',$rawLetter),["590cbf4e434359ff82d5fa37dea1e00d692c8fd83bc47655c3a14e7943d78d7d","a1597f972451ffc330abef2a8a8174d74349905753b6dfe7b8f7f9e0ab703554","fefc334af227dbf062396e3e90542c310ad4f68a9ab2ed6785a36e94dfcdff1b","91ecb84e8682bce37beff5e936350fbb0109faf4a4c5fab7a1176de9dc4e9ab4","f24041ebef285538d03ffa22af12bec40fd07342ec09e51a1ab148fbc19904b4","f3e4074798ab8020ef14c3c0a6b93de7929d8cbf122833b8f46cddebd1148511"],true))fail('Unapproved letter',403);
+ if(!is_string($rawLetter)||!in_array($digest=hash('sha256',$rawLetter),["590cbf4e434359ff82d5fa37dea1e00d692c8fd83bc47655c3a14e7943d78d7d","a1597f972451ffc330abef2a8a8174d74349905753b6dfe7b8f7f9e0ab703554","fefc334af227dbf062396e3e90542c310ad4f68a9ab2ed6785a36e94dfcdff1b","91ecb84e8682bce37beff5e936350fbb0109faf4a4c5fab7a1176de9dc4e9ab4","f24041ebef285538d03ffa22af12bec40fd07342ec09e51a1ab148fbc19904b4","f3e4074798ab8020ef14c3c0a6b93de7929d8cbf122833b8f46cddebd1148511","5fa25506207f31db8e42e94a88f38bf8a6e63db25df74b1480b1396a94de5b69"],true))fail('Unapproved letter',403);
  $path=$dir.'/out-'.$digest.'.json';
  if(is_file($path)){
   $prior=json_decode(file_get_contents($path),true);
