@@ -1,3 +1,4 @@
+import {agriculturalNews,agriculturalSlug} from './agricultural-news-data.mjs';
 import editorialNews from "../content/editorial-news.mjs";
 export const pages = ['mahlePiston','network','gb','hb','epiroc','cat','komatsu','home','products','detail','d65','capabilities','trade','process','markets','about','contact','quote','credits','privacy','news'];
 export const routes = {mahlePiston:'products/mahle-2294100/',network:'markets/network/',gb:'about/ghadar-boudaghi/',hb:'about/hasan-boudlaie/',epiroc:'products/epiroc/',cat:'products/caterpillar/',komatsu:'products/komatsu/',home:'',products:'products/',detail:'products/detail.html',d65:'products/smartroc-d65/',capabilities:'capabilities/',trade:'capabilities/trade-services/',process:'how-we-work/',markets:'markets/',about:'about/',contact:'contact-us/',quote:'request-quote/',credits:'credits/',privacy:'privacy/',news:'news/'};
@@ -72,12 +73,53 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  const storySection=(archive)=>{
   const companyStory=["2026-12-18","۲۷ آذر ۱۴۰۵","18 Dec 2026","بازدید دکتر قادر بوداغی از نمایشگاه بین‌المللی قطعات خودرو ۱۴۰۵","Dr. Ghadar Boudaghi visits Tehran Auto Parts Exhibition 2026","اخبار افرا تجارت ماد","Afra Tejarat Mad company news","news/iapex-tehran-2026/","iapex-2026-cover","رویدادها","Industry events","دکتر قادر بوداغی، مدیرعامل افرا تجارت ماد، در دومین روز بیست‌ویکمین نمایشگاه بین‌المللی قطعات، لوازم و مجموعه‌های خودرو تهران از غرفه‌های نمایشگاه بازدید کرد.","Dr. Ghadar Boudaghi, CEO of Afra Tejarat Mad, visited the 21st International Exhibition of Auto Parts, Components and Assemblies in Tehran on 18 December 2026."];
   const eventStory=["2026-12-26","۵ دی ۱۴۰۵","26 Dec 2026","نمایشگاه تبلیغات، برندسازی و زنجیره صادرات تهران ۱۴۰۵؛ زمان، ساعات و سالن انجمن","Tehran Advertising, Branding and Export Chain Exhibition 2026: dates, hours and association stand","اخبار صنعت افرا","Afra industry news","news/tehran-advertising-export-exhibition-1405/","afra-tehran-fairground-archive-2010","رویدادها","Industry events","بیست‌ودومین نمایشگاه تبلیغات و زنجیره صادرات؛ ۴ تا ۷ دی، ساعت ۸ تا ۱۵؛ انجمن مدیریت کسب‌وکار ایران در سالن ۸، غرفه ۴.","The 22nd exhibition runs 25–28 December, 08:00–15:00; Iran Business Management Association is in Hall 8, stand 4."];
-  const stories=[eventStory,companyStory,...(archive?editorialNews:[]),...(d.industryNews||[])].filter(item=>item[7]===companyStory[7]||item[7]===eventStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
+  const agriculturalStory=['2026-12-28','۷ دی ۱۴۰۵','28 Dec 2026',agriculturalNews.fa.title,agriculturalNews.en.title,'اخبار افرا تجارت ماد','Afra Tejarat Mad company news',agriculturalSlug,'afra-maragheh-red-apples-2014','توسعه کسب‌وکار','Business development',agriculturalNews.fa.summary,agriculturalNews.en.summary];
+  const stories=[...(archive?[agriculturalStory]:[]),eventStory,companyStory,...(archive?editorialNews:[]),...(d.industryNews||[])].filter(item=>item[7]===agriculturalSlug||item[7]===companyStory[7]||item[7]===eventStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
   const title=archive?localized('اخبار افرا و صنعت','Afra & industry news'):localized('اخبار صنعت و معدن','Industry & mining news');
   const monthFormat=new Intl.DateTimeFormat(fa?'fa-IR':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   const monthOf=iso=>monthFormat.format(new Date(iso+'T12:00:00Z'));
   const options=values=>[...new Set(values)].map(value=>`<option value="${esc(value)}">${esc(value)}</option>`).join('');
   const list=archive?stories:stories.slice(0,10);
+  // Only credit commissioned editorial contributions. Keep the primary publisher separate.
+  const author=localized('دکتر حسن بودلایی','Dr Hasan Boudlaie');
+  const role=localized('مشاور مدیرعامل و نمایندهٔ توسعهٔ کسب‌وکار بین‌الملل شرکت افرا تجارت ماد','CEO Advisor and International Business Development Representative, Afra Tejarat Mad');
+  const briefs=[
+   ['cat-cs7-cp7-europe','CS7 و CP7 را چطور مقایسه کنیم؟','How should buyers compare the CS7 and CP7?',
+   'اگر جنس خاک در طول مسیر تغییر می‌کند، هزینهٔ نصب و باز کردن روکش و زمان توقف غلتک را هم در مقایسه بیاورید. ممکن است تفاوت دو پیشنهاد در کارگاه روشن شود، نه در قیمت خرید.',
+   'Where soil changes along the route, include the labour and downtime for fitting and removing the shell. Compare both options over the same work schedule.',
+   'افرا تجارت ماد امکان تأمین قطعات غلتک را بررسی می‌کند. مدل، شماره سریال و عکس پلاک را بفرستید تا تطابق قطعه بررسی شود.',
+   'Afra can assess roller parts sourcing. Send the model, serial number and a clear photo of the machine plate.',
+   'استعلام قطعات کاترپیلار','Enquire about Cat parts','?category=heavy-equipment&brand=cat'],
+   ['metso-tomra-ore-sorting','آزمون جداسازی چه چیزی را باید نشان دهد؟','What should a sorting trial demonstrate?',
+   'حذف باطله وقتی ارزش دارد که بدانیم چه مقدار مادهٔ ارزشمند هم از مدار خارج می‌شود. از فروشنده بخواهید برای نمونه‌ای از معدن خودتان، عیار خوراک و دو جریان خروجی را همراه با وزن هرکدام گزارش کند.',
+   'Rejecting more rock can also discard valuable mineral. Ask for the mass and grade of the feed and both output streams from a trial on representative samples from your mine.',
+   'برای بررسی تأمین تجهیزات فرآوری از طریق افرا، نوع کانسنگ، دانه‌بندی و ظرفیت ساعتی خط را در استعلام بنویسید.',
+   'For a processing equipment enquiry, send Afra the ore type, particle size range and hourly throughput.',
+   'استعلام تجهیزات فرآوری','Enquire about processing equipment',''],
+   ['studio-sandvik-battery-power','در یک شیفت چند تن بار جابه‌جا می‌شود؟','How much ore moves in one shift?',
+   'دو لودر را در مسیری با شیب و طول یکسان مقایسه کنید. زمان تعویض باتری، صف شارژ و توقف تعمیراتی را در محاسبهٔ تناژ هر شیفت لحاظ کنید.',
+   'Compare loaders on the same gradient and haul distance. Include battery swaps, charging queues and maintenance stops when calculating tonnes per shift.',
+   'برای بررسی تأمین قطعات لودر توسط افرا، مدل، ساعت کارکرد و شماره فنی قطعه را ارسال کنید.',
+   'Afra can review loader parts requirements against the model, service hours and part number.',
+   'استعلام قطعات لودر','Enquire about loader parts',''],
+   ['sandvik-wins-two-major-underground','پیش از راه‌اندازی معدن چه قطعاتی را سفارش دهیم؟','Which spares should arrive before restart?',
+   'برای هر ماشین، زمان تأمین قطعه را با حداکثر توقف قابل‌تحمل مقایسه کنید. یک قطعهٔ کم‌مصرف با زمان تحویل طولانی ممکن است پیش از اقلام مصرفی به سفارش نیاز داشته باشد.',
+   'Compare the lead time of each part with the downtime the mine can tolerate. A rarely replaced component may need ordering before routine consumables.',
+   'افرا امکان تأمین اقلام ناوگان را بررسی می‌کند. فهرست شماره‌های فنی، تعداد و تاریخ موردنیاز را بفرستید.',
+   'Send Afra part numbers, quantities and required dates for a sourcing review of your fleet spares.',
+   'استعلام قطعات ناوگان','Enquire about fleet spares','']
+  ];
+  function contextCard(url,storyId,source){
+   if(!archive)return '';
+   const b=briefs.find(x=>storyId===x[0]||url.includes(x[0]));
+   if(!b)return '';
+   const pick=i=>esc(b[fa?i:i+1]);
+   return `<div class="af-insight">
+    <a class="af-primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${localized('منبع اصلی','Original source')} · ${esc(source)} ↗</a>
+    <div>${localized('خلاصه و تحلیل','Summary and analysis by')} <a rel="author" href="${link('hb')}">${author}</a></div>
+    <details><summary>${pick(1)}</summary><div class="af-role">${role}</div><p>${pick(3)}</p>
+     <p class="af-sourcing">${pick(5)}</p><a class="af-enquire" href="${esc(link('quote')+b[9])}">${pick(7)}</a></details></div>`;
+  }
   const cards=list.map(([iso,fd,ed,ft,et,fs,es,url,photo,fc,ec,summaryFa,summaryEn,storyId])=>{
    const topic=localized(fc,ec);
    const name=localized(ft,et);
@@ -86,7 +128,8 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
    const month=monthOf(iso);
    const companyNews=url===companyStory[7];
    const eventNews=url===eventStory[7];
-   const storyHref=companyNews?link('news')+'iapex-tehran-2026/':eventNews?link('news')+'tehran-advertising-export-exhibition-1405/':url;
+   const fruitNews=url===agriculturalSlug;
+   const storyHref=fruitNews?link('news')+'afra-agricultural-export-initiative/':companyNews?link('news')+'iapex-tehran-2026/':eventNews?link('news')+'tehran-advertising-export-exhibition-1405/':url;
    if(!photo) return `<li id="${esc(storyId)}" data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
     <a class="af-story" href="${esc(storyHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name+' · '+source)}">
      <div class="af-story-copy" style="grid-column:1/-1">
@@ -95,17 +138,17 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
       <p class="af-story-summary" style="display:block">${esc(summary)}</p>
       <span class="af-story-source">${esc(source)}</span>
      </div>
-    </a></li>`;
+    </a>${contextCard(url,storyId,source)}</li>`;
    return `<li data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
-    <a class="af-story" href="${esc(storyHref)}"${companyNews||eventNews?'':' target="_blank" rel="noopener noreferrer"'} aria-label="${esc(name + (source ? " · " + source : ""))}">
-     <div class="af-story-media" data-caption="${companyNews?localized('تصویر بازدید از نمایشگاه','Exhibition visit photograph'):eventNews?localized('عکس آرشیوی محل نمایشگاه، ۲۰۱۰','Archive venue photograph, 2010'):localized('تصویر موضوعی','Illustrative photo')}">${eventNews?'<img src="'+esc(asset('assets/photos/'+photo+'.webp'))+'" alt="'+esc(localized('محل دائمی نمایشگاه‌های بین‌المللی تهران، عکس آرشیوی ۲۰۱۰','Tehran International Permanent Fairground, archival photograph from 2010'))+'" width="1280" height="720" loading="lazy" decoding="async">':img('assets/photos/'+photo+'.webp',companyNews?localized('دکتر قادر بوداغی در نمایشگاه قطعات خودرو','Dr. Ghadar Boudaghi at the auto parts exhibition'):'')}</div>
+    <a class="af-story" href="${esc(storyHref)}"${companyNews||eventNews||fruitNews?'':' target="_blank" rel="noopener noreferrer"'} aria-label="${esc(name + (source ? " · " + source : ""))}">
+     <div class="af-story-media" data-caption="${fruitNews?localized('عکس آرشیوی مراغه، ۲۰۱۴','Archive: Maragheh, 2014'):companyNews?localized('تصویر بازدید از نمایشگاه','Exhibition visit photograph'):eventNews?localized('عکس آرشیوی محل نمایشگاه، ۲۰۱۰','Archive venue photograph, 2010'):localized('تصویر موضوعی','Illustrative photo')}">${fruitNews?'<img src="'+esc(asset('assets/photos/'+photo+'.webp'))+'" alt="'+esc(localized('سیب‌های سرخ مراغه، عکس آرشیوی ۲۰۱۴','Red apples in Maragheh, Iran, archival photograph from 2014'))+'" width="1280" height="720" loading="lazy" decoding="async">':eventNews?'<img src="'+esc(asset('assets/photos/'+photo+'.webp'))+'" alt="'+esc(localized('محل دائمی نمایشگاه‌های بین‌المللی تهران، عکس آرشیوی ۲۰۱۰','Tehran International Permanent Fairground, archival photograph from 2010'))+'" width="1280" height="720" loading="lazy" decoding="async">':img('assets/photos/'+photo+'.webp',companyNews?localized('دکتر قادر بوداغی در نمایشگاه قطعات خودرو','Dr. Ghadar Boudaghi at the auto parts exhibition'):'')}</div>
      <div class="af-story-copy">
       <${archive?'h2':'h3'} class="af-story-title">${esc(name)}</${archive?'h2':'h3'}>
 
 ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
 `:''}
      </div>
-    </a></li>`;
+    </a>${contextCard(url,storyId,source)}</li>`;
   }).join('');
   const filters=archive?`<details class="af-news-disclosure" data-news-disclosure hidden>
    <summary>${localized('جست‌وجو و فیلتر','Search and filters')}</summary>
@@ -123,8 +166,22 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
    </div><a class="text-link" href="${link('news')}">${l.news}${arrow}</a></div>`;
   return `<section class="af-news ${archive?'af-news-archive':'af-news-preview'}" id="industry-news" aria-labelledby="af-news-title"><div class="container">
    <header class="af-news-head"><div><${archive?'h1':'h2'} id="af-news-title">${title}</${archive?'h1':'h2'}>
-   <p${archive?' class="af-news-intro"':''}>${localized('تجهیزات، پروژه‌ها و بازارهای معدن','Mining equipment, projects and markets')}</p></div>${actions}</header>
-   ${filters}<ul class="af-news-list" ${archive?'':'data-news-list aria-live="off"'}>${cards}</ul>
+   <p${archive?' class="af-news-intro"':''}>${(archive?localized('اخبار شرکت، تجهیزات و بازارهای صنعت','Company news, equipment and industrial markets'):localized('تجهیزات، پروژه‌ها و بازارهای معدن','Mining equipment, projects and markets'))}</p></div>${actions}</header>
+   ${archive?`<style>
+.af-news-archive .af-news-list li:has(.af-insight){display:flex;flex-direction:column;background:#fff;border:1px solid #dcd7ce;border-radius:12px;overflow:hidden}
+.af-news-archive .af-news-list li[hidden]{display:none!important}
+.af-news-archive .af-news-list li:has(.af-insight) a.af-story{height:auto;flex:1 0 auto;border:0;border-radius:0}
+.af-news-archive li:has(.af-insight) .af-story-source{display:none}
+.af-news-archive .af-insight{padding:0 16px 13px;color:#243f46;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.af-news-archive .af-insight a{display:inline-flex;min-height:44px;padding:0;border:0;color:#155866;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.af-news-archive .af-insight .af-primary{display:flex;border-top:1px solid #e6e1d8;color:#75501a}
+.af-insight summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}
+.af-insight details{margin-top:5px;border-top:1px solid #e6e1d8}
+.af-insight .af-role{color:#546465;font-size:14px}
+.af-news-archive .af-insight p{font-size:17px;line-height:1.85;margin:10px 0}
+.af-insight .af-sourcing{border-inline-start:3px solid #ae8241;padding-inline-start:12px}
+.af-insight :is(a,summary):focus-visible{outline:2px solid #155866;outline-offset:2px}
+</style>`:''}${filters}<ul class="af-news-list" ${archive?'':'data-news-list aria-live="off"'}>${cards}</ul>
    
   </div></section>`;
  };

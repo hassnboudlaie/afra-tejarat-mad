@@ -292,6 +292,28 @@
       "changes": "Original WebP embedded in SVG container.",
       "attribution_required": false,
       "representation_note": "Supplied product photograph; no inventory or authenticity claim."
+    },
+    {
+      "file": "assets/photos/afra-maragheh-red-apples-2014.webp",
+      "title": "Maragheh red apples (archival photograph)",
+      "author": "auoob farabi",
+      "source_url": "https://commons.wikimedia.org/wiki/File:(((سیب_مراغه_)))_-_panoramio_(1).jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Wikimedia 2023 version (watermark previously removed); cropped, resized and converted to WebP; derivative CC BY-SA 3.0.",
+      "attribution_required": true,
+      "representation_note": "Maragheh, Iran, 2014; archive photograph, not Afra or its shareholders’ orchard."
+    },
+    {
+      "file": "assets/photos/afra-maragheh-red-apples-2014-og.webp",
+      "title": "Maragheh red apples (social crop)",
+      "author": "auoob farabi",
+      "source_url": "https://commons.wikimedia.org/wiki/File:(((سیب_مراغه_)))_-_panoramio_(1).jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "Wikimedia 2023 version (watermark previously removed); cropped, resized and converted to WebP; derivative CC BY-SA 3.0.",
+      "attribution_required": true,
+      "representation_note": "Maragheh, Iran, 2014; archive photograph, not Afra or its shareholders’ orchard."
     }
   ],
   "license_verification": "Source pages checked with public web retrieval on 2026-10-20. PxHere sources publish their photos as CC0 and permit commercial use. Wikimedia drilling-rig source licenses that image as CC BY 4.0; alternate-hero is CC BY-SA 4.0.",

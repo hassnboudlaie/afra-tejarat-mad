@@ -16,7 +16,7 @@ function publicPath(){
  const u=new URL(canonical),p=u.pathname.replace(/^\/afra-tejarat-mad\//,'/');
  if(!['aframad.com','hassnboudlaie.github.io'].includes(u.hostname)||u.search||u.hash)return '';
  const path=p.replace(/^\/(en|ar|tr|zh)\//,'/');
- if(!/^\/(?:products\/(?:mahle-2294100|epiroc|caterpillar|komatsu|smartroc-d65)|about\/(?:ghadar-boudaghi|hasan-boudlaie)|news\/(?:iapex-tehran-2026|tehran-advertising-export-exhibition-1405|guides\/(?:smartroc-d65-parts|exhibitions-industrial-export)))\/$/.test(path))return '';
+ if(!/^\/(?:products\/(?:mahle-2294100|epiroc|caterpillar|komatsu|smartroc-d65)|about\/(?:ghadar-boudaghi|hasan-boudlaie)|news\/(?:iapex-tehran-2026|tehran-advertising-export-exhibition-1405|afra-agricultural-export-initiative|guides\/(?:smartroc-d65-parts|exhibitions-industrial-export)))\/$/.test(path))return '';
  return p;
 }
 const path=publicPath(),url=path?'https://aframad.com'+path:'';
