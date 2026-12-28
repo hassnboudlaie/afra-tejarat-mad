@@ -846,3 +846,9 @@ body[data-page=home] .af-lookup-brands a:has(img[src$="/epiroc.svg"]){background
 body[data-page=home] .af-lookup-brands li:has(img[src$="/epiroc.svg"]){background:#202625}
 
 #site main a.round-link{min-width:44px;min-height:44px}
+
+/* News is a reading surface. Only a selected destination uses accent styling. */
+body[data-page="news"] #site .afra-dock .afra-dock-link:not([aria-current]){color:white}
+.af-news-archive .af-more .af-headline:focus-visible{outline:2px solid #155866;outline-offset:3px}
+.af-news-archive .af-more .af-reader{scroll-margin-block-start:110px}
+@media print{.af-news-archive .af-more .af-reader:not([open]){display:none}}

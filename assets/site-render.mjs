@@ -120,7 +120,16 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
     <details><summary>${pick(1)}</summary><div class="af-role">${role}</div><p>${pick(3)}</p>
      <p class="af-sourcing">${pick(5)}</p><a class="af-enquire" href="${esc(link('quote')+b[9])}">${pick(7)}</a></details></div>`;
   }
-  const cards=list.map(([iso,fd,ed,ft,et,fs,es,url,photo,fc,ec,summaryFa,summaryEn,storyId])=>{
+  const archiveNotes=[
+   ['fulcrum-strengthens','فولکروم متالز برای خرید حقوق سطحی اراضی بیشتری در محدودهٔ باطله‌های تک‌هیوز در کرکلند لیکِ انتاریو توافق کرده است. دسترسی به زمین یکی از مقدمات بررسی بازیابی مواد از این باطله‌هاست.','Fulcrum Metals signed agreements for additional surface rights at Teck Hughes in Kirkland Lake, Ontario. Land access is one step in evaluating the recovery of minerals from the tailings.'],
+   ['zijin-longking','به گزارش اینترنشنال ماینینگ، شرکت زیجین لانگ‌کینگ ناوگانی از کامیون‌های باتری‌دار مدل ZL150E را به مقصد معدن طلای آکیم در غنا ارسال کرد. برای مقایسهٔ این کامیون‌ها با ناوگان دیزلی، زمان شارژ و بار جابه‌جاشده در هر شیفت اهمیت دارد.','International Mining reported that Zijin Longking shipped ZL150E battery trucks to the Akyem gold mine in Ghana. Charging downtime and tonnes hauled per shift matter when comparing them with a diesel fleet.'],
+   ['normet-to','نورمت برای گسترش تولید و خدمات خود در شهر ایسالمی فنلاند ۷ میلیون یورو سرمایه‌گذاری می‌کند. این شرکت در مجاورت کارخانهٔ فعلی، زمینی ده‌هکتاری با ساختمان تولیدی و اداری خریداری کرده است.','Normet is investing €7 million in production and service facilities in Iisalmi, Finland. It has purchased a ten-hectare site with factory and office space next to its existing plant.'],
+   ['bhp-lundin','بی‌اچ‌پی و لوندین ماینینگ تصمیم نهایی سرمایه‌گذاری در مرحلهٔ نخست پروژهٔ مس و طلای ویکونیا را تصویب کردند. برآورد هزینهٔ این مرحله برای دو شریک در مجموع ۸٫۷ میلیارد دلار است.','BHP and Lundin Mining approved the investment decision for the first stage of the Vicuña copper and gold project. The two partners estimate the combined cost of this stage at $8.7 billion.'],
+   ['3761688','وزارت صنعت، معدن و تجارت سند راهبردی کاربرد هوش مصنوعی را با ۱۴ پروژهٔ پیشران ابلاغ کرد. برای ارزیابی کاربرد این طرح‌ها در یک واحد صنعتی، باید مشخص شود چه داده‌ای لازم است و نتیجه با کدام شاخص عملیاتی سنجیده می‌شود.','Iran’s Ministry of Industry, Mine and Trade announced an AI strategy with 14 flagship projects. Plant managers evaluating an application can start by identifying the data it needs and the operating metric it should improve.'],
+   ['4717295','وزیر صمت از تشکیل شرکت راهبرد معدن و صنایع شمال‌غرب خبر داد. هدف اعلام‌شده، تأمین مالی و اجرای طرح‌های معدنی، به‌ویژه در حوزهٔ طلا و مس، با مشارکت سرمایه‌گذاران مردمی است.','Iran’s industry minister announced a new company to finance and carry out mining projects in the northwest. The proposed model invites individual investors to participate, particularly in gold and copper projects.'],
+   ['3742400','ادارهٔ کل صمت خراسان رضوی برنامهٔ برگزاری نخستین سمپوزیوم بین‌المللی معدن ایران را در مشهد اعلام کرد. گزارش تسنیم به معرفی این رویداد و برنامهٔ اعلام‌شده برای آن می‌پردازد.','The provincial industry authority in Razavi Khorasan announced plans for the first Iran International Mining Symposium in Mashhad. Tasnim’s report covers the event announcement and programme.']
+  ];
+  const entries=list.map(([iso,fd,ed,ft,et,fs,es,url,photo,fc,ec,summaryFa,summaryEn,storyId],index)=>{
    const topic=localized(fc,ec);
    const name=localized(ft,et);
    const source=localized(fs,es);
@@ -130,6 +139,21 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
    const eventNews=url===eventStory[7];
    const fruitNews=url===agriculturalSlug;
    const storyHref=fruitNews?link('news')+'afra-agricultural-export-initiative/':companyNews?link('news')+'iapex-tehran-2026/':eventNews?link('news')+'tehran-advertising-export-exhibition-1405/':url;
+   if(archive && index>=2){
+    const attrs=' data-news-topic="'+esc(topic)+'" data-news-month="'+esc(month)+'" data-news-text="'+esc([name,source,topic,summary||''].join(' '))+'"';
+    if(companyNews||eventNews||fruitNews)return `<li${attrs}><a class="af-headline" href="${esc(storyHref)}">${esc(name)}</a></li>`;
+    const note=archiveNotes.find(x=>url.includes(x[0]));
+    const body=summary||(note&&note[fa?1:2])||'';
+    const visual=photo||(url.includes('metso')?'components':'hero-excavator');
+    const insight=contextCard(url,storyId,source).replace('<details>','<details open>');
+    return `<li${attrs}${storyId?' id="'+esc(storyId)+'"':''}><details class="af-reader" name="af-archive">
+     <summary class="af-headline">${esc(name)}</summary>
+     <div class="af-reading"><time datetime="${esc(iso)}">${esc(localized(fd,ed))}</time>
+      <figure><img src="${esc(asset('assets/photos/'+visual+'.webp'))}" loading="lazy" decoding="async" alt=""><figcaption>${localized('تصویر موضوعی','Illustrative photo')}</figcaption></figure>
+      <p>${esc(body)}</p>
+      ${insight||`<a class="af-primary" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${localized('متن کامل در','Full story at')} ${esc(source)} ↗</a>`}
+     </div></details></li>`;
+   }
    if(!photo) return `<li id="${esc(storyId)}" data-news-topic="${esc(topic)}" data-news-month="${esc(month)}" data-news-text="${esc(name+' '+source+' '+topic+' '+(summary||''))}">
     <a class="af-story" href="${esc(storyHref)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name+' · '+source)}">
      <div class="af-story-copy" style="grid-column:1/-1">
@@ -149,7 +173,9 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
 `:''}
      </div>
     </a>${contextCard(url,storyId,source)}</li>`;
-  }).join('');
+  });
+  const cards=archive?entries.slice(0,2).join(''):entries.join('');
+  const more=archive&&entries.length>2?`<div class="af-more"><h2>${localized('سایر اخبار','More news')}</h2><ul>${entries.slice(2).join('')}</ul></div>`:'';
   const filters=archive?`<details class="af-news-disclosure" data-news-disclosure hidden>
    <summary>${localized('جست‌وجو و فیلتر','Search and filters')}</summary>
    <form class="af-news-filters" data-news-filters hidden>
@@ -181,7 +207,28 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
 .af-news-archive .af-insight p{font-size:17px;line-height:1.85;margin:10px 0}
 .af-insight .af-sourcing{border-inline-start:3px solid #ae8241;padding-inline-start:12px}
 .af-insight :is(a,summary):focus-visible{outline:2px solid #155866;outline-offset:2px}
-</style>`:''}${filters}<ul class="af-news-list" ${archive?'':'data-news-list aria-live="off"'}>${cards}</ul>
+#site .af-news-archive .af-news-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+#site .af-news-archive .af-news-list .af-story-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:1rem;line-height:1.85}
+@media(max-width:760px){#site .af-news-archive .af-news-list{grid-template-columns:1fr}}
+.af-more{margin:2rem auto 1rem}
+.af-more h2{font-size:1.35rem;margin:0;padding:0 0 .65rem;border-bottom:2px solid #273c3b}
+.af-more ul{margin:0;padding:0;list-style:none}
+.af-more li{border-bottom:1px solid #d5d5cd;scroll-margin-top:100px}
+.af-more:not(:has(li:not([hidden]))){display:none}
+.af-more .af-headline{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;font-size:1.075rem;font-weight:650;line-height:1.8;text-decoration:none;padding:14px 0;color:#1b302f;list-style:none}
+.af-more summary::-webkit-details-marker{display:none}
+.af-more .af-headline:after{content:'';flex:none;width:8px;height:8px;margin-inline:5px;border-right:2px solid #49615e;border-bottom:2px solid #49615e;transform:rotate(45deg)}
+.af-more [open]>.af-headline:after{transform:rotate(225deg)}
+.af-more a.af-headline:after{transform:rotate(135deg)}
+html[lang=en] .af-more a.af-headline:after{transform:rotate(-45deg)}
+.af-more .af-headline:hover,.af-more [open]>.af-headline{color:#855a12}
+.af-reading{max-width:740px;margin:auto;padding-block:0 22px;line-height:1.9;font-size:1.08rem}
+.af-reading time,.af-reading figcaption{font-size:.875rem;color:#59605e}
+.af-reading figure{margin:.65rem 0}
+.af-reading img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px}
+.af-reading .af-insight{padding:0}
+.af-reading a.af-primary{color:#155866;text-decoration:underline}
+</style>`:''}${filters}<ul class="af-news-list" ${archive?'':'data-news-list aria-live="off"'}>${cards}</ul>${more}
    
   </div></section>`;
  };
@@ -361,7 +408,7 @@ ${summary?`      <p class="af-story-summary">${esc(summary)}</p>
  ];
  const quickNav='<nav class="afra-dock" aria-label="'+localized('دسترسی سریع','Quick navigation')+'">'+quickLinks.filter(([key])=>['products','quote','contact'].includes(key)).map(([key,label,shape])=>{
   const current=page===key?' aria-current="page"':key==='products'&&['detail','d65'].includes(page)?' aria-current="location"':'';
-  return '<a class="afra-dock-link'+(key==='quote'?' afra-dock-quote':'')+'"'+current+' href="'+link(key)+(lang==='fa'&&key==='network'?'#domestic-clients':'')+'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg><span>'+label+'</span></a>';
+  return '<a class="afra-dock-link'+(key==='quote'&&page!=='news'?' afra-dock-quote':'')+'"'+current+' href="'+link(key)+(lang==='fa'&&key==='network'?'#domestic-clients':'')+'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg><span>'+label+'</span></a>';
  }).join('')+'</nav>';
  const maker=makers.find(m=>m.id===page);
  if(maker){

@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-symbols-20261226-r12';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-news-20261228-r2';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=body.dataset.category||query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -157,6 +157,16 @@ if(page==='news'){
  const filters=document.querySelector('[data-news-filters]');
  const disclosure=document.querySelector('[data-news-disclosure]');
  const reset=filters.querySelector('[data-news-reset]');
+ // Shared archive links should reveal the article, even after a filter change.
+ const revealNews=()=>{
+  const item=document.getElementById(location.hash.slice(1));
+  const reader=item?.querySelector(':scope > details.af-reader');
+  if(!reader)return;
+  if(item.hidden){filters.reset();update()}
+  reader.open=true;
+  requestAnimationFrame(()=>reader.scrollIntoView({block:'start'}));
+ };
+ window.addEventListener('hashchange',revealNews);
  const stories=[...document.querySelectorAll('[data-news-topic]')];
  const status=document.querySelector('[data-news-status]');
  const search=filters.querySelector('#news-search');
@@ -183,6 +193,7 @@ if(page==='news'){
  filters.addEventListener('submit',e=>e.preventDefault());
  filters.addEventListener('reset',()=>setTimeout(update,0));
  update();
+ revealNews();
 }
 if(page==='products'){
  const search=document.getElementById('category-search');
