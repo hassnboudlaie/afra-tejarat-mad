@@ -83,22 +83,22 @@ if(!basic){
  product.insertAdjacentHTML('afterend',
  '<section id="piston" class="depth-only specimen" aria-labelledby="sample-title"><div class="container part-container">'+
  '<div class="part-copy"><img src="'+media+'brand/mahle.png" width="100" alt="MAHLE" loading="lazy">'+
- '<h2 id="sample-title">'+loc('پیستون ماهله برای موتور <bdi>MAN</bdi>','MAHLE piston for MAN engines')+'</h2>'+
+ '<h2 id="sample-title">'+loc('مدل پیستون ماهله برای موتور <bdi>MAN</bdi>','MAHLE piston model for MAN engines')+'</h2>'+
  '<dl><div><dt>'+loc('شماره فنی','Part number')+'</dt><dd dir="ltr">229 41 00</dd></div><div><dt>'+loc('قطر پیستون','Diameter')+'</dt><dd>'+loc('۱۲۸ میلی‌متر','128 mm')+'</dd></div></dl>'+
  '<p>'+loc('سازگاری قطعه به مدل موتور و شماره فنی آن بستگی دارد.','Compatibility depends on the engine model and part number.')+'</p>'+
  '<div class="part-actions"><a href="'+base+'products/mahle-2294100/">'+loc('عکس و مشخصات اصلی','Photo and specifications')+'</a></div></div>'+
  '<div class="model-bay"><div class="model-stage"><img class="specimen-photo" src="'+media+'photos/mahle-2294100-piston.svg" loading="lazy" alt="'+loc('پیستون ماهله','MAHLE piston')+'">'+
  '<div class="model-grab" tabindex="0" role="group" aria-label="'+loc('برای چرخاندن مدل، آن را بکشید یا از کلیدهای جهت استفاده کنید','Drag the model or use arrow keys to rotate')+'"></div>'+
  '<button class="model-reset" aria-label="'+loc('بازنشانی زاویه','Reset view')+'">'+icons.reset+'</button>'+
- '<div class="model-label">'+icons.rotate+loc('برای چرخاندن بکشید','Drag to rotate')+'</div></div>'+
+ '</div>'+
  '<div class="part-ctrl"><button data-part="0" aria-pressed="true">'+loc('مونتاژشده','Assembled')+'</button><button data-part="1" aria-pressed="false">'+loc('نمای بازشده','Exploded view')+'</button></div>'+
- '<p class="caption">'+loc('مدل سه‌بعدی برای نمایش اجزاست. ابعاد را از روی تصویر نسنجید.','The model illustrates the components and is not to scale.')+'</p></div></div></section>');
+ '</div></div></section>');
  const market=$('.af-bod-markets');
  if(!market || !$('#home-markets-title'))return;
  market.insertAdjacentHTML('beforebegin','<section id="trade-map" class="depth-only globe-band"><div class="container map-layout"><div class="gtext">'+
   '<h2>'+$('#home-markets-title').textContent+'</h2><div class="trade-select" role="group" aria-label="'+loc('انتخاب بازار','Select market')+'"></div>'+
   '<p id="trade-info" aria-live="polite"></p><div class="gcta"><a id="open-market" href="'+base+'markets/">'+loc('اطلاعات بازار','Market details')+'</a><a href="'+base+'how-we-work/">'+loc('نحوهٔ همکاری','How we work')+'</a></div></div>'+
-  '<div class="globe-view"><canvas class="map" role="group" tabindex="0" aria-label="'+loc('کرهٔ زمین، برای چرخاندن بکشید یا از کلیدهای جهت استفاده کنید','Globe, drag to rotate or use the arrow keys')+'"></canvas><button class="map-reset" aria-label="'+loc('بازنشانی نقشه','Reset globe')+'">'+icons.reset+'</button><span class="map-note">'+loc('مسیرها شماتیک‌اند','Illustrative routes')+'</span></div></div></section>');
+  '<div class="globe-view"><canvas class="map" role="group" tabindex="0" aria-label="'+loc('کرهٔ زمین، برای چرخاندن بکشید یا از کلیدهای جهت استفاده کنید','Globe, drag to rotate or use the arrow keys')+'"></canvas><button class="map-reset" aria-label="'+loc('بازنشانی نقشه','Reset globe')+'">'+icons.reset+'</button></div></div></section>');
  const gallery=$('.af-bod-about .af-gallery');
  if(gallery && 'ResizeObserver' in window){gallery.classList.add('gallery-depth');tilt(gallery)}
  const lazy=(el,fn,immediate=false)=>{
@@ -112,16 +112,16 @@ if(!basic){
  };
  const go=lazy($('#piston'),()=>import('./model.mjs').then(m=>m.mount($('.model-bay'),lang)).catch(()=>$('.model-bay').classList.add('photo-mode')));
  $$('a[href="#piston"]').forEach(a=>a.addEventListener('click',go));
- lazy($('#trade-map'),()=>import('./globe.mjs?v=4').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
+ lazy($('#trade-map'),()=>import('./globe.mjs?v=5').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
 } else {
  const intro=$('.intl-hero');
  if(intro){equipment(intro,true);root.dataset.view='depth';}
  const markets=$('#markets');
- if(markets && !('IntersectionObserver' in window)){import('./globe.mjs?v=4').then(m=>m.regional(markets,lang)).catch(()=>{});}
+ if(markets && !('IntersectionObserver' in window)){import('./globe.mjs?v=5').then(m=>m.regional(markets,lang)).catch(()=>{});}
  else if(markets){
   const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();
-   import('./globe.mjs?v=4').then(m=>m.regional(markets,lang)).catch(()=>{});
+   import('./globe.mjs?v=5').then(m=>m.regional(markets,lang)).catch(()=>{});
   },{rootMargin:'260px'});observer.observe(markets);
  }
 

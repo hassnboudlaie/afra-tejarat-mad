@@ -26,7 +26,7 @@ export function mount(node,lang,links){
  [52,35,pick('ایران','Iran'),pick('بررسی نیاز فنی و تجاری مشتریان صنعتی و هماهنگی پروژه در ایران.','Reviewing technical requirements and coordinating industrial projects in Iran.')],
  [34,40,pick('ترکیه','Türkiye'),pick('پیگیری استعلام از تأمین‌کنندگان ترکیه و هماهنگی تحویل قطعه.','Following up on quotations from suppliers in Türkiye and coordinating delivery.')],
  [113,32,pick('چین','China'),pick('شناسایی سازندگان تجهیزات و قطعات در چین و بررسی امکان تأمین.','Identifying Chinese manufacturers and checking sources for parts and equipment.')],
- [53,24,pick('خلیج فارس','Gulf region'),pick('برای بررسی گزینه‌های حمل در منطقهٔ خلیج فارس، مبدأ، مقصد و زمان تحویل را اعلام کنید.','Specify origin, destination and delivery dates to compare freight options in the Gulf region.')]
+ [53,24,pick('خلیج فارس','Gulf region'),pick('هماهنگی خدمات حمل در منطقهٔ خلیج فارس.','Freight coordination in the Gulf region.')]
  ];
  const buttons=node.querySelector('.trade-select'), info=node.querySelector('#trade-info'), cta=node.querySelector('#open-market');
  const canvas=node.querySelector('canvas'), ctx=canvas.getContext('2d');
@@ -132,7 +132,7 @@ export function mount(node,lang,links){
    return;
   }
   info.textContent=places[i][3];cta.href=links[i];cta.target='_blank';cta.rel='noopener noreferrer';
-  cta.textContent=i===3?pick('استعلام حمل','Freight enquiry'):pick('اطلاعات بازار','Market details');
+  cta.textContent=pick('اطلاعات بازار','Market details');
   rotate(...[[62,30],[38,34],[89,29],[55,21]][sel],skip);
  }
  places.forEach(([a,b,label],i)=>{
@@ -162,17 +162,17 @@ export function mount(node,lang,links){
 
 
 const markets={
- ar:['إيران','الصين','تركيا','العراق','إعادة ضبط العرض','المسارات توضيحية'],
- tr:['İran','Çin','Türkiye','Irak','Görünümü sıfırla','Rotalar temsilidir'],
- zh:['伊朗','中国','土耳其','伊拉克','重置视图','线路仅为示意']
+ ar:['إيران','الصين','تركيا','العراق','إعادة ضبط العرض'],
+ tr:['İran','Çin','Türkiye','Irak','Görünümü sıfırla'],
+ zh:['伊朗','中国','土耳其','伊拉克','重置视图']
 };
 export function regional(node,lang){
  const group=node.querySelector('.intl-markets'),list=markets[lang];
  if(!list||group?.children.length!==4)return;
  const view=document.createElement('div');view.className='globe-view';
- view.innerHTML='<canvas class="map" role="group" tabindex="0"></canvas><button type="button" class="map-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg></button><span class="map-note"></span>';
+ view.innerHTML='<canvas class="map" role="group" tabindex="0"></canvas><button type="button" class="map-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg></button>';
  view.querySelector('canvas').setAttribute('aria-label',node.querySelector('h2').textContent);
- view.querySelector('button').setAttribute('aria-label',list[4]);view.querySelector('span').textContent=list[5];
+ view.querySelector('button').setAttribute('aria-label',list[4]);
  for(const item of Array.from(group.children)){
   const btn=document.createElement('button');btn.type='button';
   btn.textContent=item.querySelector('h3').textContent;item.replaceWith(btn);
