@@ -4,7 +4,7 @@ import {attachSocialPreviews} from './social-preview.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {management,renderSite,pages,routes,esc,retireRfq,legacyRfqPage} from '../assets/site-render.mjs';
+import {management,renderSite,pages,routes,esc,retireRfq,mobileNav,legacyRfqPage} from '../assets/site-render.mjs';
 const dir=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const d=JSON.parse(fs.readFileSync(path.join(dir,'content/site.json'))),credits=JSON.parse(fs.readFileSync(path.join(dir,'assets/photo-credits.json'))).photos;
 const origin='https://hassnboudlaie.github.io/afra-tejarat-mad/';
@@ -43,9 +43,29 @@ attachSocialPreviews(dir,origin);
 attachHolidayPreloads(dir);
 attachHomeDepth(dir);
 // Apply to all public static pages, including regional and editorial generators.
-function cleanPublic(folder){for(const item of fs.readdirSync(folder,{withFileTypes:true})){const file=path.join(folder,item.name);if(item.isDirectory())cleanPublic(file);else if(item.name.endsWith('.html')){const old=fs.readFileSync(file,'utf8'),clean=retireRfq(old);if(clean!==old)fs.writeFileSync(file,clean);}}}
+function cleanPublic(folder){
+ for(const item of fs.readdirSync(folder,{withFileTypes:true})){
+  const file=path.join(folder,item.name);
+  if(item.isDirectory()){cleanPublic(file);continue}
+  if(!item.name.endsWith('.html'))continue;
+  const old=fs.readFileSync(file,'utf8');
+  let clean=retireRfq(old);
+  const parts=path.relative(dir,file).split(path.sep);
+  const lang=['zh','ar','tr','en'].includes(parts[0])?parts[0]:'fa';
+  if(!clean.includes('class="afra-dock"') && (parts.includes('news') || (parts.length===2 && ['ar','zh','tr'].includes(lang)))){
+   const prefix='../'.repeat(parts.length-1);
+   const nav=mobileNav(lang,prefix,parts.includes('news')?'article':'home');
+   clean=clean.replace('</body>',nav+'</body>');
+  }
+  if(clean.includes('class="afra-dock"')&&!clean.includes('assets/dock.css')){
+   const css='../'.repeat(parts.length-1)+'assets/dock.css?v=1';
+   clean=clean.replace('</head>','<link rel="stylesheet" href="'+css+'"></head>');
+  }
+  if(clean!==old)fs.writeFileSync(file,clean);
+ }
+}
 for(const folder of ['about','capabilities','contact-us','credits','en','zh','tr','ar','how-we-work','markets','news','privacy','products'])cleanPublic(path.join(dir,folder));
-const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')));
+const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')).replace('</head>','<link rel="stylesheet" href="./assets/dock.css?v=1"></head>'));
 for(const lang of ['fa','en']){const folder=path.join(dir,lang==='en'?'en':'','request-quote');fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(path.join(folder,'index.html'),legacyRfqPage(lang));}
 
 fs.writeFileSync(path.join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>\n');

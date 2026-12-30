@@ -135,16 +135,27 @@ ok(depthClient.includes("const [source,parts]=$$('.spin-source a',panel)"),'360 
 ok(!depthClient.includes("!$('.af-lookup-rfq')"),'360 viewer must not depend on retired RFQ');
 
 
-// Execute the actual equipment() function with a DOM contract, then switch all models.
+// Exercise the real frame selection and navigation logic, including wraparound.
 for(const lang of ['fa','en','ar','tr','zh']){
- function element(){return {children:[],attrs:{},append(e){this.children.push(e)},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]??null},replaceChildren(...e){this.children=e}}}
- const nav=element(),pane=element(),a=element(),parts=element(),parent=element();
- parent.after=parent.prepend=function(e){this.children.push(e)};
- const context={lang,parent,document:{createElement:()=>element()},$:(selector)=>selector==='.spin-window'?pane:nav,$$:()=>[a,parts]};
+ function element(){return {children:[],attrs:{},style:{setProperty(){}},classList:{add(){},remove(){}},append(e){this.children.push(e)},prepend(e){this.children.unshift(e)},after(e){this.children.push(e)},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},getAttribute(k){return this.attrs[k]??null},replaceChildren(...e){this.children=e}}}
+ const nav=element(),pane=element(),a=element(),parts=element(),parent=element(),prev=element(),next=element(),range=element(),requests=[];
+ const context={lang,parent,document:{createElement:()=>element()},navigator:{},window:{},matchMedia:()=>({matches:true}),
+  setTimeout:()=>0,clearTimeout(){},devicePixelRatio:1,
+  Image:class{set src(url){requests.push(url);this.url=url;this.onload()}},
+  $:(selector)=>selector==='.spin-window'?pane:selector==='.spin-nav'?nav:selector==='.spin-ruler input'?range:element(),
+  $$:selector=>selector==='.spin-source a'?[a,parts]:[prev,next]};
  try{
   vm.runInNewContext(depthClient.slice(depthClient.indexOf('function equipment('),depthClient.indexOf('function enhance('))+'\nequipment(parent, !["fa","en"].includes(lang));',context);
-  ok(nav.children.length===3&&pane.children.length===1&&pane.children[0].src.includes('Exterior'),lang+': initial 360 equipment viewer missing');
-  for(const [i,button] of nav.children.entries()){button.onclick();ok(button.attrs['aria-pressed']==='true'&&pane.children.length===1&&pane.children[0].src.includes(['777','320NA','MD6250'][i]),lang+': equipment model switch '+i);}
+  ok(nav.children.length===3&&pane.children.length===1&&a.href.includes('Exterior'),lang+': missing 360 viewer');
+  for(const [i,button] of nav.children.entries()){
+   button.onclick();
+   ok(button.attrs['aria-pressed']==='true'&&pane.children[0].url.includes(['777_05B','320_NA','MD6250'][i]),lang+': equipment model switch '+i);
+   const sequence=new Set();
+   for(let j=0;j<36;j++){sequence.add(pane.children[0].url);next.onclick()}
+   ok(sequence.size===36&&sequence.values().next().value===pane.children[0].url,lang+': 360 frame wrap '+i);
+  }
+  const doc=fs.readFileSync(path.join(root,lang==='fa'?'':lang,'index.html'),'utf8');
+  ok([...doc.matchAll(/data-dest="([^"]+)"/g)].map(m=>m[1]).join(',')==='home,products,markets,news,contact',lang+': quick navigation mismatch');
  }catch(e){failures.push(lang+': equipment viewer threw '+e.message)}
 }
 

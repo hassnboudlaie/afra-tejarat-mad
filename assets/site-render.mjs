@@ -41,6 +41,32 @@ labels.fa.trade="خدمات بازرگانی";
 labels.en.trade="Trade services";
 labels.en.news="News archive";
 export const getLabels = lang => labels[lang==='en'?'en':'fa'];
+// Five destinations, shared by prerendered pages, article templates and the live CMS.
+export function mobileNav(lang,root,page){
+ const labels={
+  fa:['خانه','کالاها','بازارها','اخبار','تماس','دسترسی سریع'],
+  en:['Home','Products','Markets','News','Contact','Quick navigation'],
+  ar:['الرئيسية','المنتجات','الأسواق','الأخبار','اتصال','التنقل السريع'],
+  zh:['首页','产品','市场','新闻','联系','快捷导航'],
+  tr:['Ana sayfa','Ürünler','Pazarlar','Haberler','İletişim','Hızlı erişim']
+ }[lang];
+ const keys=['home','products','markets','news','contact'];
+ const shapes=[
+  '<path d="M3 10 12 3l9 7v10H15v-7H9v7H3z"/>',
+  '<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v10M7.5 5l9 4"/>',
+  '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  '<path d="M5 19V4h16v15a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V8h3M9 8h8M9 12h8M9 16h5"/>',
+  icons.phone
+ ];
+ const active=['detail','d65','cat','komatsu','epiroc','mahlePiston'].includes(page)?'products':page==='network'?'markets':page==='article'?'news':page;
+ const regional=!['fa','en'].includes(lang);
+ const prefix=root+(lang==='fa'?'':lang+'/');
+ return '<nav class="afra-dock" aria-label="'+labels[5]+'">'+keys.map((key,i)=>{
+  const url=regional?(key==='news'?root+'en/news/':prefix+(key==='home'?'':'#'+key)):prefix+routes[key];
+  const state=active===key?' aria-current="'+(page===key?'page':'location')+'"':'';
+  return '<a class="afra-dock-link" data-dest="'+key+'"'+state+' href="'+url+'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shapes[i]+'</svg><span>'+labels[i]+'</span></a>';
+ }).join('')+'</nav>';
+}
 // Public RFQ was retired; preserve useful catalogue links and direct contact.
 export function retireRfq(html){
  html=html.replace(/<section\b[^>]*id="inquiry"[^>]*>[\s\S]*?<\/section>/gi,'')
@@ -60,12 +86,12 @@ export function retireRfq(html){
   if(/class="round-link"/.test(attrs))return replaceHref('contact-us/');
   return '';
  });
- return html.replace(/(assets\/(?:site|management|home-bodaghi|depth\/afra|international|brand-strip|compact-footer|company-news|event-article|buying-guides|holiday-greeting|commercial-type|article-share)\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=afra-palette-20261230')
+ return html.replace(/(assets\/(?:site|management|home-bodaghi|depth\/afra|international|brand-strip|compact-footer|company-news|event-article|buying-guides|holiday-greeting|commercial-type|article-share)\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=afra-studio-20261230a')
   .replace(/\sdata-quote="[^"]*"\sdata-action="[^"]*"/g,'')
   .replace('<p>شمارهٔ فنی یا مدل دستگاه را برای بررسی بفرستید.</p>','')
   .replace('<p>Include the part number or equipment model in your inquiry.</p>','')
-  .replace(/(assets\/site\.mjs\?v=)[^"']+/g,'$1afra-palette-20261230')
-  .replace(/(assets\/showcase\.mjs\?v=)[^"']+/g,'$1afra-palette-20261230');
+  .replace(/(assets\/site\.mjs\?v=)[^"']+/g,'$1afra-studio-20261230a')
+  .replace(/(assets\/showcase\.mjs\?v=)[^"']+/g,'$1afra-studio-20261230a');
 }
 export function legacyRfqPage(lang){
  const en=lang==='en', title=en?'Contact Afra':'تماس با افرا',target='../contact-us/';
@@ -428,19 +454,7 @@ html[lang=en] .af-more a.af-headline:after{transform:rotate(-45deg)}
  if(page==='credits') body=`${sectionHero(l.creditTitle,l.creditIntro,'assets/photos/components.webp')}<section class="section"><div class="container credits-grid">${credits.map(c=>`<article class="credit-card" id="${esc(c.file.split('/').pop().replace('.webp',''))}">${img(c.file,lang==='en'?c.title:esc(d.categories.find(x=>x.image===c.file)?.title.fa||'تصویر صنعتی دارای مجوز'))}<div><h2 dir="ltr">${esc(c.title)}</h2><p dir="ltr">${esc(c.author)}</p><div class="credit-links"><a href="${esc(c.source_url)}" target="_blank" rel="noopener">${l.source} ↗</a><a href="${esc(c.license_url)}" target="_blank" rel="noopener">${l.license}: ${esc(c.license)} ↗</a></div><p class="caption">${l.changes}</p></div></article>`).join('')}</div></section>`;
  if(page==='privacy') body=`${sectionHero(l.privacyTitle,'','assets/photos/industrial-piping.webp')}<section class="section"><div class="container narrow"><p class="large-copy">${l.privacyBody}</p>${btn('quote',l.quote)}</div></section>`;
  const footer=`<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand footer-logo" href="${link('home')}" aria-label="${esc(t(d.company.name))} — ${l.home}"><img src="${root}assets/brand/afra-logo-industrial.svg" width="220" height="78" alt="${esc(t(d.company.name))}"></a></div><div class="footer-contact"><h2>${l.contact}</h2><a href="mailto:${esc(d.company.email)}" dir="ltr">${esc(d.company.email)}</a>${officePhones.map(contactNumber).join('')}${d.company.mobile?contactNumber(d.company.mobile):''}<p>${esc(t(d.company.address))}</p></div></div><div class="container footer-bottom"><span>© 2026 ${l.rights}</span><div><a href="${link('privacy')}">${l.privacy}</a><a href="${link('credits')}">${l.credits}</a></div></div></footer>`;
- const quickLinks=[
-  ['home',localized('خانه','Home'),'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4a1 1 0 0 1-1-1V10Z"/>'],
-  ['products',localized('کالاها','Products'),'<path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4M12 11v10m-4.5-16 9 4"/>'],
-  ['quote',localized('استعلام','Quote'),'<path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 3h6v4H9zM8 11h8M8 15h8M8 19h5"/>'],
-  ['network',localized('مشتریان افرا','Network'),'<circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10 8l-4 7m8-7 4 7M8 18h8"/>'],
-  ['news',localized('اخبار','News'),'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>'],
-  ['about',localized('درباره افرا','About Afra'),'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/>'],
-  ['contact',localized('تماس','Contact'),icons.phone]
- ];
- const quickNav='<nav class="afra-dock" aria-label="'+localized('دسترسی سریع','Quick navigation')+'">'+quickLinks.filter(([key])=>['products','quote','contact'].includes(key)).map(([key,label,shape])=>{
-  const current=page===key?' aria-current="page"':key==='products'&&['detail','d65'].includes(page)?' aria-current="location"':'';
-  return '<a class="afra-dock-link'+(key==='quote'&&page!=='news'?' afra-dock-quote':'')+'"'+current+' href="'+link(key)+(lang==='fa'&&key==='network'?'#domestic-clients':'')+'"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shape+'</svg><span>'+label+'</span></a>';
- }).join('')+'</nav>';
+ const quickNav=mobileNav(lang,root,page);
  const maker=makers.find(m=>m.id===page);
  if(maker){
   const title=fa?'قطعات '+maker.fa:maker.name+' spare parts';

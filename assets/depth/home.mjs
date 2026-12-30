@@ -18,30 +18,172 @@ function equipment(parent,regional=false){
   zh:['矿用卡车','挖掘机','钻机','完整视图','卡特彼勒配件']
  }[lang];
  const models=['777','320','MD6250'];
+ // The spin sets remain hosted by Caterpillar. Each has 36 distinct camera angles.
+ const rows=[['777_05B_Off-Highway_Truck_High_',36,2],['320_NA_exterior_',35,3],['MD6250_Mining_Drill_Config1_High_',36,2]];
+ const captions={
+  fa:['زاویه قبلی','زاویه بعدی','تمام‌صفحه','بستن','تصاویر در دسترس نیستند'],
+  en:['Previous angle','Next angle','Full screen','Close','Images unavailable'],
+  ar:['الزاوية السابقة','الزاوية التالية','ملء الشاشة','إغلاق','الصور غير متاحة'],
+  tr:['Önceki açı','Sonraki açı','Tam ekran','Kapat','Görseller mevcut değil'],
+  zh:['上一个角度','下一个角度','全屏','关闭','图片暂不可用']
+ }[lang];
  const panel=document.createElement('section');
  panel.className='af-spin '+(regional?'regional-spin':'quarry depth-only');
  panel.setAttribute('aria-label','Caterpillar 360°');
- panel.innerHTML='<div class="spin-body"><div class="spin-window"></div><div class="spin-nav"></div><div class="spin-source"><a target="_blank" rel="noopener noreferrer"></a><a></a></div></div>';
+ const glyph=(d)=>'<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+ const expand=glyph('M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
+ panel.innerHTML='<div class="spin-body"><div class="spin-studio">'+
+  '<div class="spin-window" role="group" tabindex="0"></div>'+
+  '<div class="spin-source"><a target="_blank" rel="noopener noreferrer"></a><a></a></div>'+
+  '<button class="spin-expand" type="button" aria-label="'+captions[2]+'">'+expand+'</button>'+
+  '<div class="spin-ruler" dir="ltr"><button type="button" aria-label="'+captions[0]+'">'+glyph('M15 5l-7 7 7 7')+'</button><input type="range" min="0" max="35" step="1" value="0" aria-label="360°"><button type="button" aria-label="'+captions[1]+'">'+glyph('M9 5l7 7-7 7')+'</button></div>'+
+  '</div><div class="spin-nav"></div></div>';
  const pane=$('.spin-window',panel),nav=$('.spin-nav',panel);
  const [source,parts]=$$('.spin-source a',panel);
+ const studio=$('.spin-studio',panel),toggle=$('.spin-expand',panel),range=$('.spin-ruler input',panel);
+ const [prev,next]=$$('.spin-ruler button',panel);
  parts.href=(regional?'../en/':'./')+'products/caterpillar/';parts.textContent=labels[4];
+ const dialog=document.createElement('dialog');dialog.className='af-spin-modal';
+ dialog.setAttribute('aria-label','Caterpillar 360°');
+ panel.append(dialog);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),limited=navigator.connection?.saveData;
+ let active=-1,index=0,sequence=0,dragging=null,autoTimer,settleTimer,firstTimer;
+ let pictures=new Map(),loads=new Map(),queue=[],pending=0,shown=-1,sharp=false,firstPaint=true,automatic=true;
+ const cycle=n=>(n%36+36)%36;
+ function frameURL(n,width){
+  const [prefix,last,digits]=rows[active];
+  return 'https://s7d2.scene7.com/is/image/Caterpillar/'+prefix+String(last-n).padStart(digits,'0')+'?wid='+width+'&fmt=jpg&qlt=92';
+ }
+ function present(img,n,fine){
+  if(index!==n||shown===n&&sharp&&!fine)return;
+  clearTimeout(firstTimer);
+  pane.replaceChildren(img);pane.removeAttribute('aria-busy');
+  studio.classList.remove('unavailable');studio.classList.add('loaded');
+  shown=n;sharp=fine;
+  if(firstPaint){
+   firstPaint=false;
+   if(automatic&&!limited&&!reduced.matches){
+    // One short introductory turn. A touch, keystroke or click takes over immediately.
+    const end=cycle(n+4);
+    const tick=()=>{
+     if(!automatic||document.hidden||index===end||reduced.matches||!studio.isConnected)return;
+     const dest=cycle(index+1);
+     if(!pictures.has(dest)){request(dest);return}
+     select(dest);
+     autoTimer=setTimeout(tick,165);
+    };
+    autoTimer=setTimeout(tick,950);
+   }
+  }
+ }
+ function request(n,fine=false){
+  const width=fine?(dialog.open?2000:Math.min(1440,Math.max(960,Math.round(pane.clientWidth*(devicePixelRatio||1)/160)*160))):(limited?480:800);
+  const key=n+':'+width;
+  if(loads.has(key)){const existing=loads.get(key);if(fine)existing.then(img=>{if(img&&loads.get(key)===existing)present(img,n,true)});return existing}
+  const token=sequence;
+  const job=new Promise(resolve=>{
+   const img=new Image();
+   img.alt='Cat '+models[active]+' · '+labels[active];img.draggable=false;img.decoding='async';
+   img.fetchPriority=(n===index?'high':'low');
+   img.onload=()=>{
+    if(token===sequence){
+     if(!fine)pictures.set(n,img);
+     present(img,n,fine);
+    }
+    resolve(img);
+   };
+   img.onerror=()=>{if(token===sequence)loads.delete(key);resolve(false)};
+   img.src=frameURL(n,width);
+  });
+  loads.set(key,job);
+  return job;
+ }
+ function fill(){
+  const token=sequence;
+  while(pending<3&&queue.length){
+   const n=queue.shift();
+   if(pictures.has(n))continue;
+   pending++;
+   request(n).finally(()=>{if(token===sequence){pending--;fill()}});
+  }
+ }
+ function select(n){
+  index=cycle(n);range.value=String(index);range.setAttribute('aria-valuetext',index*10+'°');
+  range.style.setProperty('--pos',index/35*100+'%');
+  if(shown!==index)sharp=false;
+  const current=pictures.get(index);
+  if(current)present(current,index,false);
+  else request(index);
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(()=>{if(!dragging&&studio.isConnected)request(index,true)},160);
+  const count=limited?1:(automatic?5:9);
+  queue=[];
+  for(let k=1;k<=count;k++)queue.push(cycle(index+k),cycle(index-k));
+  fill();
+ }
+ function takeOver(){automatic=false;clearTimeout(autoTimer)}
+ function step(d){takeOver();select(index+d)}
  function show(i){
-  if(nav.children[i].getAttribute('aria-pressed')==='true')return;
+  if(active===i)return;
+  clearTimeout(autoTimer);clearTimeout(firstTimer);clearTimeout(settleTimer);
+  if(active!==-1)takeOver();
+  sequence++;active=i;shown=-1;firstPaint=true;sharp=false;
+  pictures.clear();loads.clear();queue=[];pending=0;dragging=null;
+  studio.classList.remove('loaded','unavailable');
+  const name='Cat '+models[i]+' · '+labels[i]+' 360°';
+  pane.setAttribute('aria-label',name);range.setAttribute('aria-label',name);
+  pane.setAttribute('aria-busy','true');pane.replaceChildren();
   Array.from(nav.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
-  source.href=sources[i];source.textContent='Cat '+models[i]+' · 360° ↗';
+  source.href=sources[i];source.textContent='CAT '+models[i]+'   /   360°';
   source.setAttribute('aria-label',labels[3]+' Cat '+models[i]+' 360°');
-  const viewer=document.createElement('iframe');
-  viewer.src=sources[i];viewer.title='Cat '+models[i]+' · '+labels[i]+' 360°';
-  viewer.allowFullscreen=true;viewer.referrerPolicy='no-referrer';
-  viewer.loading=regional?'lazy':'eager';
-  pane.replaceChildren(viewer);
+  firstTimer=setTimeout(()=>{
+   if(shown!==-1)return;
+   const photo=new Image();photo.alt=labels[i];photo.className='spin-local';
+   photo.src=media+'photos/'+['afra-cat-800','hero-excavator','drilling-rig-800'][i]+'.webp';
+   pane.replaceChildren(photo);pane.removeAttribute('aria-busy');
+   studio.classList.add('unavailable');
+  },4600);
+  select(automatic?0:4);
  }
  models.forEach((name,i)=>{
   const button=document.createElement('button');button.type='button';
   button.textContent=labels[i];button.onclick=()=>show(i);nav.append(button);
  });
+ prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ range.oninput=()=>{takeOver();select(Number(range.value))};
+ pane.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();takeOver();
+  select(e.key==='Home'?0:e.key==='End'?35:index+(e.key==='ArrowRight'?1:-1));
+ };
+ pane.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  takeOver();dragging={id:e.pointerId,x:e.clientX,n:index};pane.setPointerCapture(e.pointerId);
+ };
+ pane.onpointermove=e=>{
+  if(dragging?.id!==e.pointerId)return;
+  const n=cycle(dragging.n+Math.round((e.clientX-dragging.x)*28/pane.clientWidth));
+  if(n!==index)select(n);
+ };
+ pane.onlostpointercapture=()=>{dragging=null;select(index)};
+ const body=$('.spin-body',panel);
+ toggle.onclick=()=>{
+  takeOver();
+  if(dialog.open){dialog.close();return}
+  if(!dialog.showModal){source.click();return}
+  dialog.append(studio);dialog.showModal();
+  toggle.setAttribute('aria-label',captions[3]);toggle.innerHTML=glyph('M5 5l14 14M19 5 5 19');toggle.focus();
+  request(index,true);
+ };
+ dialog.onclose=()=>{
+  body.prepend(studio);toggle.innerHTML=expand;
+  toggle.setAttribute('aria-label',captions[2]);toggle.focus({preventScroll:true});
+ };
  if(regional)parent.after(panel);else parent.prepend(panel);
- show(0);
+ if(regional&&'IntersectionObserver' in window){
+  const near=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){near.disconnect();if(active<0)show(0)}},{rootMargin:'480px'});
+  near.observe(panel);
+ }else show(0);
 }
 
 function enhance(){
@@ -110,18 +252,18 @@ if(!basic){
   if(immediate)load();
   return load;
  };
- const go=lazy($('#piston'),()=>import('./model.mjs').then(m=>m.mount($('.model-bay'),lang)).catch(()=>$('.model-bay').classList.add('photo-mode')));
+ const go=lazy($('#piston'),()=>import('./model.mjs?v=studio1').then(m=>m.mount($('.model-bay'),lang)).catch(()=>$('.model-bay').classList.add('photo-mode')));
  $$('a[href="#piston"]').forEach(a=>a.addEventListener('click',go));
- lazy($('#trade-map'),()=>import('./globe.mjs?v=5').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
+ lazy($('#trade-map'),()=>import('./globe.mjs?v=6').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
 } else {
  const intro=$('.intl-hero');
  if(intro){equipment(intro,true);root.dataset.view='depth';}
  const markets=$('#markets');
- if(markets && !('IntersectionObserver' in window)){import('./globe.mjs?v=5').then(m=>m.regional(markets,lang)).catch(()=>{});}
+ if(markets && !('IntersectionObserver' in window)){import('./globe.mjs?v=6').then(m=>m.regional(markets,lang)).catch(()=>{});}
  else if(markets){
   const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();
-   import('./globe.mjs?v=5').then(m=>m.regional(markets,lang)).catch(()=>{});
+   import('./globe.mjs?v=6').then(m=>m.regional(markets,lang)).catch(()=>{});
   },{rootMargin:'260px'});observer.observe(markets);
  }
 

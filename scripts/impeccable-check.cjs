@@ -77,29 +77,45 @@ async function main(){
       }
       console.log("PASS FA/EN mobile menu keyboard navigation");
      }
-     if(width===390){
-      await page.goto("http://127.0.0.1:"+server.address().port+"/request-quote/",{waitUntil:"domcontentloaded"});
-      await page.waitForFunction(()=>document.body.dataset.ready==="true",{timeout:20000});
-      await page.locator("#rfq-extra summary").click();
-      await page.locator("#rfq-name").fill("آزمون کاربر");
-      await page.locator("#rfq-company").fill("شرکت نمونه");
-      await page.locator("#rfq-contact").fill("test@example.invalid");
-      await page.locator("#rfq-category").selectOption("mining");
-      await page.locator("#rfq-item").fill("نمونه قطعه");
-      await page.locator("#rfq-qty").fill("10 عدد");
-      await page.reload({waitUntil:"domcontentloaded"});
-      await page.waitForFunction(()=>document.body.dataset.ready==="true",{timeout:20000});
-      assert.equal(await page.locator("#rfq-company").inputValue(),"شرکت نمونه","RFQ draft should be restored");
-      assert.match(await page.locator("#form-status").textContent(),/بازیابی شد/,"RFQ restore feedback missing");
-      await page.locator("#rfq-form button[type=submit]").click();
-      assert.equal(await page.locator("#rfq-review:visible").count(),1,"RFQ review step missing");
-      await page.locator("#edit-rfq").click();
-      await page.locator("#clear-draft").click();
-      assert.equal(await page.locator("#rfq-company").inputValue(),"","RFQ clear draft failed");
-      await page.reload({waitUntil:"domcontentloaded"});
-      await page.waitForFunction(()=>document.body.dataset.ready==="true",{timeout:20000});
-      assert.equal(await page.locator("#rfq-company").inputValue(),"","Deleted draft must not return");
-      console.log("PASS RFQ restored draft, review, edit and clear");
+     if(repo==="afra-tejarat-mad"&&width===390){
+      const start="http://127.0.0.1:"+server.address().port+"/";
+      for(const lang of ["","en/","ar/","tr/","zh/"]){
+       await page.goto(start+lang,{waitUntil:"domcontentloaded"});
+       const bar=page.locator('.afra-dock'),items=bar.locator('a');
+       await bar.waitFor({state:"visible"});
+       assert.deepEqual(await items.evaluateAll(links=>links.map(a=>a.dataset.dest)),['home','products','markets','news','contact']);
+       assert.ok(await items.evaluateAll(links=>links.every(a=>a.clientWidth>=44&&a.clientHeight>=44&&a.scrollWidth<=a.clientWidth+1)));
+       assert.equal(await page.locator('a[href*="request-quote/"]').count(),0);
+       await page.locator('.spin-window').scrollIntoViewIfNeeded();
+       await page.locator('.spin-studio.loaded').waitFor({timeout:18000});
+       await page.locator('.spin-window').press('Home');
+       await page.waitForFunction(()=>document.querySelector('.spin-window img')?.src.includes('Truck_High_36?'));
+       await page.locator('.spin-ruler button').last().click();
+       await page.waitForFunction(()=>document.querySelector('.spin-window img')?.src.includes('Truck_High_35?'));
+       await page.locator('.spin-expand').click();
+       assert.equal(await page.locator('dialog[open] .spin-window img').count(),1);
+       await page.keyboard.press('Escape');
+       await page.locator('dialog[open]').waitFor({state:'detached'});
+       for(const [n,prefix] of [[1,'320_NA'],[2,'MD6250']]){
+        await page.locator('.spin-nav button').nth(n).click();
+        await page.waitForFunction(id=>document.querySelector('.spin-window img')?.src.includes(id),prefix,{timeout:15000});
+       }
+       if(!lang){
+        const bay=page.locator('.model-bay');await bay.scrollIntoViewIfNeeded();
+        await page.locator('.model-bay.live canvas').waitFor();
+        await page.locator('[data-part="1"]').click();
+        await page.locator('.part-key button').first().waitFor();
+        await page.locator('#trade-map').scrollIntoViewIfNeeded();
+        await page.locator('[data-map="ready"]').waitFor();
+       }
+       console.log("PASS dock, official 360 frames, model selection, fullscreen",lang||"fa/");
+      }
+      for(const lang of ["","en/"]){
+       await page.goto(start+lang+"request-quote/",{waitUntil:"domcontentloaded"});
+       await page.waitForURL(start+lang+'contact-us/');
+       assert.equal(await page.locator('#rfq-form').count(),0);
+      }
+      console.log("PASS retired RFQ redirects to contact");
      }
     }finally{await context.close()}
    }

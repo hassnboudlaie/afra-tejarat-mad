@@ -198,7 +198,7 @@ body[data-page=home] .af-lookup-hero .af-intro-copy h1{color:var(--af-graphite,#
  body[data-page=home] .af-lookup-hero .af-intro-grid{grid-template-columns:minmax(0,1fr);padding-block:22px;gap:14px}
  body[data-page=home] .af-lookup-hero .af-intro-copy h1{font-size:clamp(30px,7vw,41px)}
  .af-lookup-photo img{aspect-ratio:16/8.5;max-height:275px}
- body[data-page=home] .afra-dock{grid-template-columns:repeat(3,minmax(0,1fr));max-inline-size:400px}
+ body[data-page=home] .afra-dock{grid-template-columns:repeat(5,minmax(0,1fr));max-inline-size:400px}
 }
 @media(max-width:360px){.af-lookup-controls button{padding-inline:10px}.af-lookup-controls button svg{display:none}.af-lookup-controls input{padding-inline:8px}}
 .af-lookup-rfq{font-size:16px}
