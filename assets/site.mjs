@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-rfq-retired-20261230';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-palette-20261230';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=body.dataset.category||query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -13,8 +13,10 @@ if(page==='detail'&&categoryId&&!body.dataset.category){
  document.getElementById('site').innerHTML=initial.html;
  document.title=initial.title;
 }
+const cmsAbort=new AbortController();
+const cmsTimeout=setTimeout(()=>cmsAbort.abort(),4500);
 try{
- const [response,creditResponse]=await Promise.all([fetch(root+'content/site.json',{cache:'no-cache'}),fetch(root+'assets/photo-credits.json',{cache:'no-cache'})]);
+ const [response,creditResponse]=await Promise.all([fetch(root+'content/site.json',{cache:'no-cache',signal:cmsAbort.signal}),fetch(root+'assets/photo-credits.json',{cache:'no-cache',signal:cmsAbort.signal})]);
  if(!response.ok||!creditResponse.ok)throw Error('Content unavailable');
  site=await response.json(); const credits=await creditResponse.json();
  const result=renderSite(site,lang,page,root,credits.photos,categoryId);
@@ -26,7 +28,7 @@ try{
  if(changed)mount.innerHTML=result.html;
  body.dataset.renderRefresh=changed?'changed':'unchanged';
  document.title=result.title; document.querySelector('meta[name=description]').content=result.description;
-}catch(e){console.warn('Using the pre-rendered website.',e.message);site=JSON.parse(document.getElementById('site-fallback').textContent);}
+}catch(e){console.warn('Using the pre-rendered website.',e.message);site=JSON.parse(document.getElementById('site-fallback').textContent);}finally{clearTimeout(cmsTimeout);}
 
 const menuButton=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
 function setMenu(open){nav.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?l.close:l.menu);}

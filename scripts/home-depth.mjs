@@ -8,9 +8,9 @@ export function attachHomeDepth(dir) {
   const original=fs.readFileSync(file,'utf8');
   if(original.includes('assets/depth/home.mjs'))continue;
   if(!original.includes('</head>')||!original.includes('</body>'))throw Error('Missing homepage markup in '+file);
-  const links='<link rel="stylesheet" href="'+root+'assets/depth/afra.css?v=20261230-7"><link rel="modulepreload" href="'+root+'assets/depth/stage.mjs">';
+  const links='<link rel="stylesheet" href="'+root+'assets/depth/afra.css?v=20261230-8"><link rel="modulepreload" href="'+root+'assets/depth/stage.mjs">';
   const early='';
-  const boot='<script type="module" src="'+root+'assets/depth/home.mjs?v=20261230-7"></script>';
+  const boot='<script type="module" src="'+root+'assets/depth/home.mjs?v=20261230-8"></script>';
   fs.writeFileSync(file,original.replace('</head>',links+early+'</head>').replace('</body>',boot+'</body>'));
  }
 }

@@ -60,11 +60,12 @@ export function retireRfq(html){
   if(/class="round-link"/.test(attrs))return replaceHref('contact-us/');
   return '';
  });
- return html.replace(/\sdata-quote="[^"]*"\sdata-action="[^"]*"/g,'')
+ return html.replace(/(assets\/(?:site|management|home-bodaghi|depth\/afra|international|brand-strip|compact-footer|company-news|event-article|buying-guides|holiday-greeting|commercial-type|article-share)\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=afra-palette-20261230')
+  .replace(/\sdata-quote="[^"]*"\sdata-action="[^"]*"/g,'')
   .replace('<p>شمارهٔ فنی یا مدل دستگاه را برای بررسی بفرستید.</p>','')
   .replace('<p>Include the part number or equipment model in your inquiry.</p>','')
-  .replace(/(assets\/site\.mjs\?v=)[^"']+/g,'$1afra-rfq-retired-20261230')
-  .replace(/(assets\/showcase\.mjs\?v=)[^"']+/g,'$1afra-rfq-retired-20261230');
+  .replace(/(assets\/site\.mjs\?v=)[^"']+/g,'$1afra-palette-20261230')
+  .replace(/(assets\/showcase\.mjs\?v=)[^"']+/g,'$1afra-palette-20261230');
 }
 export function legacyRfqPage(lang){
  const en=lang==='en', title=en?'Contact Afra':'تماس با افرا',target='../contact-us/';

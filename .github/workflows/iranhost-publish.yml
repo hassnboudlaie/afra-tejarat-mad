@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          fetch-depth: 2
+          fetch-depth: 3
       - name: Validate source
         run: node scripts/check.mjs
       - name: Prepare and validate public website only
@@ -90,17 +90,19 @@ jobs:
           NEWS_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-prose]') }}
           GLOBAL_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-global-prose]') }}
           IAPEX_FA_TYPE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-iapex-fa-type]') }}
+          PALETTE_REPAIR_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-palette-repair]') }}
           PROFILE_DATE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-profile-date]') }}
         shell: bash
         run: |
           python3 - <<'PY'
-          import os, ssl, ftplib, pathlib, io, uuid, subprocess
+          import os, ssl, ftplib, pathlib, io, uuid, subprocess, time, urllib.request, concurrent.futures
           root=pathlib.Path('publish')
           layout=os.environ.get('NEWS_LAYOUT_SCOPE')=='true'
           prose=os.environ.get('NEWS_PROSE_SCOPE')=='true'
           global_prose=os.environ.get('GLOBAL_PROSE_SCOPE')=='true'
           iapex_fa_type=os.environ.get('IAPEX_FA_TYPE_SCOPE')=='true'
           profile_date=os.environ.get('PROFILE_DATE_SCOPE')=='true'
+          repair=os.environ.get('PALETTE_REPAIR_SCOPE')=='true'
           scoped=layout or prose or global_prose or iapex_fa_type or profile_date
           public=('assets/site.css','assets/site-render.mjs','assets/site.mjs','news/index.html','en/news/index.html')
           if prose:
@@ -108,6 +110,12 @@ jobs:
           if global_prose: public=('assets/site.css',)
           if iapex_fa_type: public=('assets/company-news.css','news/iapex-tehran-2026/index.html')
           if profile_date: public=('about/ghadar-boudaghi/index.html','en/about/ghadar-boudaghi/index.html')
+          if repair:
+              changed=set(subprocess.check_output(['git','diff','--name-only','0cf35a71f5a6cddb8d80f953b0f577c80e464767','HEAD'],text=True).splitlines())
+              assert all((root/name).is_file() or name.startswith('scripts/') or name=='.github/workflows/iranhost-publish.yml' for name in changed), 'Unexpected repair path'
+              public=tuple(sorted(name for name in changed if (root/name).is_file()))
+              assert 'index.html' in public and 'assets/site.css' in public
+              pathlib.Path('/tmp/afra-repair-files').write_text('\n'.join(public)+'\n')
           if scoped:
               changed=set(subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines())
               if profile_date: assert changed==set(public)|{'.github/workflows/iranhost-publish.yml'}, 'Profile date scope contains unrelated changes'
@@ -125,56 +133,77 @@ jobs:
               # Templates/catalog routes need assets first; category pages before home links;
               # publish sitemap only after the referenced static pages are present.
               if str(rel) in ('robots.txt','sitemap.xml'): return (3,0,str(rel))
+              if repair and str(rel) in ('index.html','en/index.html','ar/index.html','tr/index.html','zh/index.html'): return (1,0,str(rel))
+              if repair and p.suffix=='.html': return (2,0,str(rel))
               if p.suffix!='.html': return (0,0,str(rel))
               if str(rel) in ('index.html','en/index.html','ar/index.html','tr/index.html','zh/index.html'): return (2,0,str(rel))
               return (1,-len(rel.parts),str(rel))
-          try:
-              print('FTPS: connecting to configured host',flush=True)
-              with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=30) as ftp:
-                  ftp.connect(os.environ['FTP_SERVER'],21)
-                  ftp.auth()
-                  print('FTPS: encrypted control connection established',flush=True)
-                  ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
-                  ftp.prot_p()
-                  base=ftp.pwd()
-                  if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]:
-                      raise RuntimeError('Unexpected website root')
-                  files=[root/name for name in public] if scoped else sorted((p for p in root.rglob('*') if p.is_file()),key=publish_order)
-                  print('FTPS: authenticated, public root verified; checking',len(files),'allowlisted files',flush=True)
-                  count=0
-                  current_dir=None
-                  for position,p in enumerate(files,1):
-                      rel=p.relative_to(root)
-                      if position==1 or position%10==0 or position==len(files):
-                          print('FTPS progress:',position,'/',len(files),'checked so far;',count,'updated; next:',rel.as_posix(),flush=True)
-                      parent=rel.parts[:-1]
-                      if parent!=current_dir:
-                          ftp.cwd(base)
-                          for part in parent:
-                              try: ftp.cwd(part)
-                              except ftplib.error_perm:
-                                  ftp.mkd(part)
-                                  ftp.cwd(part)
-                          current_dir=parent
-                      data=p.read_bytes()
-                      try:
-                          if read(ftp,rel.name)==data: continue
-                      except ftplib.error_perm as exc:
-                          if not str(exc).startswith('550'): raise
-                      temp='.afra-upload-'+uuid.uuid4().hex
-                      try:
-                          ftp.storbinary('STOR '+temp,io.BytesIO(data))
-                          if read(ftp,temp)!=data: raise RuntimeError('Upload integrity check failed')
-                          ftp.rename(temp,rel.name)
-                          if read(ftp,rel.name)!=data: raise RuntimeError('Published file integrity check failed')
-                      finally:
-                          try: ftp.delete(temp)
-                          except ftplib.error_perm: pass
-                      count+=1
-                  print('PASS: encrypted upload and remote byte verification;',count,'files updated. Unrelated files were not deleted.')
-          except Exception as exc:
-              print('FAIL: '+type(exc).__name__)
-              raise SystemExit(1)
+          verified=set()
+          if repair:
+              def live_matches(name):
+                  p=root/name
+                  try:
+                      req=urllib.request.Request('https://aframad.com/'+name+'?deploy='+os.environ['GITHUB_SHA'],headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
+                      with urllib.request.urlopen(req,timeout=8) as response:
+                          return p if response.read()==p.read_bytes() else None
+                  except Exception:
+                      return None
+              with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+                  verified={p for p in pool.map(live_matches,public) if p is not None}
+              print('HTTPS preflight:',len(verified),'of',len(public),'already current')
+          for attempt in range(3 if repair else 1):
+              try:
+                  print('FTPS: connecting to configured host',flush=True)
+                  with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=30) as ftp:
+                      ftp.connect(os.environ['FTP_SERVER'],21)
+                      ftp.auth()
+                      print('FTPS: encrypted control connection established',flush=True)
+                      ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
+                      ftp.prot_p()
+                      base=ftp.pwd()
+                      if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]:
+                          raise RuntimeError('Unexpected website root')
+                      files=sorted((root/name for name in public),key=publish_order) if repair else [root/name for name in public] if scoped else sorted((p for p in root.rglob('*') if p.is_file()),key=publish_order)
+                      if repair:
+                          files=[p for p in files if p not in verified]
+                      print('FTPS: authenticated, public root verified; checking',len(files),'allowlisted files',flush=True)
+                      count=0
+                      current_dir=None
+                      for position,p in enumerate(files,1):
+                          rel=p.relative_to(root)
+                          if position==1 or position%10==0 or position==len(files):
+                              print('FTPS progress:',position,'/',len(files),'checked so far;',count,'updated; next:',rel.as_posix(),flush=True)
+                          parent=rel.parts[:-1]
+                          if parent!=current_dir:
+                              ftp.cwd(base)
+                              for part in parent:
+                                  try: ftp.cwd(part)
+                                  except ftplib.error_perm:
+                                      ftp.mkd(part)
+                                      ftp.cwd(part)
+                              current_dir=parent
+                          data=p.read_bytes()
+                          try:
+                              if read(ftp,rel.name)==data: continue
+                          except ftplib.error_perm as exc:
+                              if not str(exc).startswith('550'): raise
+                          temp='.afra-upload-'+uuid.uuid4().hex
+                          try:
+                              ftp.storbinary('STOR '+temp,io.BytesIO(data))
+                              if read(ftp,temp)!=data: raise RuntimeError('Upload integrity check failed')
+                              ftp.rename(temp,rel.name)
+                              if read(ftp,rel.name)!=data: raise RuntimeError('Published file integrity check failed')
+                          finally:
+                              try: ftp.delete(temp)
+                              except ftplib.error_perm: pass
+                          count+=1
+                      print('PASS: encrypted upload and remote byte verification;',count,'files updated. Unrelated files were not deleted.')
+                  break
+              except Exception as exc:
+                  print('FAIL: '+type(exc).__name__)
+                  if not repair or attempt==2: raise SystemExit(1)
+                  time.sleep(6)
+                  continue
           PY
       - name: Verify live website
         env:
@@ -182,6 +211,7 @@ jobs:
           NEWS_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-news-prose]') }}
           GLOBAL_PROSE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-global-prose]') }}
           IAPEX_FA_TYPE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-iapex-fa-type]') }}
+          PALETTE_REPAIR_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-palette-repair]') }}
           PROFILE_DATE_SCOPE: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[afra-profile-date]') }}
         shell: bash
         run: |
@@ -192,6 +222,7 @@ jobs:
           if [[ "$GLOBAL_PROSE_SCOPE" == true ]]; then files=(assets/site.css); fi
           if [[ "$IAPEX_FA_TYPE_SCOPE" == true ]]; then files=(assets/company-news.css news/iapex-tehran-2026/index.html); fi
           if [[ "$PROFILE_DATE_SCOPE" == true ]]; then files=(about/ghadar-boudaghi/index.html en/about/ghadar-boudaghi/index.html); fi
+          if [[ "$PALETTE_REPAIR_SCOPE" == true ]]; then mapfile -t files < /tmp/afra-repair-files; fi
           for file in "${files[@]}"; do
             ok=0
             for attempt in 1 2 3; do

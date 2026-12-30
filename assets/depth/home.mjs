@@ -46,7 +46,7 @@ function equipment(parent,regional=false){
 
 function enhance(){
  const bar=$('.afra-languages');
- if(!bar || !('IntersectionObserver' in window) || !('ResizeObserver' in window))return;
+ if(!bar || $('.af-spin'))return;
  const hero=$('.af-lookup-hero');
  if(!basic && (!hero || $$('.af-lookup-photo img',hero).length<2 || !$('#af-home-query') || !$('#home-categories') || !$('#af-title')))return;
  const contacts=document.createElement('div');
@@ -100,8 +100,9 @@ if(!basic){
   '<p id="trade-info" aria-live="polite"></p><div class="gcta"><a id="open-market" href="'+base+'markets/">'+loc('اطلاعات بازار','Market details')+'</a><a href="'+base+'how-we-work/">'+loc('نحوهٔ همکاری','How we work')+'</a></div></div>'+
   '<div class="globe-view"><canvas class="map" role="group" tabindex="0" aria-label="'+loc('کرهٔ زمین، برای چرخاندن بکشید یا از کلیدهای جهت استفاده کنید','Globe, drag to rotate or use the arrow keys')+'"></canvas><button class="map-reset" aria-label="'+loc('بازنشانی نقشه','Reset globe')+'">'+icons.reset+'</button><span class="map-note">'+loc('مسیرها شماتیک‌اند','Illustrative routes')+'</span></div></div></section>');
  const gallery=$('.af-bod-about .af-gallery');
- if(gallery){gallery.classList.add('gallery-depth');tilt(gallery)}
+ if(gallery && 'ResizeObserver' in window){gallery.classList.add('gallery-depth');tilt(gallery)}
  const lazy=(el,fn,immediate=false)=>{
+  if(!('IntersectionObserver' in window)){fn();return ()=>{}}
   let loaded=false;
   const load=()=>{if(loaded)return; loaded=true;ob.disconnect();fn()};
   const ob=new IntersectionObserver(entries=>{if(entries[0].isIntersecting)load()},{rootMargin:'350px 0px'});
@@ -117,7 +118,8 @@ if(!basic){
  const intro=$('.intl-hero');
  if(intro){equipment(intro,true);root.dataset.view='depth';}
  const markets=$('#markets');
- if(markets){
+ if(markets && !('IntersectionObserver' in window)){import('./globe.mjs?v=4').then(m=>m.regional(markets,lang)).catch(()=>{});}
+ else if(markets){
   const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();
    import('./globe.mjs?v=4').then(m=>m.regional(markets,lang)).catch(()=>{});
   },{rootMargin:'260px'});observer.observe(markets);

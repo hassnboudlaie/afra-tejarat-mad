@@ -1,28 +1,28 @@
 .af-show{min-width:0;width:100%;display:grid;gap:14px;align-content:center}
-.af-stage{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;border-radius:14px;background:#082333;touch-action:pan-y pinch-zoom}
+.af-stage{position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;border-radius:14px;background:var(--af-black,#141414);touch-action:pan-y pinch-zoom}
 .af-view{position:absolute;inset:0;display:block;transition:opacity .55s ease;opacity:1;color:white}
 .af-view[aria-hidden=true]{opacity:0;pointer-events:none;z-index:-1}
 .af-stage .af-machine{display:block;width:100%;height:100%;object-fit:cover}
 .af-stage .af-badge{position:absolute;right:3%;top:5%;width:23%;height:15%;background:#fffc;border-radius:7px;object-fit:contain;padding:1.5% 2%}
 .af-stage .af-view span{position:absolute;inset:auto 0 0;padding:12% 4% 3%;background:linear-gradient(transparent,#021723ed);color:white;font-size:clamp(16px,1.55vw,23px);line-height:1.55;font-weight:800}
-.af-view b{color:#ffda8b;margin-inline-start:5px}
+.af-view b{color:var(--af-yellow,#F5C621);margin-inline-start:5px}
 .af-play{position:absolute;z-index:2;bottom:3%;inset-inline-end:3%;border:1px solid #fff9;border-radius:50%;width:44px;height:44px;background:#062738db;color:white;font:700 17px Arial;cursor:pointer;padding:0}
 .af-view span{padding-inline-end:64px!important}
 .af-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 3px}
 .af-choices a{min-width:0;border-radius:8px;display:grid;place-items:center;min-height:54px;background:#fff;padding:9px;opacity:.86}
-.af-choices a[aria-current=true]{outline:3px solid #ffca52;outline-offset:1px;opacity:1}
+.af-choices a[aria-current=true]{outline:3px solid var(--af-yellow,#F5C621);outline-offset:1px;opacity:1}
 .af-choices a img{width:100%;max-width:118px;height:32px;object-fit:contain}
-.af-show .af-brand-quote{width:100%;font-size:18px;min-height:52px;color:#052535;background:#ffcf64;justify-content:center;text-align:center;white-space:normal}
+.af-show .af-brand-quote{width:100%;font-size:18px;min-height:52px;color:var(--af-black,#141414);background:var(--af-yellow,#F5C621);justify-content:center;text-align:center;white-space:normal}
 .af-show :focus-visible{outline:3px solid #2edcc4!important;outline-offset:3px}
 .af-stage a:focus-visible{outline-offset:-5px}
 body[data-page=home] main .af-bod-hero .af-intro-grid{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(24px,4vw,70px);padding-block:34px}
 .afra-intl .af-show{grid-column:2;grid-row:1}
-.af-maker{padding-block:44px;background:#082738;color:#fff}
+.af-maker{padding-block:44px;background:var(--af-graphite,#343D43);color:#fff}
 .af-maker .container{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
 .af-maker img{border-radius:14px;width:100%;height:auto}
 .af-maker h1{color:white;line-height:1.5;font-size:clamp(27px,3vw,45px);margin:10px 0}
-.af-maker p{color:#eef6fa;font-size:18px;line-height:1.9;margin-bottom:22px}
-.af-maker .text-link{color:#ffda8b;margin:14px}
+.af-maker p{color:var(--af-ivory,#F8F7F2);font-size:18px;line-height:1.9;margin-bottom:22px}
+.af-maker .text-link{color:var(--af-yellow,#F5C621);margin:14px}
 @media(max-width:900px){
 body[data-page=home] main .af-bod-hero .af-intro-grid,.af-maker .container{grid-template-columns:1fr;gap:12px;padding-block:16px}
 body[data-page=home] .af-bod-hero .af-intro-copy .af-quote-ready{display:none}
@@ -33,9 +33,9 @@ body[data-page=home] .af-bod-hero .af-intro-actions{margin:0}
 @media(max-width:760px){.afra-intl .af-show{grid-column:1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.af-view{transition:none}}
 /* An opaque caption ensures readable text on any approved machinery photo. */
-.af-stage .af-view span { background:#202625; padding:8px 4%; color:#fff }
-.af-stage .af-view span b { color:#F5C621 }
-.af-play { background:#202625; border-color:#F5C621 }
+.af-stage .af-view span { background:var(--af-black,#141414); padding:8px 4%; color:#fff }
+.af-stage .af-view span b { color:var(--af-yellow,#F5C621) }
+.af-play { background:var(--af-black,#141414); border-color:var(--af-yellow,#F5C621) }
 
 /* Preserve exact supplied OEM mark; use contrast surface instead of recoloring. */
-.af-stage .af-badge[src$="/epiroc.svg"],.af-choices a:has(img[src$="/epiroc.svg"]){background:#202625}
+.af-stage .af-badge[src$="/epiroc.svg"],.af-choices a:has(img[src$="/epiroc.svg"]){background:var(--af-black,#141414)}
