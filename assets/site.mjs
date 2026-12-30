@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-studio-20261230a';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-studio-20261230b';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=body.dataset.category||query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -213,7 +213,6 @@ if(page==='products'){
   for(const reference of references)reference.hidden=!matchesQuery(reference.dataset.search,term);
   const referenceCount=references.filter(reference=>!reference.hidden).length;
   const hasReference=referenceCount>0;
-  const unknown=empty.querySelector('[data-search-inquiry]');
 
   clear.hidden=!term;
   empty.hidden=Boolean(count||hasReference);

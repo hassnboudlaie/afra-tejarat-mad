@@ -9,7 +9,6 @@ const labels={
  en:{name:'Sponsored articles',news:'Industry news',company:'Afra Tejarat Mad',intro:'Sourcing and enquiry information for industrial and mining equipment and spare parts.',home:'Afra home',skip:'Skip to the content',sponsor:'Sponsored by Afra',read:'Read article',source:'Technical sources',author:'Photo: W.carter',license:'CC BY 4.0 licence',credits:'Photo credits',privacy:'Privacy',sw:'فارسی',issue:'Issue',minutes:'min read'}
 };
 const str=(id,lang)=>new Intl.NumberFormat(lang==='fa'?'fa-IR':'en-GB',{minimumIntegerDigits:2}).format(id);
-const quotePath=(item)=>item.quote || 'request-quote/';
 const loc=(lang)=>lang==='en'?'en/':'';
 const ltr=(t)=>esc(t).replace(/\b(?:SmartROC D65|SmartROC T40|D65|T40)\b/g,'<bdi dir="ltr">$&</bdi>');
 const external=(href)=>{const u=new URL(href);if(u.protocol!=='https:')throw Error('Only HTTPS reference links');return esc(u.href)};
@@ -54,10 +53,7 @@ const renderEditorial=(item,d,l,lang,i,home,root)=>`
  <div class="ag-body">
   ${item.verifiedImage===true?`<figure class="ag-photo"><img src="${root}assets/photos/${esc(item.image)}" width="${Number(item.imageWidth)}" height="${Number(item.imageHeight)}" decoding="async" alt="${esc(d.photoAlt)}"><figcaption>${esc(d.photoCredit)} · <a href="${external(item.photoSource)}">${esc(d.photoSourceLabel)}</a> · <a href="${external(item.license)}">${esc(d.photoLicenseLabel)}</a></figcaption></figure>`:""}${item.verifiedImage===true?"\n  ":""}${d.paragraphs.map(p=>`<p>${ltr(p)}</p>`).join("\n  ")}
   <p>${esc(d.technical[0])} <a href="${external(item.sources[0].href)}">${esc(d.technical[1])}</a>${d.technical[2].startsWith(".")?"":" "}${esc(d.technical[2])}</p>
-  <section class="ag-editorial-end" aria-label="${esc(d.cta)}">
-   <p>${ltr(d.closing[0])} <strong>${esc(d.closing[1])}</strong>${d.closing[2].startsWith(".")?"":" "}${esc(d.closing[2])}</p>
-   <a class="ag-editorial-button" href="${home+esc(quotePath(item))}">${ltr(d.cta)}</a>
-  </section>
+
  </div>
 </article>`;
 
@@ -68,8 +64,7 @@ export function generateBuyingGuides(dir,origin) {
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)||!iso(item.date))throw Error('Invalid guide metadata');
   if(item.verifiedImage===true){if(!/^[-a-z0-9]+\.(?:webp|png|jpg|jpeg)$/.test(item.image)||!fs.existsSync(path.join(dir,'assets/photos',item.image))||!(item.imageWidth>0&&item.imageHeight>0)||!item.photoSource||!item.license)throw Error('Verified article image requires source, licence and dimensions');for(const lang of ['fa','en'])if(!item[lang]?.photoAlt||!item[lang]?.photoCredit||!item[lang]?.photoSourceLabel||!item[lang]?.photoLicenseLabel)throw Error('Verified image requires localized attribution');}
   if(item.format!=='editorial')throw Error('Public articles must use the commercial editorial format');
-  for(const lang of ['fa','en']){const d=item[lang];if(!d||!Array.isArray(d.paragraphs)||!d.paragraphs.length||!Array.isArray(d.technical)||!Array.isArray(d.closing)||!d.cta)throw Error('Missing commercial article copy');if(['scenarioLabel','story','decision','scene','testPrompt','testAnswer','checks'].some(k=>k in d))throw Error('Training or fictional content is not allowed in public articles');}
-  if(!/^request-quote\/(?:\?[a-zA-Z0-9_=&%+-]+)?$/.test(quotePath(item)))throw Error('Guide links must go to the local enquiry form');
+  for(const lang of ['fa','en']){const d=item[lang];if(!d||!Array.isArray(d.paragraphs)||!d.paragraphs.length||!Array.isArray(d.technical))throw Error('Missing commercial article copy');if(['scenarioLabel','story','decision','scene','testPrompt','testAnswer','checks'].some(k=>k in d))throw Error('Training or fictional content is not allowed in public articles');}
  }
  const urls=[];
  for(const lang of ['fa','en']){

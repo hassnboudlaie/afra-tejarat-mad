@@ -59,11 +59,20 @@ function renderUrl(url){
  const depth=output.split('/').length-1;
  return renderSite(data,lang,page,depth?'../'.repeat(depth):'./',credits,url.searchParams.get('id')||'').html;
 }
+function checkNavigation(html,pathName){
+ const dock=html.match(/<nav class="afra-dock"[^>]*>([\s\S]*?)<\/nav>/)?.[1]||'';
+ const keys=[...dock.matchAll(/data-dest="([^"]+)"/g)].map(m=>m[1]).join(',');
+ ok(keys==='home,products,markets,news,contact',pathName+': incomplete mobile navigation');
+ const actions=[...html.matchAll(/<(a|button)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m=>visible(m[2])).join(' ');
+ ok(!/درخواست\s*استعلام|استعلام قیمت|مشخصات و استعلام|request (?:a )?quot(?:e|ation)|part details and enquiries/i.test(actions),pathName+': retired quotation action');
+ ok(!/درخواست\s*استعلام|شماتیک|request (?:a )?quot(?:e|ation)|What to include in your RFQ|استعلام را آماده و ارسال کنید/i.test(visible(html)),pathName+': retired prompt in public text');
+}
 function checkPage(lang,page,category='',staticCategory=false){
  const route=(lang==='en'?'en/':'')+(staticCategory?'products/categories/'+category+'/':routes[page]);
  const current=new URL(route+(!staticCategory&&category?'?id='+category:''),origin);
  const html=renderUrl(current);
  counts.renderedPages++;
+ checkNavigation(html,current.href);
  ok((html.match(/<h1\b/g)||[]).length===1,current.href+': expected one h1');
  ok((html.match(/<main\b/g)||[]).length===1,current.href+': expected one main');
  if(lang==='en')ok(!/[\u0600-\u06ff]/.test(visible(html)),current.href+': Persian text in visible English page');
@@ -127,6 +136,7 @@ for(const lang of ['fa','en']){
 }
 for(const lang of ['ar','tr','zh']){
  const regional=fs.readFileSync(path.join(root,lang,'index.html'),'utf8');
+ checkNavigation(regional,lang);
  ok(!/<a\b[^>]*href="[^"]*(?:request-quote\/|#inquiry)/i.test(regional),lang+': public RFQ link');
  counts.retiredRfqChecks++;
 }
