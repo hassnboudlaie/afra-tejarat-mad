@@ -68,7 +68,7 @@ function equipment(parent,regional=false){
     const tick=()=>{
      if(!automatic||document.hidden||index===end||reduced.matches||!studio.isConnected)return;
      const dest=cycle(index+1);
-     if(!pictures.has(dest)){request(dest);return}
+     if(!pictures.has(dest)){request(dest).then(img=>{if(img&&automatic&&firstPaint===false)autoTimer=setTimeout(tick,180)});return}
      select(dest);
      autoTimer=setTimeout(tick,165);
     };
@@ -83,11 +83,12 @@ function equipment(parent,regional=false){
   const token=sequence;
   const job=new Promise(resolve=>{
    const img=new Image();
-   img.alt='Cat '+models[active]+' · '+labels[active];img.draggable=false;img.decoding='async';
+   img.alt='Cat '+models[active]+' · '+labels[active];img.draggable=false;img.decoding=firstPaint?'sync':'async';
    img.fetchPriority=(n===index?'high':'low');
    img.onload=()=>{
     if(token===sequence){
      if(!fine)pictures.set(n,img);
+     else {for(const [id] of loads)if(!id.endsWith(':800')&&!id.endsWith(':480')&&id!==key)loads.delete(id)}
      present(img,n,fine);
     }
     resolve(img);
@@ -115,13 +116,14 @@ function equipment(parent,regional=false){
   if(current)present(current,index,false);
   else request(index);
   clearTimeout(settleTimer);
-  settleTimer=setTimeout(()=>{if(!dragging&&studio.isConnected)request(index,true)},160);
-  const count=limited?1:(automatic?5:9);
+  settleTimer=setTimeout(()=>{if(!dragging&&studio.isConnected&&(!limited||dialog.open))request(index,true)},160);
+  const count=limited?1:(automatic?4:7);
   queue=[];
   for(let k=1;k<=count;k++)queue.push(cycle(index+k),cycle(index-k));
   fill();
  }
  function takeOver(){automatic=false;clearTimeout(autoTimer)}
+ range.onpointerdown=takeOver;pane.onfocus=takeOver;
  function step(d){takeOver();select(index+d)}
  function show(i){
   if(active===i)return;
@@ -142,7 +144,7 @@ function equipment(parent,regional=false){
    photo.src=media+'photos/'+['afra-cat-800','hero-excavator','drilling-rig-800'][i]+'.webp';
    pane.replaceChildren(photo);pane.removeAttribute('aria-busy');
    studio.classList.add('unavailable');
-  },4600);
+  },2300);
   select(automatic?0:4);
  }
  models.forEach((name,i)=>{

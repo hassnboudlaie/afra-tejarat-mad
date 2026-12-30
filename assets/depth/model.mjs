@@ -65,7 +65,7 @@ function geometry(){
 // Project the actual mesh with a z-buffer rather than swapping in a still.
 function software(canvas,batches){
  const ctx=canvas.getContext('2d',{alpha:true});
- const palette=[[203,209,211],[120,130,137],[222,224,225],[220,178,104],[74,79,79]];
+ const palette=[[220,224,228],[141,147,154],[200,205,208],[209,177,114],[54,59,65]];
  let w=0,h=0,buf,depth;
  function resize(width,height,fine=false){
   const scale=fine?Math.min(2.15,1210/width,850/height):Math.min(1.25,560/width,410/height);
@@ -120,11 +120,146 @@ function software(canvas,batches){
  }
  return {resize,draw};
 }
+// Anisotropic machining marks and studio softboxes, evaluated in the local
+// coordinate system of each part so the finish stays attached while rotating.
+function metalStudio(canvas,batches){
+ const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'low-power'});
+ if(!gl)return null;
+ const program=gl.createProgram();
+ function shader(type,src){
+  const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(program,sh);gl.deleteShader(sh);
+ }
+ shader(gl.VERTEX_SHADER,`
+  attribute vec3 position,normal;
+  attribute vec2 part;
+  uniform vec4 turn;
+  uniform vec2 scale;
+  uniform float exploded;
+  varying vec3 pos,N,V;
+  varying vec2 id;
+  vec3 rotateView(vec3 p){
+   float z=turn.y*p.z-turn.x*p.x;
+   return vec3(turn.y*p.x+turn.x*p.z,turn.w*p.y-turn.z*z,turn.z*p.y+turn.w*z);
+  }
+  void main(){
+   id=part;pos=position;
+   vec3 shifted=position;
+   if(part.x==4.)shifted.z+=2.36*exploded;
+   if(part.x>0.&&part.x<4.)shifted.y+=(1.27-part.x*.087)*exploded;
+   shifted.y-=.36*exploded;
+   V=rotateView(shifted);
+   V.xy-=vec2(turn.x*1.05,-turn.z*turn.y*1.10)*exploded;
+   N=rotateView(normal);
+   float lens=1.-.034*V.z;
+   gl_Position=vec4(scale*V.xy+vec2(0.,.035),-.11*V.z,lens);
+  }`);
+ shader(gl.FRAGMENT_SHADER,`
+  precision highp float;
+  varying vec3 pos,N,V;
+  varying vec2 id;
+  uniform float highlight,exploded;
+  float softbox(float v,float c,float width,float feather){
+   return 1.-smoothstep(width,width+feather,abs(v-c));
+  }
+  void main(){
+   vec3 eye=normalize(vec3(-V.xy*.034,1.));
+   vec3 n=normalize(N);
+   if(dot(n,eye)<0.)n=-n;
+   vec3 r=reflect(-eye,n);
+   float fres=pow(1.-clamp(dot(n,eye),0.,1.),4.);
+   float metal=id.y;
+   float ring=id.x>0.&&id.x<4.?1.:0.;
+   float crown=length(pos.xz);
+   float profile=(id.x==4.)?pos.z:(pos.y>1.125?crown:pos.y);
+   float fine=sin(profile*630.)*.011+sin(profile*211.)*.008;
+   float brushing=sin(profile*105.+1.4*sin(profile*62.))*.014;
+   float soft=metal==1.?.23:.085;
+   float light=.18+.24*(r.y*.5+.5)+.095*n.y;
+   light+=.58*softbox(r.x,-.62,.22,soft)*smoothstep(-.8,.4,r.z);
+   light+=.36*softbox(r.x,.81,.09,soft)+.51*softbox(r.z,-.6,.15,soft);
+   light+=.41*softbox(r.y,.73,.11,.15)+.22*softbox(r.x,.26,.06,soft);
+   light+=.18*max(0.,dot(n,normalize(vec3(-.5,.9,.42))));
+   light+=.4*fres+fine+brushing;
+   vec3 tint=vec3(.96,.982,1.);
+   if(metal==1.)tint=vec3(.68,.70,.725);
+   if(metal==2.)tint=mix(vec3(.94,.96,1.),vec3(.55,.565,.58),ring);
+   if(metal==3.)tint=vec3(.94,.80,.58);
+   if(metal==4.)tint=vec3(.23,.25,.28);
+   float ao=1.;
+   if(id.x==0.){
+    if(pos.y>.76&&crown<.545)ao*=.47+.47*smoothstep(.78,1.14,pos.y);
+    if(crown<.95&&pos.y>.31&&pos.y<.89)ao*=.47;
+    if(metal==3.)ao*=.35+.65*smoothstep(.66,.97,abs(pos.z));
+    if(pos.y<.2)ao*=.79+.21*smoothstep(-1.1,-.28,pos.y);
+   }
+   if(id.x==4.)ao*=.48+.52*max(exploded,smoothstep(.75,.91,abs(pos.z)));
+   if((highlight==0.&&id.x==0.)||(highlight==1.&&ring==1.)||(highlight==2.&&id.x==4.))tint=mix(tint,vec3(1.,.73,.14),.78);
+   vec3 lit=tint*light*ao;
+   lit+=vec3(.047,.045,.041)+vec3(.052,.031,.006)*max(0.,-r.y);
+   gl_FragColor=vec4(min(lit,vec3(.994)),1.);
+  }`);
+ gl.linkProgram(program);
+ if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ const data=[];
+ for(const batch of batches){
+  for(const face of batch.faces){
+   const pts=face.map(i=>batch.vertices[i]),[a,b,c]=pts;
+   const u=b.map((v,i)=>v-a[i]),v=c.map((q,i)=>q-a[i]);
+   const f=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+   const length=Math.hypot(...f);if(length<1e-10)continue;
+   const [nx,ny,nz]=f.map(n=>n/length);
+   const pin=batch.group===4||batch.metal===3||(batch.metal===2&&batch.group===0);
+   for(const p of pts){
+    // Smooth only in the circumferential direction; bevel edges stay crisp.
+    const [x,y,z]=p,t=pin?y+.46:z;
+    const radial=Math.hypot(nx,pin?ny:nz)*Math.sign(nx*x+(pin?ny:nz)*t)/(Math.hypot(x,t)||1);
+    const norm=pin?[x*radial,t*radial,nz]:[x*radial,ny,t*radial];
+    data.push(...p,...norm,batch.group,batch.metal);
+   }
+  }
+ }
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ for(const [name,size,offset] of [['position',3,0],['normal',3,12],['part',2,24]]){
+  const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,32,offset);
+ }
+ gl.enable(gl.DEPTH_TEST);
+ const uniform=name=>gl.getUniformLocation(program,name);
+ const turn=uniform('turn'),scale=uniform('scale'),exploded=uniform('exploded'),focus=uniform('highlight');
+ return {
+  resize(w,h){
+   const d=Math.min(devicePixelRatio||1,2.4,1500/w,1150/h);
+   const width=Math.round(w*d),height=Math.round(h*d);
+   if(width!==canvas.width||height!==canvas.height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height)}
+  },
+  draw(yaw,pitch,explode,highlight){
+   const w=canvas.width,h=canvas.height;
+   const r=Math.min(h/(3.34+explode*1.55+explode*Math.max(0,Math.abs(sin(pitch)*cos(yaw))-.42)*2.1),w/(3.25+explode*2.35));
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniform4f(turn,sin(yaw),cos(yaw),sin(pitch),cos(pitch));
+   gl.uniform2f(scale,2*r/w,2*r/h);
+   gl.uniform1f(exploded,explode);gl.uniform1f(focus,highlight);
+   gl.drawArrays(gl.TRIANGLES,0,data.length/8);
+  }
+ };
+}
+
 export async function mount(bay,lang){
  const el=bay.querySelector('.model-grab'),batches=geometry();
- const canvas=document.createElement('canvas');
+ let canvas=document.createElement('canvas');
  el.append(canvas);canvas.setAttribute('aria-hidden','true');
- const engine=software(canvas,batches);
+ let engine;
+ function useSoftware(){
+  const fresh=document.createElement('canvas');fresh.setAttribute('aria-hidden','true');
+  canvas.replaceWith(fresh);canvas=fresh;engine=software(canvas,batches);bay.dataset.renderer='mesh';
+ }
+ try{engine=metalStudio(canvas,batches)}catch{engine=null}
+ if(engine){
+  bay.dataset.renderer='webgl';
+  canvas.addEventListener('webglcontextlost',()=>{useSoftware();paint()},{once:true});
+ }else useSoftware();
  let yaw=-.66,pitch=.38,explode=0,focus=-1,anim=0,scheduled=0,goal=0;
  let sharpen;
  const draw=()=>{
@@ -132,6 +267,7 @@ export async function mount(bay,lang){
   if(!el.clientWidth||!el.clientHeight)return;
   engine.resize(el.clientWidth,el.clientHeight,false);engine.draw(yaw,pitch,explode,focus);
   clearTimeout(sharpen);
+  if(bay.dataset.renderer==='webgl')return;
   sharpen=setTimeout(()=>{
    if(!el.clientWidth||!el.clientHeight)return;
    engine.resize(el.clientWidth,el.clientHeight,true);engine.draw(yaw,pitch,explode,focus);
@@ -148,7 +284,7 @@ export async function mount(bay,lang){
  function tag(i){
   focus=i;
   [...info.querySelectorAll('button')].forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
-  info.querySelector('p').textContent=focus<0?(fa?'برای آشنایی با هر جزء، نام آن را انتخاب کنید.':'Select a component to see its function.'):descriptions[focus];paint()
+  info.querySelector('p').textContent=focus<0?'':descriptions[focus];paint()
  }
  [...info.querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>tag(focus===i?-1:i));
  const buttons=[...bay.querySelectorAll('[data-part]')];
@@ -174,7 +310,7 @@ export async function mount(bay,lang){
  if(!e.key.startsWith('Arrow'))return;e.preventDefault();stop();
  yaw+=e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0;
  pitch=clamp(pitch+(e.key==='ArrowDown'?.14:e.key==='ArrowUp'?-.14:0),-1.22,1.22);paint()});
- bay.dataset.renderer='mesh';bay.classList.add('live');
+ bay.classList.add('live');
  new ResizeObserver(resize).observe(el);resize();
 }
 

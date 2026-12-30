@@ -33,7 +33,7 @@ const server=http.createServer((req,res)=>{
 async function main(){
  await new Promise(ok=>server.listen(0,"127.0.0.1",ok));
  try{
-  const browser=await chromium.launch({headless:true});
+  const browser=await chromium.launch({headless:true,args:["--enable-unsafe-swiftshader"]});
   try{
    for(const width of [320,390,768,1366]){
     const context=await browser.newContext({viewport:{width,height:width<=390?844:width===768?1024:900},isMobile:width<=390,hasTouch:width<=390});
@@ -43,6 +43,16 @@ async function main(){
      assert.equal(response.status(),200);
      const metrics=await page.evaluate(async()=>{await document.fonts.load('400 18px "Vazirmatn"');return {font:getComputedStyle(document.body).fontFamily,loaded:document.fonts.check('400 18px "Vazirmatn"'),overflow:document.documentElement.scrollWidth-innerWidth}});
      assert.ok(metrics.loaded,"Vazirmatn failed "+width);assert.match(metrics.font,/Vazirmatn/);
+     if(repo==="afra-tejarat-mad"){
+      await page.locator('.spin-studio.loaded img').waitFor({state:'visible',timeout:20000});
+      await page.waitForFunction(()=>document.querySelector('.spin-window img')?.naturalWidth>=780);
+      await page.locator('.spin-window').press('Home');
+      await page.locator('.spin-ruler input').press('ArrowRight');
+      for(let j=0;j<3;j++)await page.locator('.spin-ruler input').press('ArrowRight');
+      await page.waitForFunction(()=>document.querySelector('.spin-window img')?.src.includes('High_32?')&&document.querySelector('.spin-window img')?.naturalWidth>850);
+      await page.locator('.spin-ruler input').blur();
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+     }
      await page.screenshot({path:path.join(out,repo+"-"+width+".png"),fullPage:false});
      const axe=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();
      const high=axe.violations.filter(x=>["serious","critical"].includes(x.impact));
@@ -103,10 +113,16 @@ async function main(){
        if(!lang){
         const bay=page.locator('.model-bay');await bay.scrollIntoViewIfNeeded();
         await page.locator('.model-bay.live canvas').waitFor();
+        await page.waitForFunction(()=>document.querySelector('.model-grab canvas').width>300);
+        console.log('PISTON RENDERER',await bay.getAttribute('data-renderer'));
+        await bay.screenshot({path:path.join(out,repo+'-piston.png')});
         await page.locator('[data-part="1"]').click();
         await page.locator('.part-key button').first().waitFor();
+        await page.waitForTimeout(1100);
+        await bay.screenshot({path:path.join(out,repo+'-exploded.png')});
         await page.locator('#trade-map').scrollIntoViewIfNeeded();
         await page.locator('[data-map="ready"]').waitFor();
+        await page.locator('.globe-view').screenshot({path:path.join(out,repo+'-map.png')});
        }
        console.log("PASS dock, official 360 frames, model selection, fullscreen",lang||"fa/");
       }

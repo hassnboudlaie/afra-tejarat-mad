@@ -9,7 +9,7 @@ export function attachHomeDepth(dir) {
   if(original.includes('assets/depth/home.mjs'))continue;
   if(!original.includes('</head>')||!original.includes('</body>'))throw Error('Missing homepage markup in '+file);
   const links='<link rel="stylesheet" href="'+root+'assets/depth/afra.css?v=20261230-10"><link rel="modulepreload" href="'+root+'assets/depth/stage.mjs">';
-  const early='';
+  const early=locale===''||locale==='en'?'<link rel="preload" as="image" fetchpriority="high" href="https://s7d2.scene7.com/is/image/Caterpillar/777_05B_Off-Highway_Truck_High_36?wid=800&amp;fmt=jpg&amp;qlt=92">':'';
   const boot='<script type="module" src="'+root+'assets/depth/home.mjs?v=20261230-10"></script>';
   fs.writeFileSync(file,original.replace('</head>',links+early+'</head>').replace('</body>',boot+'</body>'));
  }
