@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-news-20261228-r3';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-rfq-retired-20261230';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=body.dataset.category||query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -112,7 +112,7 @@ const matchesQuery=(value,term)=>{
 
 const displayQuery=value=>String(value??'').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,160);
 const localePath=route=>root+(lang==='en'?'en/':'')+route;
-const partInquiry=value=>localePath(routes.quote)+'#part-search='+encodeURIComponent(displayQuery(value));
+
 if(page==='home'){
  const form=document.querySelector('#af-home-search'), box=document.querySelector('#af-home-results');
  const input=document.querySelector('#af-home-query'), title=document.querySelector('#af-home-result-title');
@@ -120,7 +120,7 @@ if(page==='home'){
  const local=(fa,en)=>lang==='en'?en:fa;
  const entries=[
   [d65Reference.title[lang],d65Reference.aliases,localePath(routes.d65),local('مشخصات حسگر','Sensor details')],
-  [local('قطعات یدکی بنز مایلر','Mercedes-Benz Meiller parts'),'بنز مایلر مايلر میلر meiller mayler mercedes benz',localePath(routes.quote)+'?category=heavy-equipment&item=meiller',local('استعلام با مدل و شمارهٔ فنی','Enquire by model and part number')],
+  [local('قطعات یدکی بنز مایلر','Mercedes-Benz Meiller parts'),'بنز مایلر مايلر میلر meiller mayler mercedes benz',localePath('products/categories/heavy-equipment/'),local('حوزهٔ تأمین','Sourcing category')],
   [local('قطعات حفاری اپیراک','Epiroc drilling parts'),'اپیراک اپیروک epiroc',localePath(routes.epiroc),local('حوزهٔ تأمین','Sourcing category')],
   [local('قطعات کاترپیلار','Caterpillar parts'),'cat caterpillar کاترپیلار کاترپيلار',localePath(routes.cat),local('حوزهٔ تأمین','Sourcing category')],
   [local('قطعات کوماتسو','Komatsu parts'),'komatsu کوماتسو كوماتسو',localePath(routes.komatsu),local('حوزهٔ تأمین','Sourcing category')],
@@ -137,8 +137,7 @@ if(page==='home'){
    const row=document.createElement('li'), a=document.createElement('a'), small=document.createElement('span');
    a.href=href;a.textContent=label;small.textContent=note;row.append(a,small);list.append(row);
   });
-  unknown.hidden=Boolean(hits.length);
-  unknown.href=partInquiry(raw);
+
   title.textContent=hits.length?local('نتیجهٔ جست‌وجو','Search results'):local('در کاتالوگ پیدا نشد','Not found in the catalogue');
   box.hidden=false;if(focus)title.focus();
  }
@@ -213,7 +212,7 @@ if(page==='products'){
   const referenceCount=references.filter(reference=>!reference.hidden).length;
   const hasReference=referenceCount>0;
   const unknown=empty.querySelector('[data-search-inquiry]');
-  if(unknown)unknown.href=partInquiry(search.value);
+
   clear.hidden=!term;
   empty.hidden=Boolean(count||hasReference);
   const categoryHeading=document.getElementById('catalog-categories-heading');

@@ -10,7 +10,7 @@ for(const box of document.querySelectorAll('[data-showcase]')){
  function show(i,manual=false){
   active=(i+views.length)%views.length;
   views.forEach((v,n)=>{v.setAttribute('aria-hidden',n!==active);v.tabIndex=n===active?0:-1;keys[n].setAttribute('aria-current',n===active)});
-  quote.href=views[active].dataset.quote;quote.textContent=views[active].dataset.action;
+  // Public quotation CTA retired; brand navigation remains available.
   if(manual){auto=false;sync()}
  }
  keys.forEach((a,i)=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(i,true)}));

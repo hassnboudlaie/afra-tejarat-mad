@@ -1,6 +1,6 @@
 import {agriculturalNews,agriculturalSlug} from './agricultural-news-data.mjs';
 import editorialNews from "../content/editorial-news.mjs";
-export const pages = ['mahlePiston','network','gb','hb','epiroc','cat','komatsu','home','products','detail','d65','capabilities','trade','process','markets','about','contact','quote','credits','privacy','news'];
+export const pages = ['mahlePiston','network','gb','hb','epiroc','cat','komatsu','home','products','detail','d65','capabilities','trade','process','markets','about','contact','credits','privacy','news'];
 export const routes = {mahlePiston:'products/mahle-2294100/',network:'markets/network/',gb:'about/ghadar-boudaghi/',hb:'about/hasan-boudlaie/',epiroc:'products/epiroc/',cat:'products/caterpillar/',komatsu:'products/komatsu/',home:'',products:'products/',detail:'products/detail.html',d65:'products/smartroc-d65/',capabilities:'capabilities/',trade:'capabilities/trade-services/',process:'how-we-work/',markets:'markets/',about:'about/',contact:'contact-us/',quote:'request-quote/',credits:'credits/',privacy:'privacy/',news:'news/'};
 export const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function safeAsset(p){ const v=String(p||'').replace(/^\/+/, '').replace(/^afra-tejarat-mad\//,''); return /^(assets\/)[\p{L}a-zA-Z0-9_./ -]+$/u.test(v)&&!v.includes('..') ? v : 'assets/photos/components.webp'; }
@@ -41,6 +41,36 @@ labels.fa.trade="خدمات بازرگانی";
 labels.en.trade="Trade services";
 labels.en.news="News archive";
 export const getLabels = lang => labels[lang==='en'?'en':'fa'];
+// Public RFQ was retired; preserve useful catalogue links and direct contact.
+export function retireRfq(html){
+ html=html.replace(/<section\b[^>]*id="inquiry"[^>]*>[\s\S]*?<\/section>/gi,'')
+  .replace(/<div class="af-contact-rfq">[\s\S]*?<\/div>/gi,'')
+  .replace(/<section\b[^>]*class="cta-section"[^>]*>[\s\S]*?<\/section>/gi,section=>/href="[^"]*request-quote\//i.test(section)?'':section);
+ html=html.replace(/<a\b([^>]*?)>([\s\S]*?)<\/a>/gi,(full,attrs,inner)=>{
+  const href=attrs.match(/\bhref="([^"]*)"/i)?.[1]||'';
+  if(href==='#inquiry')return '';
+  if(/^mailto:/i.test(href)&&(/Teklif%20talebi|%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%B3%D8%B9%D8%B1|%E6%8F%90%E4%BA%A4%E8%AF%A2%E4%BB%B7/i.test(href)))return '';
+  const route=href.match(/^(.*?)request-quote\/(.*)$/i);
+  if(!route)return full;
+  const prefix=route[1],query=route[2];
+  const replaceHref=target=>'<a'+attrs.replace(/\bhref="[^"]*"/i,'href="'+prefix+target+'"')+'>'+inner+'</a>';
+  if(/item=meiller/i.test(query))return replaceHref('products/categories/heavy-equipment/');
+  if(/af-market-flag/.test(inner))return replaceHref('markets/');
+  if(/Mining machinery filters|فیلتر ماشین‌آلات معدنی/.test(inner))return replaceHref('products/categories/mining/');
+  if(/class="round-link"/.test(attrs))return replaceHref('contact-us/');
+  return '';
+ });
+ return html.replace(/\sdata-quote="[^"]*"\sdata-action="[^"]*"/g,'')
+  .replace('<p>شمارهٔ فنی یا مدل دستگاه را برای بررسی بفرستید.</p>','')
+  .replace('<p>Include the part number or equipment model in your inquiry.</p>','')
+  .replace(/(assets\/site\.mjs\?v=)[^"']+/g,'$1afra-rfq-retired-20261230')
+  .replace(/(assets\/showcase\.mjs\?v=)[^"']+/g,'$1afra-rfq-retired-20261230');
+}
+export function legacyRfqPage(lang){
+ const en=lang==='en', title=en?'Contact Afra':'تماس با افرا',target='../contact-us/';
+ return '<!doctype html><html lang="'+lang+'" dir="'+(en?'ltr':'rtl')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url='+target+'"><link rel="canonical" href="'+target+'"><title>'+title+'</title></head><body><main><h1>'+title+'</h1><p><a href="'+target+'">'+title+'</a></p></main></body></html>\n';
+}
+
 export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
  const l=labels[lang], t=o=>o?.[lang]??'', other=lang==='fa'?'en':'fa';
  const link=(p,loc=lang)=>root+(loc==='en'?'en/':'')+routes[p];
@@ -443,8 +473,8 @@ html[lang=en] .af-more a.af-headline:after{transform:rotate(-45deg)}
   trade:[localized('خدمات بازرگانی و خرید خارجی','Trade services and international procurement'),localized('مشاوره، استعلام، تأمین و هماهنگی خرید، حمل و ترخیص کالا برای کسب‌وکارها.','Sourcing advice, supplier enquiries, procurement, freight and customs coordination for businesses.')],
   quote:[localized('استعلام قطعات و فیلتر ماشین‌آلات معدنی','Request a quote for mining parts and filters'),localized('استعلام قطعات معدنی و حفاری با نام یا شماره فنی و تعداد، یا درخواست خدمات خرید خارجی و بازرگانی؛ آماده‌سازی برای ارسال از طریق ایمیل یا واتساپ.','Request mining and drilling parts by name, part number and quantity, or enquire about international purchasing and trade services via email or WhatsApp.')]
  };
- if(pageSeo[page])return {html:header+quickNav+`<main id="main">${body}</main>`+footer,title:pageSeo[page][0]+' | '+t(d.company.name),description:pageSeo[page][1]};
- return {html:header+quickNav+`<main id="main">${body}</main>`+footer,title:(page==='home'?t(d.hero.title):page==='d65'?t(d65Reference.title):page==='contact'?contactTitle:page==='detail'?(t(d.categories.find(c=>c.id===categoryId)?.title)||l.detail):l[page])+' | '+(page==='home'?t(d.company.name):lang==='fa'?'تأمین صنعتی و معدنی':'Industrial & Mining Sourcing'),description:page==='home'?t(d.hero.description):page==='d65'?t(d65Reference.summary):page==='contact'?localized('نشانی، تلفن دفتر تهران و فرم تماس افرا تجارت ماد.','Afra Tejarat Mad’s Tehran office address, phone and contact form.'):page==='about'?t(d.about.description):l[page]+' — '+t(d.intro.description)};
+ if(pageSeo[page])return {html:retireRfq(header+quickNav+`<main id="main">${body}</main>`+footer),title:pageSeo[page][0]+' | '+t(d.company.name),description:pageSeo[page][1]};
+ return {html:retireRfq(header+quickNav+`<main id="main">${body}</main>`+footer),title:(page==='home'?t(d.hero.title):page==='d65'?t(d65Reference.title):page==='contact'?contactTitle:page==='detail'?(t(d.categories.find(c=>c.id===categoryId)?.title)||l.detail):l[page])+' | '+(page==='home'?t(d.company.name):lang==='fa'?'تأمین صنعتی و معدنی':'Industrial & Mining Sourcing'),description:page==='home'?t(d.hero.description):page==='d65'?t(d65Reference.summary):page==='contact'?localized('نشانی، تلفن دفتر تهران و فرم تماس افرا تجارت ماد.','Afra Tejarat Mad’s Tehran office address, phone and contact form.'):page==='about'?t(d.about.description):l[page]+' — '+t(d.intro.description)};
 }
 
 export const makers=[
@@ -486,3 +516,4 @@ export function management(lang){
  photo:'assets/photos/hasan-boudlaie.webp',sameAs:['https://hassnboudlaie.github.io/hasan-boudlaie/','https://scholar.google.com/citations?user=02nxEDYAAAAJ&hl=en','https://www.linkedin.com/in/hasan-boudlaie-51529544']}
  };
 }
+

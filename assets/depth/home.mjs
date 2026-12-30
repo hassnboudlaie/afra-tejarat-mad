@@ -23,7 +23,7 @@ function equipment(parent,regional=false){
  panel.setAttribute('aria-label','Caterpillar 360°');
  panel.innerHTML='<div class="spin-body"><div class="spin-window"></div><div class="spin-nav"></div><div class="spin-source"><a target="_blank" rel="noopener noreferrer"></a><a></a></div></div>';
  const pane=$('.spin-window',panel),nav=$('.spin-nav',panel);
- const [source,parts]=$('.spin-source a',panel);
+ const [source,parts]=$$('.spin-source a',panel);
  parts.href=(regional?'../en/':'./')+'products/caterpillar/';parts.textContent=labels[4];
  function show(i){
   if(nav.children[i].getAttribute('aria-pressed')==='true')return;
@@ -48,7 +48,7 @@ function enhance(){
  const bar=$('.afra-languages');
  if(!bar || !('IntersectionObserver' in window) || !('ResizeObserver' in window))return;
  const hero=$('.af-lookup-hero');
- if(!basic && (!hero || $$('.af-lookup-photo img',hero).length<2 || !$('#af-home-query') || !$('#home-categories') || !$('.af-lookup-rfq') || !$('#af-title')))return;
+ if(!basic && (!hero || $$('.af-lookup-photo img',hero).length<2 || !$('#af-home-query') || !$('#home-categories') || !$('#af-title')))return;
  const contacts=document.createElement('div');
  contacts.className='af-direct';contacts.dir='ltr';
  for(const key of ['tel:','mailto:']){
@@ -60,7 +60,7 @@ function enhance(){
   contacts.append(a);
  }
  if(contacts.childElementCount)bar.append(contacts);
- root.dataset.view='depth';
+
  const note=$('#afra-holiday-greeting');
  if(note&&fa)note.querySelector('strong').textContent='کریسمس و سال نوی میلادی مبارک';
  if(note)import('./winter.mjs?v=20261227-3').then(({decorate})=>{if(note.isConnected)decorate(note,lang)}).catch(()=>{/* Original greeting stays visible. */});
@@ -73,11 +73,11 @@ if(!basic){
  const yellow=loc('معدنی و حفاری','mining and drilling equipment');
  const start=txt.indexOf(yellow);
  if(start>=0){title.textContent=txt.slice(0,start);const em=document.createElement('span');em.textContent=yellow;title.append(em)}
- const rfq=$('.af-lookup-rfq');
- rfq.insertAdjacentHTML('beforebegin','<div class="hero-cta"></div>');
- $('.hero-cta').append(rfq);
+ const introCopy=$('.af-intro-copy',hero);
+ introCopy.insertAdjacentHTML('beforeend','<div class="hero-cta"></div>');
  $('.hero-cta').insertAdjacentHTML('beforeend','<a class="explore-model depth-only" href="#piston">'+icons.cube+loc('بررسی سه‌بعدی پیستون','Explore 3D piston')+'</a>');
  equipment(hero);
+ root.dataset.view='depth';
 
  const product=$('#home-categories');
  product.insertAdjacentHTML('afterend',
@@ -85,8 +85,8 @@ if(!basic){
  '<div class="part-copy"><img src="'+media+'brand/mahle.png" width="100" alt="MAHLE" loading="lazy">'+
  '<h2 id="sample-title">'+loc('پیستون ماهله برای موتور <bdi>MAN</bdi>','MAHLE piston for MAN engines')+'</h2>'+
  '<dl><div><dt>'+loc('شماره فنی','Part number')+'</dt><dd dir="ltr">229 41 00</dd></div><div><dt>'+loc('قطر پیستون','Diameter')+'</dt><dd>'+loc('۱۲۸ میلی‌متر','128 mm')+'</dd></div></dl>'+
- '<p>'+loc('برای بررسی سازگاری، مدل موتور و شماره فنی قطعه را در درخواست استعلام بنویسید.','Include your engine model and part number so compatibility can be checked.')+'</p>'+
- '<div class="part-actions"><a class="part-rfq" href="'+base+'request-quote/?category=mahle&amp;part=MAHLE%20229%2041%2000">'+loc('استعلام این قطعه','Request a quote')+'</a><a href="'+base+'products/mahle-2294100/">'+loc('عکس و مشخصات اصلی','Photo and specifications')+'</a></div></div>'+
+ '<p>'+loc('سازگاری قطعه به مدل موتور و شماره فنی آن بستگی دارد.','Compatibility depends on the engine model and part number.')+'</p>'+
+ '<div class="part-actions"><a href="'+base+'products/mahle-2294100/">'+loc('عکس و مشخصات اصلی','Photo and specifications')+'</a></div></div>'+
  '<div class="model-bay"><div class="model-stage"><img class="specimen-photo" src="'+media+'photos/mahle-2294100-piston.svg" loading="lazy" alt="'+loc('پیستون ماهله','MAHLE piston')+'">'+
  '<div class="model-grab" tabindex="0" role="group" aria-label="'+loc('برای چرخاندن مدل، آن را بکشید یا از کلیدهای جهت استفاده کنید','Drag the model or use arrow keys to rotate')+'"></div>'+
  '<button class="model-reset" aria-label="'+loc('بازنشانی زاویه','Reset view')+'">'+icons.reset+'</button>'+
@@ -115,7 +115,7 @@ if(!basic){
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
 } else {
  const intro=$('.intl-hero');
- if(intro)equipment(intro,true);
+ if(intro){equipment(intro,true);root.dataset.view='depth';}
  const markets=$('#markets');
  if(markets){
   const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();

@@ -10,7 +10,7 @@ const data=JSON.parse(fs.readFileSync(path.join(root,'content/site.json'),'utf8'
 const credits=JSON.parse(fs.readFileSync(path.join(root,'assets/photo-credits.json'),'utf8')).photos;
 const origin='https://afra.test/afra-tejarat-mad/';
 const failures=[];
-const counts={renderedPages:0,internalLinks:0,images:0,localeObjects:0,formFields:0,rfqLogicScenarios:0,cmsFields:0};
+const counts={renderedPages:0,internalLinks:0,images:0,localeObjects:0,formFields:0,retiredRfqChecks:0,cmsFields:0};
 const ok=(condition,message)=>{if(!condition)failures.push(message);};
 const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
 const attributes=tag=>Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(m=>[m[1],decode(m[2])]));
@@ -118,77 +118,35 @@ for(const lang of ['fa','en']){
  for(const c of data.categories){checkPage(lang,'detail',c.id);checkPage(lang,'detail',c.id,true);}
 }
 
-// Run the production RFQ handlers against a deliberately small DOM contract.
-// This verifies message preparation/encoding and state transitions, not browser layout
-// or native form-validation behaviour (those remain public-browser checks).
-const clientSource=fs.readFileSync(path.join(root,'assets/site.mjs'),'utf8').replace(/^import[^\n]+\n/,'');
-async function checkRfq(lang,stored='{}',storageBlocked=false){
- const l=getLabels(lang),events=new Map(),elements=new Map(),saved=new Map([['afra-rfq-draft',stored]]);
- const node=id=>{
-  if(elements.has(id))return elements.get(id);
-  const e={id,hidden:false,textContent:'',innerHTML:'',href:'',dataset:{},listeners:new Map(),attributes:new Map(),
-   addEventListener(type,handler){this.listeners.set(type,handler);},
-   setAttribute(key,value){this.attributes.set(key,value);},getAttribute(key){return this.attributes.get(key);},
-   contains(){return false;},focus(){this.focused=true;},scrollIntoView(){this.scrolled=true;}};
-  elements.set(id,e);return e;
- };
- const form=node('rfq-form'),review=node('rfq-review');review.hidden=true;
- const keys=['name','company','email','category','item','part','qty','notes','machine','serial','contact'];
- const fields=Object.fromEntries(keys.map(k=>[k,{value:'',error:'',listeners:new Map(),setCustomValidity(message){this.error=message;},addEventListener(type,fn){this.listeners.set(type,fn);},focus(){this.focused=true;}}]));
- form.elements={item(){throw Error('Named item collided with collection.item()');},namedItem:k=>fields[k]};
- form.reportValidity=()=>keys.every(k=>!fields[k].error)&&['qty'].every(k=>fields[k].value);
- form.reset=()=>{for(const f of Object.values(fields))f.value='';};
- const meta={content:''};
- const document={body:{dataset:{page:'quote',root:'../'}},documentElement:{lang,dataset:{}},getElementById:node,
-  querySelector:s=>s==='meta[name=description]'?meta:null,querySelectorAll:()=>[],addEventListener:()=>{},createElement:()=>({click(){}})};
- const localStorage={getItem(k){if(storageBlocked)throw Error('Storage blocked');return saved.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('Storage blocked');saved.set(k,v);},removeItem(k){if(storageBlocked)throw Error('Storage blocked');saved.delete(k);}};
- const context={renderSite,getLabels,routes,d65Reference,document,localStorage,location:{search:'?category=mining',replace:()=>{}},
-  fetch:async p=>({ok:true,json:async()=>p.includes('photo-credits')?{photos:credits}:structuredClone(data)}),
-  FormData:class{constructor(){this.entries=keys.map(k=>[k,fields[k].value]);}[Symbol.iterator](){return this.entries[Symbol.iterator]();}},
-  URL,URLSearchParams,Blob,console,matchMedia:()=>({matches:true}),setTimeout:()=>{},navigator:{clipboard:{writeText:async text=>{events.set('copied',text);}}}};
- await vm.runInNewContext('(async()=>{'+clientSource+'\n})()',context);
- ok(fields.category.value==='mining',lang+': category query not restored into RFQ');
- const values={name:'  QA Reviewer  ',company:'Afra QA & Test',email:'qa@example.com',category:'piping',item:'  Pipe Ø24" A&B  ',part:'P/N 123?x=1&y=2',qty:' 7 m ',notes:lang==='fa'?'بررسی مسیر\nخط دوم: + % & =':'Handover notes\nLine 2: + % & ='};
- Object.entries(values).forEach(([k,v])=>fields[k].value=v);
- form.listeners.get('input')();
- if(!storageBlocked)ok(JSON.parse(saved.get('afra-rfq-draft')).item===values.item,lang+': RFQ item missing from saved draft');
- await form.listeners.get('submit')({preventDefault(){events.set('prevented',true);}});
- const message=node('rfq-summary').textContent;
- ok(Boolean(message)&&message.includes('Pipe Ø24" A&B')&&message.includes(values.notes),lang+': RFQ summary lost source values');
- ok(!message.includes('undefined'),lang+': RFQ message includes undefined');
- ok(form.hidden&&!review.hidden&&review.focused,lang+': RFQ review did not open/focus');
- const wa=new URL(node('send-whatsapp').href),mail=new URL(node('send-email').href);
- ok(wa.hostname==='wa.me'&&wa.pathname==='/'+data.company.whatsapp,lang+': incorrect WhatsApp destination');
- ok(wa.searchParams.get('text')===message,lang+': WhatsApp message encoding mismatch');
- ok(mail.protocol==='mailto:'&&mail.pathname===data.company.email,lang+': incorrect email destination');
- ok(mail.searchParams.get('body')===message,lang+': email body encoding mismatch');
- ok(mail.searchParams.get('subject').includes('Pipe Ø24" A&B'),lang+': email subject encoding mismatch');
- await node('copy-rfq').listeners.get('click')();
- ok(events.get('copied')===message,lang+': copy handler did not copy exact RFQ');
- node('edit-rfq').listeners.get('click')();
- ok(!form.hidden&&review.hidden&&fields.category.focused,lang+': RFQ edit did not return to form');
- node('clear-draft').listeners.get('click')();
- ok(!saved.has('afra-rfq-draft')||storageBlocked,lang+': clear draft retained stored personal data');
- ok(node('form-status').textContent===l.draftCleared,lang+': draft status untranslated');
- fields.item.value='   ';fields.company.value='QA';fields.name.value='QA';fields.email.value='qa@example.com';fields.qty.value='7';fields.category.value='piping';
- await form.listeners.get('submit')({preventDefault(){}});
- ok(Boolean(fields.item.error),lang+': whitespace-only item did not trigger validation');
- ok(!form.hidden&&review.hidden,lang+': invalid whitespace request opened review');
- fields.email.value='';fields.part.value='  DEMO-400  ';fields.contact.value='00000000000';
- fields.part.listeners.get('input')();
- await form.listeners.get('submit')({preventDefault(){}});
- const partMessage=node('rfq-summary').textContent;
- ok(form.hidden&&!review.hidden&&partMessage.includes('DEMO-400')&&partMessage.includes('00000000000')&&!partMessage.includes(l.contactEmail+':'),lang+': part-only RFQ without email failed');
- ok(new URL(node('send-email').href).searchParams.get('subject').includes('DEMO-400'),lang+': part-only subject missing number');
- node('edit-rfq').listeners.get('click')();
- fields.name.value='';fields.company.value='';fields.category.value='';fields.email.value='';fields.contact.value='qa@example.com';fields.part.value='QA-MINIMUM';fields.qty.value='2';
- await form.listeners.get('submit')({preventDefault(){}});
- ok(form.hidden&&!review.hidden&&node('rfq-summary').textContent.includes('QA-MINIMUM')&&node('rfq-summary').textContent.includes('qa@example.com'),lang+': minimum RFQ should not require name, company or category');
- counts.rfqLogicScenarios+=3;
+// Verify RFQ retirement instead of testing a retired public form.
+for(const lang of ['fa','en']){
+ const prefix=lang==='en'?'en/':'';
+ for(const page of pages){const current=new URL(prefix+routes[page],origin);const html=renderUrl(current);ok(!/<a\b[^>]*href="[^"]*request-quote\//i.test(html),current.href+': retired RFQ link');counts.retiredRfqChecks++;}
+ const old=fs.readFileSync(path.join(root,prefix,'request-quote/index.html'),'utf8');
+ ok(old.includes('url=../contact-us/')&&!old.includes('<form'),lang+': legacy RFQ route not retired');
 }
-await checkRfq('fa');
-await checkRfq('en','{broken-json');
-await checkRfq('en','{}',true);
+for(const lang of ['ar','tr','zh']){
+ const regional=fs.readFileSync(path.join(root,lang,'index.html'),'utf8');
+ ok(!/<a\b[^>]*href="[^"]*(?:request-quote\/|#inquiry)/i.test(regional),lang+': public RFQ link');
+ counts.retiredRfqChecks++;
+}
+const depthClient=fs.readFileSync(path.join(root,'assets/depth/home.mjs'),'utf8');
+ok(depthClient.includes("const [source,parts]=$$('.spin-source a',panel)"),'360 viewer anchor collection regression');
+ok(!depthClient.includes("!$('.af-lookup-rfq')"),'360 viewer must not depend on retired RFQ');
+
+
+// Execute the actual equipment() function with a DOM contract, then switch all models.
+for(const lang of ['fa','en','ar','tr','zh']){
+ function element(){return {children:[],attrs:{},append(e){this.children.push(e)},setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]??null},replaceChildren(...e){this.children=e}}}
+ const nav=element(),pane=element(),a=element(),parts=element(),parent=element();
+ parent.after=parent.prepend=function(e){this.children.push(e)};
+ const context={lang,parent,document:{createElement:()=>element()},$:(selector)=>selector==='.spin-window'?pane:nav,$$:()=>[a,parts]};
+ try{
+  vm.runInNewContext(depthClient.slice(depthClient.indexOf('function equipment('),depthClient.indexOf('function enhance('))+'\nequipment(parent, !["fa","en"].includes(lang));',context);
+  ok(nav.children.length===3&&pane.children.length===1&&pane.children[0].src.includes('Exterior'),lang+': initial 360 equipment viewer missing');
+  for(const [i,button] of nav.children.entries()){button.onclick();ok(button.attrs['aria-pressed']==='true'&&pane.children.length===1&&pane.children[0].src.includes(['777','320NA','MD6250'][i]),lang+': equipment model switch '+i);}
+ }catch(e){failures.push(lang+': equipment viewer threw '+e.message)}
+}
 
 if(fs.existsSync(path.join(root,'.pages.yml'))){
  const cms=JSON.parse(fs.readFileSync(path.join(root,'.pages.yml'),'utf8'));
@@ -211,3 +169,4 @@ const report={checkedAt:new Date().toISOString(),counts,failures,limits:['Struct
 fs.mkdirSync(path.join(root,'qa'),{recursive:true});
 fs.writeFileSync(path.join(root,'qa/static-checks.json'),JSON.stringify(report,null,2)+'\n');
 if(failures.length){console.error(JSON.stringify(report,null,2));process.exitCode=1;}else console.log(JSON.stringify(report,null,2));
+
