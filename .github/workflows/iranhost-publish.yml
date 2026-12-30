@@ -151,59 +151,75 @@ jobs:
               with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
                   verified={p for p in pool.map(live_matches,public) if p is not None}
               print('HTTPS preflight:',len(verified),'of',len(public),'already current')
-          for attempt in range(3 if repair else 1):
-              try:
-                  print('FTPS: connecting to configured host',flush=True)
-                  with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=30) as ftp:
-                      ftp.connect(os.environ['FTP_SERVER'],21)
-                      ftp.auth()
-                      print('FTPS: encrypted control connection established',flush=True)
-                      ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
-                      ftp.prot_p()
-                      base=ftp.pwd()
-                      if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]:
-                          raise RuntimeError('Unexpected website root')
-                      files=sorted((root/name for name in public),key=publish_order) if repair else [root/name for name in public] if scoped else sorted((p for p in root.rglob('*') if p.is_file()),key=publish_order)
-                      if repair:
-                          files=[p for p in files if p not in verified]
-                      print('FTPS: authenticated, public root verified; checking',len(files),'allowlisted files',flush=True)
-                      count=0
-                      current_dir=None
-                      for position,p in enumerate(files,1):
-                          rel=p.relative_to(root)
-                          if position==1 or position%10==0 or position==len(files):
-                              print('FTPS progress:',position,'/',len(files),'checked so far;',count,'updated; next:',rel.as_posix(),flush=True)
-                          parent=rel.parts[:-1]
-                          if parent!=current_dir:
-                              ftp.cwd(base)
-                              for part in parent:
-                                  try: ftp.cwd(part)
-                                  except ftplib.error_perm:
-                                      ftp.mkd(part)
-                                      ftp.cwd(part)
-                              current_dir=parent
-                          data=p.read_bytes()
-                          try:
-                              if read(ftp,rel.name)==data: continue
-                          except ftplib.error_perm as exc:
-                              if not str(exc).startswith('550'): raise
-                          temp='.afra-upload-'+uuid.uuid4().hex
-                          try:
-                              ftp.storbinary('STOR '+temp,io.BytesIO(data))
-                              if read(ftp,temp)!=data: raise RuntimeError('Upload integrity check failed')
-                              ftp.rename(temp,rel.name)
-                              if read(ftp,rel.name)!=data: raise RuntimeError('Published file integrity check failed')
-                          finally:
-                              try: ftp.delete(temp)
-                              except ftplib.error_perm: pass
-                          count+=1
-                      print('PASS: encrypted upload and remote byte verification;',count,'files updated. Unrelated files were not deleted.')
-                  break
-              except Exception as exc:
-                  print('FAIL: '+type(exc).__name__)
-                  if not repair or attempt==2: raise SystemExit(1)
-                  time.sleep(6)
-                  continue
+          def transfer(targets):
+              done=set()
+              for attempt in range(4 if repair else 1):
+                  files=[p for p in targets if p not in done]
+                  if not files: return
+                  try:
+                      print('FTPS: connecting to configured host',flush=True)
+                      with ftplib.FTP_TLS(context=ssl.create_default_context(),timeout=30) as ftp:
+                          ftp.connect(os.environ['FTP_SERVER'],21)
+                          ftp.auth()
+                          print('FTPS: encrypted control connection established',flush=True)
+                          ftp.login(os.environ['FTP_USERNAME'],os.environ['FTP_PASSWORD'])
+                          ftp.prot_p()
+                          base=ftp.pwd()
+                          if 'index.html' not in [n.rstrip('/').split('/')[-1] for n in ftp.nlst()]:
+                              raise RuntimeError('Unexpected website root')
+                          print('FTPS: authenticated, public root verified; checking',len(files),'allowlisted files',flush=True)
+                          count=0
+                          current_dir=None
+                          for position,p in enumerate(files,1):
+                              rel=p.relative_to(root)
+                              if position==1 or position%10==0 or position==len(files):
+                                  print('FTPS progress:',position,'/',len(files),'checked so far;',count,'updated; next:',rel.as_posix(),flush=True)
+                              parent=rel.parts[:-1]
+                              if parent!=current_dir:
+                                  ftp.cwd(base)
+                                  for part in parent:
+                                      try: ftp.cwd(part)
+                                      except ftplib.error_perm:
+                                          ftp.mkd(part)
+                                          ftp.cwd(part)
+                                  current_dir=parent
+                              data=p.read_bytes()
+                              try:
+                                  if read(ftp,rel.name)==data:
+                                      done.add(p)
+                                      continue
+                              except ftplib.error_perm as exc:
+                                  if not str(exc).startswith('550'): raise
+                              temp='.afra-upload-'+uuid.uuid4().hex
+                              try:
+                                  ftp.storbinary('STOR '+temp,io.BytesIO(data))
+                                  if read(ftp,temp)!=data: raise RuntimeError('Upload integrity check failed')
+                                  ftp.rename(temp,rel.name)
+                                  if read(ftp,rel.name)!=data: raise RuntimeError('Published file integrity check failed')
+                              finally:
+                                  try: ftp.delete(temp)
+                                  except ftplib.error_perm: pass
+                              done.add(p)
+                              count+=1
+                          print('PASS: encrypted upload and remote byte verification;',count,'files updated. Unrelated files were not deleted.')
+                      break
+                  except Exception as exc:
+                      print('FAIL: '+type(exc).__name__)
+                      if not repair or attempt==3: raise RuntimeError('FTPS transfer interrupted') from None
+                      time.sleep(5+attempt*3)
+                      continue
+          if repair:
+              # No shared FTP state between sessions. Publish dependencies before pages.
+              pending=sorted((root/name for name in public if root/name not in verified),key=publish_order)
+              for stage in range(4):
+                  batch=[p for p in pending if publish_order(p)[0]==stage]
+                  if not batch: continue
+                  workers=min(3,len(batch))
+                  with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                      list(pool.map(transfer,[batch[i::workers] for i in range(workers)]))
+              print('PASS: all release files checked and verified')
+          else:
+              transfer([root/name for name in public] if scoped else sorted((p for p in root.rglob('*') if p.is_file()),key=publish_order))
           PY
       - name: Verify live website
         env:
@@ -222,7 +238,30 @@ jobs:
           if [[ "$GLOBAL_PROSE_SCOPE" == true ]]; then files=(assets/site.css); fi
           if [[ "$IAPEX_FA_TYPE_SCOPE" == true ]]; then files=(assets/company-news.css news/iapex-tehran-2026/index.html); fi
           if [[ "$PROFILE_DATE_SCOPE" == true ]]; then files=(about/ghadar-boudaghi/index.html en/about/ghadar-boudaghi/index.html); fi
-          if [[ "$PALETTE_REPAIR_SCOPE" == true ]]; then mapfile -t files < /tmp/afra-repair-files; fi
+          if [[ "$PALETTE_REPAIR_SCOPE" == true ]]; then
+            python3 - <<'PY'
+          import concurrent.futures, pathlib, os, urllib.request, time
+          def verify(name):
+              data=(pathlib.Path('publish')/name).read_bytes()
+              for attempt in range(3):
+                  try:
+                      url='https://aframad.com/'+name+'?verify='+os.environ['GITHUB_SHA']+'-'+str(attempt)
+                      req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
+                      with urllib.request.urlopen(req,timeout=18) as res:
+                          if res.geturl().startswith('https://aframad.com/') and res.read()==data:
+                              print('PASS:',name)
+                              return True
+                  except OSError: pass
+                  time.sleep(3)
+              print('::error::Live file not verified:',name)
+              return False
+          files=pathlib.Path('/tmp/afra-repair-files').read_text().splitlines()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              results=list(pool.map(verify,files))
+          if not all(results): raise SystemExit(1)
+          PY
+            exit 0
+          fi
           for file in "${files[@]}"; do
             ok=0
             for attempt in 1 2 3; do

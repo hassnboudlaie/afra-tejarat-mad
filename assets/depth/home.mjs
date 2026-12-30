@@ -145,7 +145,7 @@ function equipment(parent,regional=false){
    pane.replaceChildren(photo);pane.removeAttribute('aria-busy');
    studio.classList.add('unavailable');
   },2300);
-  select(automatic?0:4);
+  select(i===0?(automatic?18:22):4);
  }
  models.forEach((name,i)=>{
   const button=document.createElement('button');button.type='button';
@@ -256,16 +256,25 @@ if(!basic){
  };
  const go=lazy($('#piston'),()=>import('./model.mjs?v=studio1').then(m=>m.mount($('.model-bay'),lang)).catch(()=>$('.model-bay').classList.add('photo-mode')));
  $$('a[href="#piston"]').forEach(a=>a.addEventListener('click',go));
- lazy($('#trade-map'),()=>import('./globe.mjs?v=6').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
+ lazy($('#trade-map'),()=>import('./globe.mjs?v=studio1').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
 } else {
+ const links=$$('.afra-dock a');
+ function syncDock(){
+  const current=links.find(a=>a.hash&&a.hash===location.hash)||links[0];
+  for(const a of links){
+   if(a===current)a.setAttribute('aria-current',a.hash?'location':'page');
+   else a.removeAttribute('aria-current');
+  }
+ }
+ syncDock();window.addEventListener('hashchange',syncDock);
  const intro=$('.intl-hero');
  if(intro){equipment(intro,true);root.dataset.view='depth';}
  const markets=$('#markets');
- if(markets && !('IntersectionObserver' in window)){import('./globe.mjs?v=6').then(m=>m.regional(markets,lang)).catch(()=>{});}
+ if(markets && !('IntersectionObserver' in window)){import('./globe.mjs?v=studio1').then(m=>m.regional(markets,lang)).catch(()=>{});}
  else if(markets){
   const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)return;observer.disconnect();
-   import('./globe.mjs?v=6').then(m=>m.regional(markets,lang)).catch(()=>{});
+   import('./globe.mjs?v=studio1').then(m=>m.regional(markets,lang)).catch(()=>{});
   },{rootMargin:'260px'});observer.observe(markets);
  }
 

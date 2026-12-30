@@ -1,23 +1,56 @@
 import {drag,reduced} from './stage.mjs';
 const rad=Math.PI/180, sin=Math.sin,cos=Math.cos, bound=(x,min,max)=>Math.max(min,Math.min(x,max));
 const sphere=([lon,lat])=>[sin(lon*rad)*cos(lat*rad),sin(lat*rad),cos(lon*rad)*cos(lat*rad)];
-// Sample nearly equidistant positions on the physical land polygons. No country boundaries.
-function earthSamples(polys){
- const mask=document.createElement('canvas');
- mask.width=1440;mask.height=720;
- const ctx=mask.getContext('2d',{willReadFrequently:true});
- ctx.fillStyle='#fff';
- for(const path of polys){ctx.beginPath();for(const [x,y] of path)ctx.lineTo((x+180)*4,(90-y)*4);ctx.closePath();ctx.fill()}
- const map=ctx.getImageData(0,0,1440,720).data;
- const dots=[];
- for(let lat=-86;lat<86;lat+=1.36) {
-  let n=Math.round(360*cos(lat*rad)/1.36);
-  for(let i=0;i<n;i++){
-   let lon=(i+.5)*360/n-180;
-   if(map[(Math.floor((90-lat)*4)*1440+Math.floor((lon+180)*4))*4+3]>118)dots.push(sphere([lon,lat]));
-  }
+// Orthographic globe: sample actual land polygons in sphere coordinates. Keep
+// the graticule and routes in the same camera projection as the shaded globe.
+function makeSurface(polys){
+ const atlas=document.createElement('canvas'),aw=2048,ah=1024;
+ atlas.width=aw;atlas.height=ah;
+ const a=atlas.getContext('2d',{willReadFrequently:true});
+ a.fillStyle='#fff';
+ for(const path of polys){
+  a.beginPath();for(const [x,y] of path)a.lineTo((x+180)*aw/360,(90-y)*ah/180);
+  a.closePath();a.fill();
  }
- return dots;
+ const mask=a.getImageData(0,0,aw,ah).data;
+ const disk=document.createElement('canvas'),ctx=disk.getContext('2d');
+ let n=0,tilt=null,uv,lighting,pixels;
+ return (size,heading,lat)=>{
+  const d=Math.min(860,Math.max(260,Math.round(size)));
+  if(d!==n){
+   n=d;disk.width=n;disk.height=n;uv=new Int32Array(n*n);lighting=new Uint8ClampedArray(n*n*4);
+   pixels=ctx.createImageData(n,n);tilt=null;
+  }
+  if(tilt!==lat){
+   tilt=lat;const ct=cos(lat*rad),st=sin(lat*rad);
+   for(let j=0,k=0;j<n;j++){
+    const y=1-2*(j+.5)/n;
+    for(let i=0;i<n;i++,k++){
+     const x=2*(i+.5)/n-1,q=1-x*x-y*y;
+     if(q<0){uv[k]=-1;continue}
+     const z=Math.sqrt(q),ny=y*ct+z*st,nz=z*ct-y*st;
+     const row=bound(Math.floor((.5-Math.asin(bound(ny,-1,1))/Math.PI)*ah),0,ah-1);
+     uv[k]=(row<<11)|((Math.floor((.5+Math.atan2(x,nz)/(2*Math.PI))*aw))&2047);
+     const l=Math.max(0,-.52*x+.6*y+.58*z),rim=(1-z)**3;
+     const glint=Math.max(0,-.316*x+.36*y+.878*z)**28;
+     lighting[k*4]=23+18*l+32*glint+rim*65;
+     lighting[k*4+1]=64+114*l+21*glint+28*rim;
+     lighting[k*4+2]=Math.min(255,255*z*.95+35);
+     lighting[k*4+3]=255*Math.min(1,q*n*.38);
+    }
+   }
+  }
+  const shift=Math.round(heading*aw/360),dst=pixels.data;
+  for(let k=0;k<uv.length;k++){
+   const j=uv[k];if(j<0)continue;
+   const o=k*4,idx=(j&~2047)|((j+shift)&2047);
+   const land=mask[idx*4+3]/255;
+   const l=lighting[o]+land*(lighting[o+1]-lighting[o]);
+   const tint=lighting[o+2]*.038;
+   dst[o]=l-1;dst[o+1]=l+tint*.63;dst[o+2]=l+tint;dst[o+3]=lighting[o+3];
+  }
+  ctx.putImageData(pixels,0,0);return disk;
+ };
 }
 export function mount(node,lang,links){
  const fa=lang==='fa', pick=(a,b)=>fa?a:b;
@@ -30,13 +63,13 @@ export function mount(node,lang,links){
  ];
  const buttons=node.querySelector('.trade-select'), info=node.querySelector('#trade-info'), cta=node.querySelector('#open-market');
  const canvas=node.querySelector('canvas'), ctx=canvas.getContext('2d');
- let dots=[],lon=61,lat=32,width=0,height=0,radius=1,cx=0,cy=0,sel=0,tween=0,raf=0,targets=[];
+ let surface=null,lon=61,lat=32,width=0,height=0,radius=1,cx=0,cy=0,sel=0,tween=0,raf=0,targets=[];
  const origin=sphere(places[0]);
  let drift=true,running=false,elapsed=0,stamp=0,loop=0,paused=reduced.matches;
  const run=t=>{
   loop=0;
   if(!running||document.hidden||paused||document.querySelector('dialog[open]'))return;
-  if(t-stamp>54){elapsed+=Math.min(.10,(t-stamp)/1000);stamp=t;paint()}
+  if(t-stamp>60){elapsed+=Math.min(.10,(t-stamp)/1000);stamp=t;paint()}
   loop=requestAnimationFrame(run);
  };
  const restart=()=>{if(!loop&&running&&!document.hidden&&!paused){stamp=performance.now();loop=requestAnimationFrame(run)}};
@@ -44,7 +77,7 @@ export function mount(node,lang,links){
  document.addEventListener('visibilitychange',restart);
  document.addEventListener('close',restart,true);
  reduced.addEventListener('change',()=>{paused=reduced.matches;restart()});
- const heading=()=>lon+(drift?13.5*sin(elapsed*.29):0);
+ const heading=()=>lon+(drift?9*sin(elapsed*.22):0);
  const freeze=()=>{lon=heading();drift=false;cancelAnimationFrame(tween)};
  const get3=(p,t)=>{const u=p.map((n,k)=>n*t+(1-t)*origin[k]),s=(1+.185*Math.sin(t*Math.PI))/Math.hypot(...u);return u.map(n=>n*s)};
  const paths=places.map((p,i)=> i ? Array.from({length:61},(_,k)=> get3(sphere(p),k/60)):[]);
@@ -66,21 +99,17 @@ export function mount(node,lang,links){
    }ctx.stroke();
   }
   ctx.save();circle(cx,cy,radius);
-  const shade=ctx.createRadialGradient(cx-radius*.42,cy-radius*.52,0,cx,cy,radius);
-  shade.addColorStop(0,'#406063');shade.addColorStop(.64,'#243d40');shade.addColorStop(.91,'#101d23');shade.addColorStop(.985,'#294149');shade.addColorStop(1,'#799692');
-  ctx.fillStyle=shade;ctx.shadowColor='#809d972d';ctx.shadowBlur=27;ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#738a8377';ctx.lineWidth=1;ctx.stroke();
-  ctx.clip();ctx.strokeStyle='#99bcb531';ctx.lineWidth=.6;grid.forEach(curve);
-  const continents=ctx.createLinearGradient(cx-radius*.55,cy-radius,cx+radius,cy+radius);
-  continents.addColorStop(0,'#deece8');continents.addColorStop(.52,'#94bcb9');continents.addColorStop(1,'#385152');
-  ctx.fillStyle=continents;ctx.beginPath();
-  for(let i=0;i<dots.length;i++){
-    const [x,y,z]=project(dots[i]);if(z<0)continue;
-    const d=Math.max(.52,radius*.00726)*(.3+.70*z);
-    ctx.moveTo(x+d,y);ctx.arc(x,y,d,0,Math.PI*2);
+  ctx.shadowColor='#080a0c99';ctx.shadowBlur=26;ctx.fillStyle='#20272d';ctx.fill();ctx.shadowBlur=0;
+  ctx.clip();
+  if(surface){
+   const image=surface(2*radius*Math.min(1.45,devicePixelRatio||1),h,lat);
+   ctx.drawImage(image,cx-radius,cy-radius,2*radius,2*radius);
   }
-  ctx.fill();ctx.restore();
+  ctx.strokeStyle='#e7e8e91f';ctx.lineWidth=.65;grid.forEach(curve);
+  ctx.restore();
+  circle(cx,cy,radius);ctx.strokeStyle='#e7e8e954';ctx.lineWidth=1;ctx.stroke();
   paths.forEach((p,i)=>{if(!i)return;const highlight=i===sel||!sel;
-   ctx.strokeStyle=highlight?'#f8cb38':'#f1e2ae74';ctx.lineWidth=highlight?1.9:.95;
+   ctx.strokeStyle=highlight?'#f5c621':'#f1e2ae74';ctx.lineWidth=highlight?1.9:.95;
    curve(p);
    if(highlight){
     const t=(elapsed/(i===1?4.7:5.5)+i*.259)%1;
@@ -102,15 +131,15 @@ export function mount(node,lang,links){
    targets.push({x,y,i});
    circle(x,y,hit?11:7);ctx.fillStyle=hit?'#f5c62138':'#111e1de0';ctx.fill();
    ctx.lineWidth=1;ctx.strokeStyle=hit?'#fae197':'#f6c41d';ctx.stroke();
-   circle(x,y,hit?5:3.3);ctx.fillStyle='#ffd330';ctx.fill();
+   circle(x,y,hit?5:3.3);ctx.fillStyle='#f5c621';ctx.fill();
   });
   const a=targets.find(t=>t.i===sel);
   if(a){
    ctx.font='700 15px '+(fa||lang==='ar'?'Vazirmatn,Arial':'Manrope,Arial');
    const text=places[sel][2], w=ctx.measureText(text).width+24;
    const x=bound(a.x-w/2,1,width-w-1),y=bound(a.y+(sel===3?19:-51),6,height-36);
-   ctx.fillStyle='#f6cc36';ctx.fillRect(x,y,w,31);
-   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#121d1d';
+   ctx.fillStyle='#f5c621';ctx.fillRect(x,y,w,31);
+   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#141414';
    ctx.fillText(text,x+w/2,y+16);
   }
  }
@@ -157,7 +186,7 @@ export function mount(node,lang,links){
   cx=width/2;cy=height/2-3;radius=Math.min(width*.445,height*.445);paint();
  }
  new ResizeObserver(resize).observe(canvas);resize();choose(0,true);drift=true;
- fetch(new URL('./afra-land.json',import.meta.url)).then(r=>r.json()).then(data=>{dots=earthSamples(data);node.dataset.map='ready';paint()}).catch(()=>{if(region)node.querySelector('.globe-view').hidden=true;else node.remove()});
+ fetch(new URL('./afra-land.json',import.meta.url)).then(r=>r.json()).then(data=>{surface=makeSurface(data);node.dataset.map='ready';paint()}).catch(()=>{if(region)node.querySelector('.globe-view').hidden=true;else node.remove()});
 }
 
 

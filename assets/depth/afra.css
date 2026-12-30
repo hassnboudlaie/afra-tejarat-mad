@@ -709,6 +709,14 @@ html[dir=ltr][data-view=depth] #site .af-spin.quarry{left:auto;right:max(3.5vw,c
 .af-spin .spin-studio{position:relative;display:grid;direction:ltr;grid-template-columns:minmax(0,1fr);isolation:isolate}
 .af-spin .spin-window{height:var(--spin-h);position:relative;grid-row:2;min-width:0;touch-action:pan-y pinch-zoom;user-select:none;cursor:grab;mix-blend-mode:multiply;overflow:hidden}
 .af-spin .spin-window:active{cursor:grabbing}
+.af-spin .spin-window{container-type:size}
+.af-spin .spin-window img:not(.spin-local){
+ width:min(100%,133.333cqh);height:min(100%,75cqw);margin:auto;
+ mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 84%,transparent 98%);
+ mask-composite:intersect
+}
+.af-spin.quarry{mix-blend-mode:multiply}
+.af-spin.regional-spin .spin-studio,.af-spin-modal .spin-studio{mix-blend-mode:multiply}
 .af-spin .spin-window img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;pointer-events:none;transform:scale(1.055)}
 .af-spin .spin-window img.spin-local{object-fit:cover;transform:none}
 .af-spin .spin-studio:not(.loaded):not(.unavailable) .spin-window::before{content:'';position:absolute;inset:0;margin:auto;width:25px;height:25px;border:3px solid #343d4324;border-top-color:#795c00;border-radius:50%;animation:afra-loading 1s linear infinite}

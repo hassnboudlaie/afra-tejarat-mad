@@ -46,10 +46,10 @@ async function main(){
      if(repo==="afra-tejarat-mad"){
       await page.locator('.spin-studio.loaded img').waitFor({state:'visible',timeout:20000});
       await page.waitForFunction(()=>document.querySelector('.spin-window img')?.naturalWidth>=780);
-      await page.locator('.spin-window').press('Home');
+      await page.locator('.spin-ruler input').evaluate(el=>{el.value='18';el.dispatchEvent(new Event('input',{bubbles:true}))});
       await page.locator('.spin-ruler input').press('ArrowRight');
       for(let j=0;j<3;j++)await page.locator('.spin-ruler input').press('ArrowRight');
-      await page.waitForFunction(()=>document.querySelector('.spin-window img')?.src.includes('High_32?')&&document.querySelector('.spin-window img')?.naturalWidth>850);
+      await page.waitForFunction(()=>document.querySelector('.spin-window img')?.src.includes('High_14?')&&document.querySelector('.spin-window img')?.naturalWidth>850);
       await page.locator('.spin-ruler input').blur();
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
      }
@@ -96,6 +96,10 @@ async function main(){
        assert.deepEqual(await items.evaluateAll(links=>links.map(a=>a.dataset.dest)),['home','products','markets','news','contact']);
        assert.ok(await items.evaluateAll(links=>links.every(a=>a.clientWidth>=44&&a.clientHeight>=44&&a.scrollWidth<=a.clientWidth+1)));
        assert.equal(await page.locator('a[href*="request-quote/"]').count(),0);
+       if(['ar/','tr/','zh/'].includes(lang)){
+        await items.nth(1).click();
+        await page.waitForSelector('.afra-dock a[data-dest=products][aria-current]');
+       }
        await page.locator('.spin-window').scrollIntoViewIfNeeded();
        await page.locator('.spin-studio.loaded').waitFor({timeout:18000});
        await page.locator('.spin-window').press('Home');
