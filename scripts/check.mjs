@@ -72,6 +72,7 @@ function checkPage(lang,page,category='',staticCategory=false){
  const current=new URL(route+(!staticCategory&&category?'?id='+category:''),origin);
  const html=renderUrl(current);
  if(page==='home'||page==='products'){
+  if(page==='home')ok(!/ماشین‌آلاتمعدنی|miningand/.test(html.replace(/<[^>]+>/g,'')),current.href+': joined words in page title');
   ok(!/type="search"|role="search"|af-home-query|category-search/.test(html),current.href+': product search returned');
   ok(/categories\/rail\//.test(html)===(page==='products'),current.href+': rail visibility');
  }

@@ -343,7 +343,7 @@ html[lang=en] .af-more a.af-headline:after{transform:rotate(-45deg)}
   body=`<section class="af-showroom" aria-labelledby="af-title">
     <div class="af-showroom-inner">
      <div class="af-welcome">
-      <h1 id="af-title">${localized('تأمین قطعات ماشین‌آلات<span>معدنی و حفاری</span>','Parts for mining<span>and drilling equipment</span>')}</h1>
+      <h1 id="af-title">${localized('تأمین قطعات ماشین‌آلات <span>معدنی و حفاری</span>','Parts for mining <span>and drilling equipment</span>')}</h1>
       <p>${localized('از انتخاب قطعه و خرید خارجی تا حمل و ترخیص','From part selection and purchasing to freight and customs clearance.')}</p>
       <div class="af-welcome-links"><a class="af-browse" href="${link('products')}">${localized('مشاهدهٔ محصولات','View products')}${arrow}</a><a href="${link('contact')}">${localized('تماس با افرا','Contact Afra')}</a></div>
      </div>
