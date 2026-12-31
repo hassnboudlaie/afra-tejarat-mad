@@ -149,13 +149,40 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
   const asphaltStory=['2026-12-31','۱۰ دی ۱۴۰۵','31 Dec 2026',asphaltNews.fa.title,asphaltNews.en.title,'اخبار صنعت افرا','Afra industry news',asphaltSlug,'afra-asphalt-road-paving','رویدادها','Industry events',asphaltNews.fa.summary,asphaltNews.en.summary];
   const stories=[asphaltStory,...(archive?[agriculturalStory]:[]),eventStory,companyStory,...(archive?editorialNews:[]),...(d.industryNews||[])].filter(item=>item[7]===asphaltSlug||item[7]===agriculturalSlug||item[7]===companyStory[7]||item[7]===eventStory[7]||/^https:\/\//.test(item[7])).sort((a,b)=>b[0].localeCompare(a[0]));
   if(latestOnly){
-   const item=stories[0];if(!item)return '';
-   const [, , ,ft,et, , ,url,photo]=item;
-   const newsTitle=localized(ft,et), label=localized('تازه‌ترین خبر','Latest news');
-   const href=/^https:\/\//.test(url)?url:root+(lang==='en'?'en/':'')+url;
-   const alt=url===asphaltSlug?localized(asphaltNews.fa.alt,asphaltNews.en.alt):'';
-   const image=photo?'<img src="'+esc(asset('assets/photos/'+photo+'.webp'))+'" alt="'+esc(alt)+'" width="100" height="60" decoding="async">':'<img alt="" width="100" height="60" hidden>';
-   return `<section class="af-latest-news" data-latest-news data-archive="${link('news')}" aria-label="${label}"><div class="af-latest-inner"><div class="af-latest-label"><span>${label}</span><button class="af-latest-toggle" type="button" aria-label="${localized('توقف حرکت تیتر','Pause headline motion')}" hidden><span aria-hidden="true">Ⅱ</span></button></div><a class="af-latest-story" data-latest-story href="${esc(href)}">${image}<span class="af-latest-title" data-latest-title>${esc(newsTitle)}</span></a><a class="af-latest-all" href="${link('news')}">${localized('همه اخبار','All news')}</a></div></section>`;
+   const label=localized('اخبار افرا','Afra news');
+   const entries=stories.slice(0,4).map(([, , ,ft,et, , ,url, ,fc,ec])=>{
+    const href=/^https:\/\//.test(url)?url:root+(lang==='en'?'en/':'')+url;
+    return `<a class="af-ticker-card" href="${esc(href)}"><span class="af-ticker-topic">${esc(localized(fc,ec))}</span><span class="af-ticker-title">${esc(localized(ft,et))}</span></a>`;
+   }).join('');
+   // Critical CSS belongs to this small component, including the CMS render path.
+   const style=`#site .af-news-ticker{box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:7px max(2%,12px);background:#191c1b;color:#fff;min-height:56px;border-block:1px solid #363a39;overflow:hidden;font-family:inherit}
+#site .af-news-ticker *{box-sizing:border-box}
+#site .af-ticker-label{flex:none;color:#ffd366;text-decoration:none;font-size:12px;font-weight:750;display:flex;align-items:center;white-space:nowrap;gap:7px}
+#site .af-ticker-label::before{content:'';display:block;width:6px;height:6px;background:#ffca30;border-radius:50%;flex:none}
+#site .af-ticker-label:hover{text-decoration:underline}
+#site .af-ticker-viewport{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain}
+#site .af-ticker-viewport::-webkit-scrollbar{display:none}
+#site .af-ticker-track{display:flex;width:max-content;will-change:transform}
+#site .af-ticker-group{display:flex;align-items:center;gap:10px;padding-inline-end:10px;flex:none}
+#site .af-ticker-card{display:flex;flex:none;align-items:center;gap:12px;border:1px solid #565b59;min-height:39px;padding:6px 15px;color:#fff;background:transparent;text-decoration:none;white-space:nowrap;line-height:1.55;border-radius:0;font-size:14px;font-weight:550}
+#site .af-ticker-card:hover{border-color:#ffd366;color:#fff;text-decoration:underline;text-underline-offset:3px}
+#site .af-ticker-topic{font-size:11px;font-weight:700;color:#ffd366}
+#site .af-ticker-toggle{min-width:44px;min-height:44px;display:grid;place-items:center;flex:none;background:transparent;border:0;color:#ffd366;font:600 16px/1 Arial,sans-serif;cursor:pointer}
+#site .af-ticker-toggle[hidden],#site .af-ticker-group[hidden]{display:none!important}
+#site .af-news-ticker :focus-visible{outline:2px solid #ffd366;outline-offset:-2px}
+#site .af-news-ticker[data-motion=on] .af-ticker-viewport{overflow:hidden}
+#site .af-news-ticker[data-motion=on] .af-ticker-track{animation:afra-tick-left var(--af-ticker-duration,52s) linear infinite}
+html[dir=rtl] #site .af-news-ticker[data-motion=on] .af-ticker-track{animation-name:afra-tick-right}
+#site .af-news-ticker[data-motion=on]:hover .af-ticker-track,#site .af-news-ticker[data-motion=on]:focus-within .af-ticker-track{animation-play-state:paused}
+@keyframes afra-tick-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes afra-tick-right{from{transform:translateX(0)}to{transform:translateX(50%)}}
+#site .af-about-details{min-width:0;justify-self:stretch}
+#site .af-about-details>summary{cursor:pointer;font-weight:650;font-size:15px;color:#343a39;padding:12px 0;list-style-position:inside;text-decoration:underline;text-underline-offset:4px}
+#site .af-about-details .af-gallery{margin-top:8px}
+body[data-page=home] #site .af-bod-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:26px;align-items:start}
+@media(max-width:840px){#site .af-news-ticker{padding:5px 8px;gap:8px;min-height:54px}#site .af-ticker-label{font-size:11px;gap:5px}#site .af-ticker-card{font-size:13px;padding:6px 11px;gap:8px;min-height:38px}#site .af-ticker-topic{font-size:10px}#site .af-ticker-toggle{min-width:44px;min-height:44px}body[data-page=home] #site .af-bod-about{grid-template-columns:1fr;gap:8px;padding-block:20px}}
+@media(prefers-reduced-motion:reduce){#site .af-news-ticker .af-ticker-track{animation:none!important}#site .af-news-ticker[data-motion=on] .af-ticker-viewport{overflow-x:auto}}`;
+   return `<section class="af-news-ticker" data-afra-ticker data-archive="${link('news')}" aria-label="${label}"><style>${style}</style><a class="af-ticker-label" href="${link('news')}">${label}</a><div class="af-ticker-viewport" tabindex="0" aria-label="${localized('آخرین خبرها؛ پیمایش افقی','Latest headlines; horizontal scrolling')}"><div class="af-ticker-track"><div class="af-ticker-group" data-ticker-original>${entries}</div></div></div><button class="af-ticker-toggle" type="button" aria-label="${localized('توقف حرکت خبرها','Pause headlines')}" hidden><span aria-hidden="true">Ⅱ</span></button></section>`;
   }
   const title=archive?localized('اخبار افرا و صنعت','Afra & industry news'):localized('اخبار صنعت و معدن','Industry & mining news');
   const monthFormat=new Intl.DateTimeFormat(fa?'fa-IR':'en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
@@ -351,7 +378,7 @@ html[lang=en] .af-more a.af-headline:after{transform:rotate(-45deg)}
   }).join('');
   const gallery=`<section class="af-gallery" data-gallery aria-label="${galleryTitle}"><div class="af-gallery-toolbar"><span class="af-gallery-title">${galleryTitle}</span><div class="af-gallery-actions" data-gallery-controls hidden><button class="af-gallery-pause" type="button" data-gallery-action="pause" aria-label="${localized('نمایش خودکار تصاویر','Automatic photo rotation')}" hidden>${playbackIcons}</button><button type="button" data-gallery-action="prev" aria-label="${isFa?'تصویر قبلی':'Previous photo'}">${arrow}</button><span data-gallery-count dir="ltr" aria-hidden="true">01 / ${String(galleryPhotos.length).padStart(2,'0')}</span><button type="button" data-gallery-action="next" aria-label="${isFa?'تصویر بعدی':'Next photo'}">${arrow}</button></div></div><div class="af-gallery-slides" data-gallery-slides aria-live="off">${photos}</div></section>`;
   const brandRow=[['epiroc','Epiroc'],['cat','Caterpillar'],['komatsu','Komatsu']].map(([key,title])=>`<li><a href="${link(key)}"><img src="${root}assets/brand/${key}.svg" alt="${title}" width="102" height="32" loading="lazy"></a></li>`).join('')+`<li><a href="${catLink('mahle')}" aria-label="${localized('قطعات موتوری ماهله','MAHLE Engine Components')}"><img src="${root}assets/brand/mahle.png" alt="MAHLE" width="90" height="20" loading="lazy"></a></li>`;
-  body=`${storySection(true,true)}<section class="af-showroom" aria-labelledby="af-title">
+  body=`<section class="af-showroom" aria-labelledby="af-title">
     <div class="af-showroom-inner">
      <div class="af-welcome">
       <h1 id="af-title">${localized('تأمین قطعات ماشین‌آلات <span>معدنی و حفاری</span>','Parts for mining <span>and drilling equipment</span>')}</h1>
@@ -498,8 +525,9 @@ html[lang=en] .af-more a.af-headline:after{transform:rotate(-45deg)}
   trade:[localized('خدمات بازرگانی و خرید خارجی','Trade services and international procurement'),localized('مشاوره، استعلام، تأمین و هماهنگی خرید، حمل و ترخیص کالا برای کسب‌وکارها.','Sourcing advice, supplier enquiries, procurement, freight and customs coordination for businesses.')],
   quote:[localized('استعلام قطعات و فیلتر ماشین‌آلات معدنی','Request a quote for mining parts and filters'),localized('استعلام قطعات معدنی و حفاری با نام یا شماره فنی و تعداد، یا درخواست خدمات خرید خارجی و بازرگانی؛ آماده‌سازی برای ارسال از طریق ایمیل یا واتساپ.','Request mining and drilling parts by name, part number and quantity, or enquire about international purchasing and trade services via email or WhatsApp.')]
  };
- if(pageSeo[page])return {html:retireRfq(header+quickNav+`<main id="main">${body}</main>`+footer),title:pageSeo[page][0]+' | '+t(d.company.name),description:pageSeo[page][1]};
- return {html:retireRfq(header+quickNav+`<main id="main">${body}</main>`+footer),title:(page==='home'?t(d.hero.title):page==='d65'?t(d65Reference.title):page==='contact'?contactTitle:page==='detail'?(t(d.categories.find(c=>c.id===categoryId)?.title)||l.detail):l[page])+' | '+(page==='home'?t(d.company.name):lang==='fa'?'تأمین صنعتی و معدنی':'Industrial & Mining Sourcing'),description:page==='home'?t(d.hero.description):page==='d65'?t(d65Reference.summary):page==='contact'?localized('نشانی، تلفن دفتر تهران و فرم تماس افرا تجارت ماد.','Afra Tejarat Mad’s Tehran office address, phone and contact form.'):page==='about'?t(d.about.description):l[page]+' — '+t(d.intro.description)};
+ const effectiveHeader=page==='home'?header.replace('<header class="site-header">',storySection(true,true)+'<header class="site-header">'):header;
+ if(pageSeo[page])return {html:retireRfq(effectiveHeader+quickNav+`<main id="main">${body}</main>`+footer),title:pageSeo[page][0]+' | '+t(d.company.name),description:pageSeo[page][1]};
+ return {html:retireRfq(effectiveHeader+quickNav+`<main id="main">${body}</main>`+footer),title:(page==='home'?t(d.hero.title):page==='d65'?t(d65Reference.title):page==='contact'?contactTitle:page==='detail'?(t(d.categories.find(c=>c.id===categoryId)?.title)||l.detail):l[page])+' | '+(page==='home'?t(d.company.name):lang==='fa'?'تأمین صنعتی و معدنی':'Industrial & Mining Sourcing'),description:page==='home'?t(d.hero.description):page==='d65'?t(d65Reference.summary):page==='contact'?localized('نشانی، تلفن دفتر تهران و فرم تماس افرا تجارت ماد.','Afra Tejarat Mad’s Tehran office address, phone and contact form.'):page==='about'?t(d.about.description):l[page]+' — '+t(d.intro.description)};
 }
 
 export const makers=[
