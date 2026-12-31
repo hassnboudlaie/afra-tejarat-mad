@@ -157,7 +157,7 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
    // Critical CSS belongs to this small component, including the CMS render path.
    const style=`#site .af-news-ticker{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;position:relative;padding:7px max(2%,12px);background:var(--af-black,#141414);color:#fff;min-height:56px;border-block:1px solid var(--af-graphite,#26343D);overflow:hidden;font-family:inherit}
 #site .af-news-ticker *{box-sizing:border-box}
-#site .af-ticker-label{flex:none;position:relative;z-index:3;color:var(--af-yellow,#F5C621);text-decoration:none;font-size:12px;font-weight:750;display:flex;align-items:center;white-space:nowrap;gap:7px}
+#site .af-ticker-label{flex:none;position:relative;z-index:3;color:var(--af-yellow,#F5C621);text-decoration:none;font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;background:var(--af-black,#141414);white-space:nowrap;gap:7px}
 #site .af-ticker-label::before{content:'';display:block;width:6px;height:6px;background:var(--af-yellow,#F5C621);border-radius:50%;flex:none}
 #site .af-ticker-label:hover{text-decoration:underline}
 #site .af-ticker-viewport{flex:1;min-width:0;position:relative;z-index:0;contain:paint;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain}
