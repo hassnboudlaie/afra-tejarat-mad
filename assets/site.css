@@ -855,6 +855,20 @@ body[data-page="news"] #site .afra-dock .afra-dock-link:not([aria-current]){colo
 .af-news-archive .af-reading figure img[role="presentation"]{background:#e8e7e2}
 
 /* AFRA corporate palette: shared across every public locale. */
-:root{--af-black:#141414;--af-graphite:#343D43;--af-yellow:#F5C621;--af-silver:#E7E8E9;--af-ivory:#F8F7F2;--af-muted:#4B555D;--af-yellow-ink:#6C5200;--af-white:#fff;}
+:root{--af-black:#141414;--af-graphite:#26343D;--af-yellow:#F5C621;--af-silver:#D9E2E7;--af-ivory:#E6EDF1;--af-muted:#4A5963;--af-yellow-ink:#6C5200;--af-white:#fff;}
 /* Defensive compatibility for old cached public templates. */
 a[href*="request-quote/"]:not([href*="admin/"]),a[href="#inquiry"],#inquiry,.af-contact-rfq{display:none!important}
+
+/* Canonical Afra palette for shared commercial chrome; imagery and editorial themes remain untouched. */
+body[data-page] #site .site-header{background:var(--af-white,#fff);color:var(--af-black,#141414)}
+body[data-page] #site .site-header .main-nav a:hover,body[data-page] #site .site-header .main-nav a[aria-current=page]{color:var(--af-yellow-ink,#6C5200)}
+body[data-page] #site .button-gold{background:var(--af-yellow,#F5C621);color:var(--af-black,#141414);border-color:var(--af-yellow,#F5C621)}
+body[data-page] #site .button-gold:hover{background:#e5b515;color:var(--af-black,#141414)}
+body[data-page] #site .afra-dock-link{color:var(--af-white,#fff)}
+body[data-page] #site .afra-dock-link[aria-current]{color:var(--af-yellow,#F5C621)}
+body[data-page] #site .site-header .menu-toggle{color:var(--af-black,#141414);border-color:var(--af-silver,#E7E8E9)}
+
+/* Steel palette: white content panels anchored by cool industrial gray. */
+body[data-page] #site .site-footer{background:var(--af-graphite);color:#fff;border-top:4px solid var(--af-yellow)}
+body[data-page] #site .site-footer :is(a,p,span,h2,.footer-bottom){color:var(--af-white)!important}
+body[data-page] #site .site-footer a:hover{color:var(--af-yellow)!important}

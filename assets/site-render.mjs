@@ -155,21 +155,21 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
     return `<a class="af-ticker-card" href="${esc(href)}"><span class="af-ticker-topic">${esc(localized(fc,ec))}</span><span class="af-ticker-title">${esc(localized(ft,et))}</span></a>`;
    }).join('');
    // Critical CSS belongs to this small component, including the CMS render path.
-   const style=`#site .af-news-ticker{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;position:relative;padding:7px max(2%,12px);background:#191c1b;color:#fff;min-height:56px;border-block:1px solid #363a39;overflow:hidden;font-family:inherit}
+   const style=`#site .af-news-ticker{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;position:relative;padding:7px max(2%,12px);background:var(--af-black,#141414);color:#fff;min-height:56px;border-block:1px solid var(--af-graphite,#26343D);overflow:hidden;font-family:inherit}
 #site .af-news-ticker *{box-sizing:border-box}
-#site .af-ticker-label{flex:none;position:relative;z-index:3;color:#ffd366;text-decoration:none;font-size:12px;font-weight:750;display:flex;align-items:center;white-space:nowrap;gap:7px}
-#site .af-ticker-label::before{content:'';display:block;width:6px;height:6px;background:#ffca30;border-radius:50%;flex:none}
+#site .af-ticker-label{flex:none;position:relative;z-index:3;color:var(--af-yellow,#F5C621);text-decoration:none;font-size:12px;font-weight:750;display:flex;align-items:center;white-space:nowrap;gap:7px}
+#site .af-ticker-label::before{content:'';display:block;width:6px;height:6px;background:var(--af-yellow,#F5C621);border-radius:50%;flex:none}
 #site .af-ticker-label:hover{text-decoration:underline}
 #site .af-ticker-viewport{flex:1;min-width:0;position:relative;z-index:0;contain:paint;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain}
 #site .af-ticker-viewport::-webkit-scrollbar{display:none}
 #site .af-ticker-track{display:flex;width:max-content;will-change:transform}
 #site .af-ticker-group{display:flex;align-items:center;gap:10px;padding-inline-end:10px;flex:none}
-#site .af-ticker-card{display:flex;flex:none;align-items:center;gap:12px;border:1px solid #565b59;min-height:39px;padding:6px 15px;color:#fff;background:transparent;text-decoration:none;white-space:nowrap;line-height:1.55;border-radius:0;font-size:14px;font-weight:550}
-#site .af-ticker-card:hover{border-color:#ffd366;color:#fff;text-decoration:underline;text-underline-offset:3px}
-#site .af-ticker-topic{font-size:11px;font-weight:700;color:#ffd366}
-#site .af-ticker-toggle{width:48px;height:48px;min-width:48px;min-height:48px;display:grid;place-items:center;flex:0 0 48px;position:relative;z-index:4;padding:0;margin:0;background:#191c1b;border:0;color:#ffd366;font:600 16px/1 Arial,sans-serif;cursor:pointer}
+#site .af-ticker-card{display:flex;flex:none;align-items:center;gap:12px;border:1px solid var(--af-muted,#4A5963);min-height:39px;padding:6px 15px;color:#fff;background:transparent;text-decoration:none;white-space:nowrap;line-height:1.55;border-radius:0;font-size:14px;font-weight:550}
+#site .af-ticker-card:hover{border-color:var(--af-yellow,#F5C621);color:#fff;text-decoration:underline;text-underline-offset:3px}
+#site .af-ticker-topic{font-size:11px;font-weight:700;color:var(--af-yellow,#F5C621)}
+#site .af-ticker-toggle{width:48px;height:48px;min-width:48px;min-height:48px;display:grid;place-items:center;flex:0 0 48px;position:relative;z-index:4;padding:0;margin:0;background:var(--af-black,#141414);border:0;color:var(--af-yellow,#F5C621);font:600 16px/1 Arial,sans-serif;cursor:pointer}
 #site .af-ticker-toggle[hidden],#site .af-ticker-group[hidden]{display:none!important}
-#site .af-news-ticker :focus-visible{outline:2px solid #ffd366;outline-offset:-2px}
+#site .af-news-ticker :focus-visible{outline:2px solid var(--af-yellow,#F5C621);outline-offset:-2px}
 #site .af-news-ticker[data-motion=on] .af-ticker-viewport{overflow:hidden}
 #site .af-news-ticker[data-motion=on] .af-ticker-track{animation:afra-tick-left var(--af-ticker-duration,52s) linear infinite}
 html[dir=rtl] #site .af-news-ticker[data-motion=on] .af-ticker-track{animation-name:afra-tick-right}

@@ -349,7 +349,7 @@ html[data-view=depth] #site main .gtext h2{color:#fff;margin-bottom:28px}
 @media(prefers-reduced-motion:no-preference){.planes img.layer.pit{transform:translate3d(calc(var(--dx) * -4px),calc(var(--dy) * -2px),-42px) scale(1.062)}}
 
 /* Preserve the native language links, keyboard order, and company contact details. */
-html[data-view=depth] body>.afra-languages{color:white;background:#151b1b;border:0;gap:0;align-items:center;justify-content:flex-start;flex-wrap:nowrap;padding:0 calc((100% - var(--measure)) / 2)}
+html[data-view=depth] body>.afra-languages{color:white;background:var(--af-black,#141414);border:0;gap:0;align-items:center;justify-content:flex-start;flex-wrap:nowrap;padding:0 calc((100% - var(--measure)) / 2)}
 html[data-view=depth] body>.afra-languages a{background:transparent;color:#fff;font:650 13px/1.5 Manrope,Arial,sans-serif;min-height:44px;min-width:40px;padding:0 10px;display:inline-flex;justify-content:center;align-items:center;gap:7px}
 html[data-view=depth] body>.afra-languages a[aria-current]{background:transparent;color:var(--af-yellow,#F5C621);box-shadow:inset 0 -2px var(--af-yellow,#F5C621)}
 html[data-view=depth] body>.afra-languages a:hover{background:#ffffff1a}

@@ -72,7 +72,7 @@ for(const folder of ['about','capabilities','contact-us','credits','en','zh','tr
 const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')).replace('assets/site.mjs?v=afra-studio-20261230b','assets/site.mjs?v=afra-showroom-1231').replace('</head>','<link rel="stylesheet" href="./assets/dock.css?v=1"></head>'));
 for(const homePath of ['index.html','en/index.html']){
  const file=path.join(dir,homePath);
- const html=fs.readFileSync(file,'utf8').replace(/assets\/site\.mjs\?v=[^"']+/,'assets/site.mjs?v=afra-ticker-fix-1231');
+ const html=fs.readFileSync(file,'utf8').replace(/assets\/site\.mjs\?v=[^"']+/,'assets/site.mjs?v=afra-steel-1231');
  fs.writeFileSync(file,html);
 }
 
@@ -80,6 +80,21 @@ for(const lang of ['fa','en']){const folder=path.join(dir,lang==='en'?'en':'','r
 
 fs.writeFileSync(path.join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>\n');
 fs.writeFileSync(path.join(dir,'robots.txt'),'User-agent: *\nAllow: /\nDisallow: /afra-tejarat-mad/admin/\nSitemap: '+origin+'sitemap.xml\n');
+
+// Keep the approved steel palette on all public pages even behind browser caches.
+function refreshSteelCss(folder){
+ for(const entry of fs.readdirSync(folder,{withFileTypes:true})){
+  const file=path.join(folder,entry.name);
+  if(entry.isDirectory()){refreshSteelCss(file);continue}
+  if(!file.endsWith('.html'))continue;
+  const before=fs.readFileSync(file,'utf8');
+  const after=before.replace(/(assets\/(?:site|depth\/afra|depth\/showroom)\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=afra-steel-1231');
+  if(after!==before)fs.writeFileSync(file,after);
+ }
+}
+for(const folder of ['about','capabilities','contact-us','credits','en','zh','tr','ar','how-we-work','markets','news','privacy','products'])refreshSteelCss(path.join(dir,folder));
+const homeCss=path.join(dir,'index.html');
+fs.writeFileSync(homeCss,fs.readFileSync(homeCss,'utf8').replace(/(assets\/(?:site|depth\/afra|depth\/showroom)\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=afra-steel-1231'));
 
 fs.writeFileSync(path.join(dir,'pilot-v2.html'),`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>افرا تجارت ماد</title></head><body><p><a href="./">وب‌سایت افرا تجارت ماد</a> · <a href="en/">English website</a></p><script>const p=new URLSearchParams(location.search);location.replace(p.get('lang')==='en'?'en/':'./');</script></body></html>`);
 console.log('Generated '+pages.length*2+' bilingual pages and sitemap.');
