@@ -14,6 +14,7 @@ import {generateBuyingGuides} from './buying-guides.mjs';
 import {generateCompanyNews} from './company-news.mjs';
 import {generateAdvertisingEvent} from './advertising-event.mjs';
 import {generateAgriculturalNews} from './agricultural-news.mjs';
+import {generateAsphaltNews} from './asphalt-news.mjs';
 import {attachPublicShares} from './public-share.mjs';
 const urls=[];
 for(const lang of ['fa','en'])for(const page of pages){
@@ -38,6 +39,7 @@ urls.push(...generateBuyingGuides(dir,origin));
 urls.push(...generateCompanyNews(dir,origin));
 urls.push(...generateAdvertisingEvent(dir,origin));
 urls.push(...generateAgriculturalNews(dir,origin));
+urls.push(...generateAsphaltNews(dir,origin));
 attachPublicShares(dir,urls,origin);
 attachSocialPreviews(dir,origin);
 
