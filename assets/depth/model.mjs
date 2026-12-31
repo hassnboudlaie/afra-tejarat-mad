@@ -16,7 +16,7 @@ function geometry(){
     faces.push([a,b,a+1],[a+1,b,b+1]);
    }
   }
-  function lathe(profile,start=0,length=2*pi,axis='y',N=100){
+  function lathe(profile,start=0,length=2*pi,axis='y',N=144){
    grid(N,profile.length-1,(u,t,i,j)=>{
     const a=start+length*u,[r,h]=profile[j];
     return axis==='z'?[sin(a)*r,-.46+cos(a)*r,h]:[sin(a)*r,h,cos(a)*r];
@@ -169,13 +169,13 @@ function metalStudio(canvas,batches){
    if(dot(n,eye)<0.)n=-n;
    vec3 r=reflect(-eye,n);
    float fres=pow(1.-clamp(dot(n,eye),0.,1.),4.);
-   float metal=id.y;
-   float ring=id.x>0.&&id.x<4.?1.:0.;
+   float metal=floor(id.y+.5);
+   float ring=id.x>.5&&id.x<3.5?1.:0.;
    float crown=length(pos.xz);
-   float profile=(id.x==4.)?pos.z:(pos.y>1.125?crown:pos.y);
-   float fine=sin(profile*630.)*.011+sin(profile*211.)*.008;
+   float profile=(id.x>3.5)?pos.z:(pos.y>1.125?crown:pos.y);
+   float fine=sin(profile*410.)*.006+sin(profile*211.)*.005;
    float brushing=sin(profile*105.+1.4*sin(profile*62.))*.014;
-   float soft=metal==1.?.23:.085;
+   float soft=metal==1.?.33:.175;
    float light=.18+.24*(r.y*.5+.5)+.095*n.y;
    light+=.58*softbox(r.x,-.62,.22,soft)*smoothstep(-.8,.4,r.z);
    light+=.36*softbox(r.x,.81,.09,soft)+.51*softbox(r.z,-.6,.15,soft);
@@ -188,15 +188,24 @@ function metalStudio(canvas,batches){
    if(metal==3.)tint=vec3(.94,.80,.58);
    if(metal==4.)tint=vec3(.23,.25,.28);
    float ao=1.;
-   if(id.x==0.){
+   if(id.x<.5){
     if(pos.y>.76&&crown<.545)ao*=.47+.47*smoothstep(.78,1.14,pos.y);
     if(crown<.95&&pos.y>.31&&pos.y<.89)ao*=.47;
     if(metal==3.)ao*=.35+.65*smoothstep(.66,.97,abs(pos.z));
     if(pos.y<.2)ao*=.79+.21*smoothstep(-1.1,-.28,pos.y);
    }
-   if(id.x==4.)ao*=.48+.52*max(exploded,smoothstep(.75,.91,abs(pos.z)));
-   if((highlight==0.&&id.x==0.)||(highlight==1.&&ring==1.)||(highlight==2.&&id.x==4.))tint=mix(tint,vec3(1.,.73,.14),.78);
+   if(id.x>3.5)ao*=.48+.52*max(exploded,smoothstep(.75,.91,abs(pos.z)));
+   if((highlight==0.&&id.x<.5)||(highlight==1.&&ring==1.)||(highlight==2.&&id.x>3.5))tint=mix(tint,vec3(1.,.73,.14),.78);
+   // Broad studio highlights, edge occlusion and subdued steel reflections.
+   if(id.x<.5&&metal==1.){
+    float bore=length(vec2(pos.x,pos.y+.46));
+    ao*=.52+.48*smoothstep(.35,.47,bore);
+    ao*=.74+.26*smoothstep(0.,.11,.212-pos.y);
+   }
    vec3 lit=tint*light*ao;
+   lit*=vec3(.99,1.,1.02);
+   lit+=vec3(.082,.054,.018)*smoothstep(.72,1.,r.x);
+   lit=mix(lit,.76+.23*(1.-exp(-max(lit-.76,vec3(0.))*3.)),smoothstep(.74,.82,lit));
    lit+=vec3(.047,.045,.041)+vec3(.052,.031,.006)*max(0.,-r.y);
    gl_FragColor=vec4(min(lit,vec3(.994)),1.);
   }`);
@@ -230,7 +239,7 @@ function metalStudio(canvas,batches){
  const turn=uniform('turn'),scale=uniform('scale'),exploded=uniform('exploded'),focus=uniform('highlight');
  return {
   resize(w,h){
-   const d=Math.min(devicePixelRatio||1,2.4,1500/w,1150/h);
+   const d=Math.min(Math.max(1.75,devicePixelRatio||1),2.6,1550/w,1270/h);
    const width=Math.round(w*d),height=Math.round(h*d);
    if(width!==canvas.width||height!==canvas.height){canvas.width=width;canvas.height=height;gl.viewport(0,0,width,height)}
   },

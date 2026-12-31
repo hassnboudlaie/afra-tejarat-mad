@@ -51,6 +51,17 @@ async function main(){
       for(let j=0;j<3;j++)await page.locator('.spin-ruler input').press('ArrowRight');
       await page.waitForFunction(()=>document.querySelector('.spin-window img')?.src.includes('High_14?')&&document.querySelector('.spin-window img')?.naturalWidth>850);
       await page.locator('.spin-ruler input').blur();
+      if(width===390){
+       const cards=page.locator('#home-categories');await cards.scrollIntoViewIfNeeded();await cards.screenshot({path:path.join(out,repo+'-categories.png')});
+       await page.locator('.spin-window').scrollIntoViewIfNeeded();
+       const box=await page.locator('.spin-window').boundingBox();
+       const x=box.x+box.width*.3,y=box.y+box.height*.52;
+       await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+box.width*.22,y,{steps:10});await page.mouse.up();
+       await page.waitForFunction(()=>!document.querySelector('.spin-window img').src.includes('High_14?'));
+       await page.locator('.spin-ruler input').evaluate(el=>{el.value='22';el.dispatchEvent(new Event('input',{bubbles:true}))});
+       await page.waitForFunction(()=>document.querySelector('.spin-window img').src.includes('High_14?'));
+       console.log('PASS drag rotation, category layout');
+      }
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
      }
      await page.screenshot({path:path.join(out,repo+"-"+width+".png"),fullPage:false});
@@ -65,9 +76,9 @@ async function main(){
        const media=card.firstElementChild.getBoundingClientRect(),copy=card.querySelector(".af-sector-copy"),title=copy.querySelector("h3").getBoundingClientRect();
        return {ratio:title.width/card.clientWidth,stacked:title.top>=media.bottom-.5};
       }));
-      assert.equal(cards.length,6,"Missing Afra sourcing categories");
+      assert.equal(cards.length,4,"Missing Afra sourcing categories");
       assert.equal(await page.locator('.af-bod-catalog a[href$="categories/mahle/"]').count(),1,"Missing MAHLE category");
-      assert.equal(await page.locator('.af-bod-catalog a[href$="categories/rail/"]').count(),1,"Missing railway category");
+      assert.equal(await page.locator('.af-bod-catalog a[href$="categories/rail/"]').count(),0,"Rail belongs in the catalogue only");
       assert.equal(await page.locator('.af-lookup-brands a[href$="categories/mahle/"]').count(),1,"Missing MAHLE brand");
       for(const card of cards){assert.ok(card.stacked&&card.ratio>=.77,"Afra sourcing titles must sit beneath the image at a readable width");}
      }
@@ -100,6 +111,7 @@ async function main(){
         await items.nth(1).click();
         await page.waitForSelector('.afra-dock a[data-dest=products][aria-current]');
        }
+       assert.equal(await page.locator('input[type="search"],[role="search"],a[href*="categories/rail/"],img[src*="/rail."]').count(),0);
        await page.locator('.spin-window').scrollIntoViewIfNeeded();
        await page.locator('.spin-studio.loaded').waitFor({timeout:18000});
        await page.locator('.spin-window').press('Home');
@@ -108,6 +120,8 @@ async function main(){
        await page.waitForFunction(()=>document.querySelector('.spin-window img')?.src.includes('Truck_High_35?'));
        await page.locator('.spin-expand').click();
        assert.equal(await page.locator('dialog[open] .spin-window img').count(),1);
+       await page.locator('dialog[open] .spin-zoom').click();
+       assert.equal(await page.locator('.spin-zoom').getAttribute('aria-pressed'),'true');
        await page.keyboard.press('Escape');
        await page.locator('dialog[open]').waitFor({state:'detached'});
        for(const [n,prefix] of [[1,'320_NA'],[2,'MD6250']]){
@@ -131,6 +145,10 @@ async function main(){
        console.log("PASS dock, official 360 frames, model selection, fullscreen",lang||"fa/");
       }
       for(const lang of ["","en/"]){
+       await page.goto(start+lang+"products/",{waitUntil:"domcontentloaded"});
+       await page.waitForFunction(()=>document.body.dataset.ready==="true");
+       assert.equal(await page.locator('input[type="search"], [role=search]').count(),0);
+       assert.equal(await page.locator('.product-card[href*="categories/rail/"]').count(),1);
        await page.goto(start+lang+"request-quote/",{waitUntil:"domcontentloaded"});
        await page.waitForURL(start+lang+'contact-us/');
        assert.equal(await page.locator('#rfq-form').count(),0);

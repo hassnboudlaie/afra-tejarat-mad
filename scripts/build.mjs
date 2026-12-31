@@ -1,5 +1,5 @@
 import {attachHomeDepth} from './home-depth.mjs';
-import {attachHolidayPreloads} from './holiday-preload.mjs';
+
 import {attachSocialPreviews} from './social-preview.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,7 +40,7 @@ urls.push(...generateAdvertisingEvent(dir,origin));
 urls.push(...generateAgriculturalNews(dir,origin));
 attachPublicShares(dir,urls,origin);
 attachSocialPreviews(dir,origin);
-attachHolidayPreloads(dir);
+
 attachHomeDepth(dir);
 // Apply to all public static pages, including regional and editorial generators.
 function cleanPublic(folder){
@@ -61,11 +61,13 @@ function cleanPublic(folder){
    const css='../'.repeat(parts.length-1)+'assets/dock.css?v=1';
    clean=clean.replace('</head>','<link rel="stylesheet" href="'+css+'"></head>');
   }
+  if((parts.length===1||parts.length===2&&lang!=='fa'||parts.includes('products')&&parts.length===(lang==='en'?3:2))&&item.name==='index.html')
+   clean=clean.replace('assets/site.mjs?v=afra-studio-20261230b','assets/site.mjs?v=afra-showroom-1231');
   if(clean!==old)fs.writeFileSync(file,clean);
  }
 }
 for(const folder of ['about','capabilities','contact-us','credits','en','zh','tr','ar','how-we-work','markets','news','privacy','products'])cleanPublic(path.join(dir,folder));
-const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')).replace('</head>','<link rel="stylesheet" href="./assets/dock.css?v=1"></head>'));
+const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')).replace('assets/site.mjs?v=afra-studio-20261230b','assets/site.mjs?v=afra-showroom-1231').replace('</head>','<link rel="stylesheet" href="./assets/dock.css?v=1"></head>'));
 for(const lang of ['fa','en']){const folder=path.join(dir,lang==='en'?'en':'','request-quote');fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(path.join(folder,'index.html'),legacyRfqPage(lang));}
 
 fs.writeFileSync(path.join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>\n');

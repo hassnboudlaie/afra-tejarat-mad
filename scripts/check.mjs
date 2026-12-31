@@ -71,6 +71,10 @@ function checkPage(lang,page,category='',staticCategory=false){
  const route=(lang==='en'?'en/':'')+(staticCategory?'products/categories/'+category+'/':routes[page]);
  const current=new URL(route+(!staticCategory&&category?'?id='+category:''),origin);
  const html=renderUrl(current);
+ if(page==='home'||page==='products'){
+  ok(!/type="search"|role="search"|af-home-query|category-search/.test(html),current.href+': product search returned');
+  ok(/categories\/rail\//.test(html)===(page==='products'),current.href+': rail visibility');
+ }
  counts.renderedPages++;
  checkNavigation(html,current.href);
  ok((html.match(/<h1\b/g)||[]).length===1,current.href+': expected one h1');
@@ -137,6 +141,7 @@ for(const lang of ['fa','en']){
 for(const lang of ['ar','tr','zh']){
  const regional=fs.readFileSync(path.join(root,lang,'index.html'),'utf8');
  checkNavigation(regional,lang);
+ ok(!/categories\/rail\/|photos\/rail\.|type="search"/.test(regional),lang+': home catalogue regression');
  ok(!/<a\b[^>]*href="[^"]*(?:request-quote\/|#inquiry)/i.test(regional),lang+': public RFQ link');
  counts.retiredRfqChecks++;
 }

@@ -15,7 +15,7 @@ function mount(){
  const art=document.createElement('span'); art.className='holiday-art'+(locale==='en'?' holiday-santa':'');art.setAttribute('aria-hidden','true');
  const text=document.createElement('span');text.className='holiday-copy';const strong=document.createElement('strong'),sub=document.createElement('span'),year=document.createElement('span');
  year.className='holiday-year';year.textContent=words[2];strong.textContent=words[0];sub.textContent=words[1];text.append(year,strong,sub);
- strip.append(art,text);main.prepend(strip);
+ strip.append(art,text);main.append(strip);
 }
 mount();
 if(Date.now()>=start&&Date.now()<end&&words){new MutationObserver(mount).observe(document.body,{childList:true,subtree:true});setTimeout(mount,Math.max(0,end-Date.now()));}

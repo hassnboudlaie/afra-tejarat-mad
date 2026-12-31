@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-studio-20261230b';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-showroom-1231';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=body.dataset.category||query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -113,47 +113,6 @@ const matchesQuery=(value,term)=>{
 };
 
 const displayQuery=value=>String(value??'').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,160);
-const localePath=route=>root+(lang==='en'?'en/':'')+route;
-
-if(page==='home'){
- const form=document.querySelector('#af-home-search'), box=document.querySelector('#af-home-results');
- const input=document.querySelector('#af-home-query'), title=document.querySelector('#af-home-result-title');
- const list=document.querySelector('#af-home-matches'), unknown=document.querySelector('#af-home-no-result');
- const local=(fa,en)=>lang==='en'?en:fa;
- const entries=[
-  [d65Reference.title[lang],d65Reference.aliases,localePath(routes.d65),local('مشخصات حسگر','Sensor details')],
-  [local('قطعات یدکی بنز مایلر','Mercedes-Benz Meiller parts'),'بنز مایلر مايلر میلر meiller mayler mercedes benz',localePath('products/categories/heavy-equipment/'),local('حوزهٔ تأمین','Sourcing category')],
-  [local('قطعات حفاری اپیراک','Epiroc drilling parts'),'اپیراک اپیروک epiroc',localePath(routes.epiroc),local('حوزهٔ تأمین','Sourcing category')],
-  [local('قطعات کاترپیلار','Caterpillar parts'),'cat caterpillar کاترپیلار کاترپيلار',localePath(routes.cat),local('حوزهٔ تأمین','Sourcing category')],
-  [local('قطعات کوماتسو','Komatsu parts'),'komatsu کوماتسو كوماتسو',localePath(routes.komatsu),local('حوزهٔ تأمین','Sourcing category')],
-  [local('پیستون ماهله MAN 229 41 00','MAHLE MAN piston 229 41 00'),'mahle مان ماهله پیستون 2294100 229 41 00 piston 128',localePath(routes.mahlePiston),local('مشخصات قطعه','Part details')],
-  ...site.categories.map(c=>[c.title[lang],[c.title[lang],...(c.items?.[lang]??[])].join(' '),localePath('products/categories/'+encodeURIComponent(c.id)+'/'),local('حوزهٔ تأمین','Sourcing category')])
- ];
- function renderHomeResults(raw,focus=false){
-  const term=normalizeSearch(raw);
-  if(!term){if(focus)input.focus();box.hidden=true;return;}
-  const compact=term.replace(/\s/g,'');
-  const hits=entries.filter(([label,keywords],i)=>matchesQuery(label+' '+keywords,term)||(i===0&&['d65','دی65'].includes(compact))).slice(0,5);
-  list.replaceChildren();
-  hits.forEach(([label,_words,href,note])=>{
-   const row=document.createElement('li'), a=document.createElement('a'), small=document.createElement('span');
-   a.href=href;a.textContent=label;small.textContent=note;row.append(a,small);list.append(row);
-  });
-
-  title.textContent=hits.length?local('نتیجهٔ جست‌وجو','Search results'):local('در کاتالوگ پیدا نشد','Not found in the catalogue');
-  box.hidden=false;if(focus)title.focus();
- }
- form?.addEventListener('submit',e=>{
-  e.preventDefault();
-  const raw=displayQuery(input.value);
-  if(normalizeSearch(raw))history.replaceState(history.state,'','#find-part='+encodeURIComponent(raw));
-  renderHomeResults(raw,true);
- });
- const previous=displayQuery(new URLSearchParams((location.hash||'').slice(1)).get('find-part'));
- if(previous&&input){input.value=previous;renderHomeResults(previous);}
- input?.addEventListener('input',()=>{box.hidden=true;});
-}
-
 if(page==='news'){
  const filters=document.querySelector('[data-news-filters]');
  const disclosure=document.querySelector('[data-news-disclosure]');
@@ -195,40 +154,6 @@ if(page==='news'){
  filters.addEventListener('reset',()=>setTimeout(update,0));
  update();
  revealNews();
-}
-if(page==='products'){
- const search=document.getElementById('category-search');
- const clear=document.getElementById('clear-search');
- const empty=document.getElementById('no-results');
- const status=document.getElementById('search-status');
- const cards=[...document.querySelectorAll('.product-card')];
- const references=[...document.querySelectorAll('[data-reference-result]')];
- const filter=()=>{
-  const term=normalizeSearch(search.value);
-  let count=0;
-  for(const card of cards){
-   card.hidden=!matchesQuery(card.dataset.search,term);
-   if(!card.hidden)count++;
-  }
-  for(const reference of references)reference.hidden=!matchesQuery(reference.dataset.search,term);
-  const referenceCount=references.filter(reference=>!reference.hidden).length;
-  const hasReference=referenceCount>0;
-
-  clear.hidden=!term;
-  empty.hidden=Boolean(count||hasReference);
-  const categoryHeading=document.getElementById('catalog-categories-heading');
-  if(categoryHeading)categoryHeading.hidden=count===0;
-  const common=document.querySelector('.af-detail-reference');
-  if(common)common.hidden=Boolean(term);
-
-  const number=new Intl.NumberFormat(lang).format(count);
-  const referenceStatus=hasReference?(lang==='en'?` and ${referenceCount} part result${referenceCount===1?'':'s'}`:' و '+new Intl.NumberFormat('fa').format(referenceCount)+' نتیجهٔ قطعه'):'';
-  status.textContent=lang==='en'?`${number} categor${count===1?'y':'ies'}${referenceStatus}`:`${number} حوزه${referenceStatus}`;
- };
- search.addEventListener('input',filter);
- clear.addEventListener('click',()=>{search.value='';filter();search.focus();});
- if(query.has('q'))search.value=query.get('q');
- filter();
 }
 if(page==='contact'){
  const form=document.getElementById('af-contact-form');

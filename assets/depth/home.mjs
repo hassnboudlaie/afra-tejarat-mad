@@ -28,11 +28,12 @@ function equipment(parent,regional=false){
   zh:['上一个角度','下一个角度','全屏','关闭','图片暂不可用']
  }[lang];
  const panel=document.createElement('section');
- panel.className='af-spin '+(regional?'regional-spin':'quarry depth-only');
+ panel.className='af-spin '+(regional?'regional-spin':'depth-only');
  panel.setAttribute('aria-label','Caterpillar 360°');
  const glyph=(d)=>'<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
  const expand=glyph('M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
  panel.innerHTML='<div class="spin-body"><div class="spin-studio">'+
+  '<div class="turn-orbit" aria-hidden="true"><i></i></div>'+
   '<div class="spin-window" role="group" tabindex="0"></div>'+
   '<div class="spin-source"><a target="_blank" rel="noopener noreferrer"></a><a></a></div>'+
   '<button class="spin-expand" type="button" aria-label="'+captions[2]+'">'+expand+'</button>'+
@@ -42,6 +43,24 @@ function equipment(parent,regional=false){
  const [source,parts]=$$('.spin-source a',panel);
  const studio=$('.spin-studio',panel),toggle=$('.spin-expand',panel),range=$('.spin-ruler input',panel);
  const [prev,next]=$$('.spin-ruler button',panel);
+ const orbit=$('.turn-orbit i',panel);
+ const magnify=document.createElement('button');
+ magnify.className='spin-zoom';magnify.type='button';
+ const zoomLabel={fa:'بزرگ‌نمایی',en:'Zoom in',ar:'تكبير',zh:'放大',tr:'Yakınlaştır'}[lang];
+ magnify.setAttribute('aria-label',zoomLabel);
+ const magnifier=glyph('M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M7 10h6M10 7v6');
+ let zoom=1,panX=0,panY=0,coast=0;
+ function zoomTo(z,x=0,y=0){
+  zoom=z;panX=x;panY=y;
+  pane.style.setProperty('--mag',String(z));
+  pane.style.setProperty('--pan-x',x+'px');pane.style.setProperty('--pan-y',y+'px');
+  magnify.setAttribute('aria-pressed',String(z>1));
+  magnify.innerHTML=z>1?glyph('M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M7 10h6'):magnifier;
+ }
+ magnify.onclick=()=>zoomTo(zoom>1?1:2.1);
+ magnify.innerHTML=magnifier;studio.append(magnify);
+ pane.ondblclick=()=>{if(dialog.open)magnify.onclick();else toggle.onclick()};
+
  parts.href=(regional?'../en/':'./')+'products/caterpillar/';parts.textContent=labels[4];
  const dialog=document.createElement('dialog');dialog.className='af-spin-modal';
  dialog.setAttribute('aria-label','Caterpillar 360°');
@@ -64,15 +83,17 @@ function equipment(parent,regional=false){
    firstPaint=false;
    if(automatic&&!limited&&!reduced.matches){
     // One short introductory turn. A touch, keystroke or click takes over immediately.
-    const end=cycle(n+4);
+    let bounce=false;
     const tick=()=>{
-     if(!automatic||document.hidden||index===end||reduced.matches||!studio.isConnected)return;
-     const dest=cycle(index+1);
+     if(!automatic||document.hidden||reduced.matches||!studio.isConnected)return;
+     if(index===cycle(n-4))bounce=true;
+     if(bounce&&index===n)return;
+     const dest=cycle(index+(bounce?1:-1));
      if(!pictures.has(dest)){request(dest).then(img=>{if(img&&automatic&&firstPaint===false)autoTimer=setTimeout(tick,180)});return}
      select(dest);
-     autoTimer=setTimeout(tick,165);
+     autoTimer=setTimeout(tick,bounce?110:95);
     };
-    autoTimer=setTimeout(tick,950);
+    autoTimer=setTimeout(tick,1600);
    }
   }
  }
@@ -87,7 +108,7 @@ function equipment(parent,regional=false){
    img.fetchPriority=(n===index?'high':'low');
    img.onload=()=>{
     if(token===sequence){
-     if(!fine)pictures.set(n,img);
+     if(!fine){pictures.set(n,img);if(img.decode&&!limited)img.decode().catch(()=>{});}
      else {for(const [id] of loads)if(!id.endsWith(':800')&&!id.endsWith(':480')&&id!==key)loads.delete(id)}
      present(img,n,fine);
     }
@@ -111,18 +132,22 @@ function equipment(parent,regional=false){
  function select(n){
   index=cycle(n);range.value=String(index);range.setAttribute('aria-valuetext',index*10+'°');
   range.style.setProperty('--pos',index/35*100+'%');
+  orbit.style.setProperty('--azimuth',index*10+'deg');
   if(shown!==index)sharp=false;
   const current=pictures.get(index);
   if(current)present(current,index,false);
   else request(index);
   clearTimeout(settleTimer);
-  settleTimer=setTimeout(()=>{if(!dragging&&studio.isConnected&&(!limited||dialog.open))request(index,true)},160);
-  const count=limited?1:(automatic?4:7);
+  settleTimer=setTimeout(()=>{if(!dragging&&!coast&&studio.isConnected&&(!limited||dialog.open))request(index,true)},160);
+  const count=limited?1:(automatic?5:dragging?12:7);
   queue=[];
   for(let k=1;k<=count;k++)queue.push(cycle(index+k),cycle(index-k));
   fill();
  }
- function takeOver(){automatic=false;clearTimeout(autoTimer)}
+ function takeOver(){
+  automatic=false;clearTimeout(autoTimer);
+  if(coast){cancelAnimationFrame(coast);coast=0}
+ }
  range.onpointerdown=takeOver;pane.onfocus=takeOver;
  function step(d){takeOver();select(index+d)}
  function show(i){
@@ -136,7 +161,7 @@ function equipment(parent,regional=false){
   pane.setAttribute('aria-label',name);range.setAttribute('aria-label',name);
   pane.setAttribute('aria-busy','true');pane.replaceChildren();
   Array.from(nav.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
-  source.href=sources[i];source.textContent='CAT '+models[i]+'   /   360°';
+  source.href=sources[i];source.textContent='CAT '+models[i];
   source.setAttribute('aria-label',labels[3]+' Cat '+models[i]+' 360°');
   firstTimer=setTimeout(()=>{
    if(shown!==-1)return;
@@ -145,7 +170,7 @@ function equipment(parent,regional=false){
    pane.replaceChildren(photo);pane.removeAttribute('aria-busy');
    studio.classList.add('unavailable');
   },2300);
-  select(i===0?(automatic?18:22):4);
+  select(i===0?22:4);
  }
  models.forEach((name,i)=>{
   const button=document.createElement('button');button.type='button';
@@ -159,26 +184,51 @@ function equipment(parent,regional=false){
   select(e.key==='Home'?0:e.key==='End'?35:index+(e.key==='ArrowRight'?1:-1));
  };
  pane.onpointerdown=e=>{
-  if(!e.isPrimary||e.button!==0)return;
-  takeOver();dragging={id:e.pointerId,x:e.clientX,n:index};pane.setPointerCapture(e.pointerId);
+  if(!e.isPrimary||e.button!==0||studio.classList.contains('unavailable'))return;
+  takeOver();
+  dragging={id:e.pointerId,x:e.clientX,y:e.clientY,n:index,last:e.clientX,t:e.timeStamp,v:0,px:panX,py:panY};
+  pane.setPointerCapture(e.pointerId);
  };
  pane.onpointermove=e=>{
-  if(dragging?.id!==e.pointerId)return;
-  const n=cycle(dragging.n+Math.round((e.clientX-dragging.x)*28/pane.clientWidth));
+  const d=dragging;if(!d||d.id!==e.pointerId)return;
+  const w=pane.clientWidth;
+  if(zoom>1){
+   const x=w*.42,y=pane.clientHeight*.44;
+   panX=Math.max(-x,Math.min(x,d.px+e.clientX-d.x));
+   panY=Math.max(-y,Math.min(y,d.py+e.clientY-d.y));
+   pane.style.setProperty('--pan-x',panX+'px');pane.style.setProperty('--pan-y',panY+'px');return
+  }
+  const dt=Math.max(6,e.timeStamp-d.t);
+  d.v=d.v*.38+(e.clientX-d.last)*36/w/dt*.62;
+  d.t=e.timeStamp;d.last=e.clientX;
+  const n=cycle(d.n+Math.round((e.clientX-d.x)*36/w));
   if(n!==index)select(n);
  };
- pane.onlostpointercapture=()=>{dragging=null;select(index)};
+ pane.onpointercancel=()=>{dragging=null;select(index)};
+ pane.onlostpointercapture=e=>{
+  const d=dragging;dragging=null;
+  if(!d||zoom>1||reduced.matches||e.timeStamp-d.t>95||Math.abs(d.v)<.012){select(index);return}
+  const velocity=Math.max(-.036,Math.min(.036,d.v));
+  const start=performance.now(),from=index;
+  function glide(now){
+   const dt=now-start;
+   const dest=cycle(from+Math.round(velocity*154*(1-Math.exp(-dt/154))));
+   if(dest!==index)select(dest);
+   if(dt<515)coast=requestAnimationFrame(glide);else{coast=0;select(index)}
+  }
+  coast=requestAnimationFrame(glide)
+ };
  const body=$('.spin-body',panel);
  toggle.onclick=()=>{
   takeOver();
   if(dialog.open){dialog.close();return}
   if(!dialog.showModal){source.click();return}
-  dialog.append(studio);dialog.showModal();
+  dialog.append(studio);dialog.showModal();zoomTo(1);
   toggle.setAttribute('aria-label',captions[3]);toggle.innerHTML=glyph('M5 5l14 14M19 5 5 19');toggle.focus();
   request(index,true);
  };
  dialog.onclose=()=>{
-  body.prepend(studio);toggle.innerHTML=expand;
+  zoomTo(1);body.prepend(studio);toggle.innerHTML=expand;
   toggle.setAttribute('aria-label',captions[2]);toggle.focus({preventScroll:true});
  };
  if(regional)parent.after(panel);else parent.prepend(panel);
@@ -191,8 +241,8 @@ function equipment(parent,regional=false){
 function enhance(){
  const bar=$('.afra-languages');
  if(!bar || $('.af-spin'))return;
- const hero=$('.af-lookup-hero');
- if(!basic && (!hero || $$('.af-lookup-photo img',hero).length<2 || !$('#af-home-query') || !$('#home-categories') || !$('#af-title')))return;
+ const hero=$('.af-display');
+ if(!basic && (!hero || !$('#home-categories') || !$('#af-title')))return;
  const contacts=document.createElement('div');
  contacts.className='af-direct';contacts.dir='ltr';
  for(const key of ['tel:','mailto:']){
@@ -209,17 +259,6 @@ function enhance(){
  if(note&&fa)note.querySelector('strong').textContent='کریسمس و سال نوی میلادی مبارک';
  if(note)import('./winter.mjs?v=20261227-3').then(({decorate})=>{if(note.isConnected)decorate(note,lang)}).catch(()=>{/* Original greeting stays visible. */});
 if(!basic){
- const title=$('#af-title');
- $('#af-home-query').addEventListener('input',()=>{
-  if(location.hash.startsWith('#find-part='))history.replaceState(null,'',location.pathname+location.search)
- });
- const txt=title.textContent;
- const yellow=loc('معدنی و حفاری','mining and drilling equipment');
- const start=txt.indexOf(yellow);
- if(start>=0){title.textContent=txt.slice(0,start);const em=document.createElement('span');em.textContent=yellow;title.append(em)}
- const introCopy=$('.af-intro-copy',hero);
- introCopy.insertAdjacentHTML('beforeend','<div class="hero-cta"></div>');
- $('.hero-cta').insertAdjacentHTML('beforeend','<a class="explore-model depth-only" href="#piston">'+icons.cube+loc('بررسی سه‌بعدی پیستون','Explore 3D piston')+'</a>');
  equipment(hero);
  root.dataset.view='depth';
 
@@ -254,7 +293,7 @@ if(!basic){
   if(immediate)load();
   return load;
  };
- const go=lazy($('#piston'),()=>import('./model.mjs?v=studio1').then(m=>m.mount($('.model-bay'),lang)).catch(()=>$('.model-bay').classList.add('photo-mode')));
+ const go=lazy($('#piston'),()=>import('./model.mjs?v=studio2').then(m=>m.mount($('.model-bay'),lang)).catch(()=>$('.model-bay').classList.add('photo-mode')));
  $$('a[href="#piston"]').forEach(a=>a.addEventListener('click',go));
  lazy($('#trade-map'),()=>import('./globe.mjs?v=studio1').then(m=>m.mount($('#trade-map'),lang,$$('.af-coverage-inner li a',market).map(a=>a.href))).catch(()=>{ $('#trade-map')?.remove() }));
  if(['#piston','#trade-map'].includes(location.hash)&&root.dataset.view==='depth') requestAnimationFrame(()=>$(location.hash).scrollIntoView({behavior:'instant'}));
