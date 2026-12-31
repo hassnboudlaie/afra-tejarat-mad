@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275" height="97" viewBox="0 0 275 97" role="img" aria-labelledby="name">
+<title id="name">افرا تجارت ماد | Afra Tejarat Mad | Happy New Year 2027</title>
+<defs>
+ <linearGradient id="sky" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#303C46"/><stop offset="1" stop-color="#101418"/></linearGradient>
+ <linearGradient id="steel" x1="0" x2=".85" y1="0" y2="1"><stop stop-color="#e6edf2"/><stop offset=".48" stop-color="#f8fafc"/><stop offset="1" stop-color="#a8bac7"/></linearGradient>
+ <linearGradient id="yellow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff5a2"/><stop offset=".55" stop-color="#F4C300"/><stop offset="1" stop-color="#cc9200"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f7cf4d" stop-opacity=".24"/><stop offset="1" stop-color="#f7cf4d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="3" y="6" width="104" height="84" rx="13" fill="url(#sky)"/>
+<circle cx="55" cy="50" r="44" fill="url(#glow)"/>
+<!-- The actual brand mark is preserved; only its seasonal finish changes. -->
+<g transform="translate(9 17) scale(.60)">
+ <path fill="url(#steel)" d="M75 105C35 102 5 80 5 54 5 25 37 3 78 3s73 22 73 51c0 20-16 37-41 46 18-11 30-27 30-43 0-19-23-33-58-33-33 0-58 16-58 38 0 18 18 36 51 43Z"/>
+ <path fill="url(#yellow)" d="M70 30c20 7 32 23 32 41 0 15-7 27-21 34 8-8 12-17 11-27-1-13-7-23-20-32Z"/>
+ <path fill="url(#yellow)" d="M62 60c16 3 24 11 25 24 0 10-5 17-11 21 4-6 5-12 3-19-3-7-8-12-15-16Z"/>
+ <circle cx="112" cy="93" r="11" fill="url(#yellow)"/>
+</g>
+<!-- Delicate fireworks rays and stars remain behind and outside the icon. -->
+<g fill="none" stroke-linecap="round">
+ <path stroke="#FEDC59" stroke-width="1" d="M15 25l-3-4m6 1-1-5m6 7 2-4M83 18l1-5m4 7 4-5m-2 9 5-2M87 73l5 4m-6 0 2 4m8-9 5 1M13 68l-3 3m7 1-1 5"/>
+ <path stroke="#F0F6FA" stroke-width=".8" opacity=".8" d="M32 13v5m-2-2h4M72 12v5m-2-2h4M100 40v5m-2-2h4M11 46v5m-2-2h4M38 81v4m-2-2h4M73 80v5m-2-2h4"/>
+</g>
+<g fill="#F4C300"><circle cx="24" cy="16" r="1.25"/><circle cx="95" cy="30" r=".9"/><circle cx="15" cy="58" r="1.2"/><circle cx="94" cy="60" r="1"/><circle cx="53" cy="84" r=".9"/></g>
+<g text-anchor="middle" fill="#141414">
+ <text x="188" y="34" direction="rtl" font-family="Tahoma, Arial, sans-serif" font-size="20" font-weight="700">افرا تجارت ماد</text>
+ <text x="188" y="57" font-family="Arial, sans-serif" font-size="17" font-weight="700">Afra Tejarat Mad</text>
+ <text x="188" y="76" font-family="Arial, sans-serif" font-size="11" font-weight="600" letter-spacing=".6">Import &amp; Export</text>
+ <path d="M116 85h144" stroke="#F4C300" stroke-width="3"/>
+</g>
+</svg>

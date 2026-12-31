@@ -64,15 +64,15 @@ function cleanPublic(folder){
    clean=clean.replace('</head>','<link rel="stylesheet" href="'+css+'"></head>');
   }
   if((parts.length===1||parts.length===2&&lang!=='fa'||parts.includes('products')&&parts.length===(lang==='en'?3:2))&&item.name==='index.html')
-   clean=clean.replace('assets/site.mjs?v=afra-nav-20261231
+   clean=clean.replace('assets/site.mjs?v=afra-studio-20261230b','assets/site.mjs?v=afra-nav-20261231');
   if(clean!==old)fs.writeFileSync(file,clean);
  }
 }
 for(const folder of ['about','capabilities','contact-us','credits','en','zh','tr','ar','how-we-work','markets','news','privacy','products'])cleanPublic(path.join(dir,folder));
-const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')).replace('assets/site.mjs?v=afra-nav-20261231</head>','<link rel="stylesheet" href="./assets/dock.css?v=1"></head>'));
+const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')).replace('assets/site.mjs?v=afra-studio-20261230b','assets/site.mjs?v=afra-nav-20261231').replace('</head>','<link rel="stylesheet" href="./assets/dock.css?v=1"></head>'));
 for(const homePath of ['index.html','en/index.html']){
  const file=path.join(dir,homePath);
- const html=fs.readFileSync(file,'utf8').replace(/assets\/site\.mjs\?v=[^"']+/,'assets/site.mjs?v=afra-nav-20261231
+ const html=fs.readFileSync(file,'utf8').replace(/assets\/site\.mjs\?v=[^"']+/,'assets/site.mjs?v=afra-nav-20261231');
  fs.writeFileSync(file,html);
 }
 
@@ -97,4 +97,24 @@ const homeCss=path.join(dir,'index.html');
 fs.writeFileSync(homeCss,fs.readFileSync(homeCss,'utf8').replace(/(assets\/(?:site|depth\/afra|depth\/showroom)\.css)(?:\?v=[^"']*)?(?=["'])/g,'$1?v=afra-steel-1231'));
 
 fs.writeFileSync(path.join(dir,'pilot-v2.html'),`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>افرا تجارت ماد</title></head><body><p><a href="./">وب‌سایت افرا تجارت ماد</a> · <a href="en/">English website</a></p><script>const p=new URLSearchParams(location.search);location.replace(p.get('lang')==='en'?'en/':'./');</script></body></html>`);
+
+// One-week seasonal mark: the original logo stays in every HTML document.
+// Outside the period the optional script exits before doing any work.
+function attachSeasonalBrand(file){
+ const before=fs.readFileSync(file,'utf8');
+ if(!/<header\b[^>]*>[\s\S]*?afra-logo-industrial\.svg/.test(before) || before.includes('assets/seasonal-brand-2027.js'))return;
+ const depth=path.relative(dir,file).split(path.sep).length-1;
+ const prefix=depth?'../'.repeat(depth):'./';
+ fs.writeFileSync(file,before.replace('</body>',`<script defer src="${prefix}assets/seasonal-brand-2027.js?v=2027"></script></body>`));
+}
+function attachSeasonalFolder(folder){
+ for(const entry of fs.readdirSync(folder,{withFileTypes:true})){
+  const file=path.join(folder,entry.name);
+  if(entry.isDirectory())attachSeasonalFolder(file);
+  else if(entry.name.endsWith('.html'))attachSeasonalBrand(file);
+ }
+}
+for(const folder of ['about','capabilities','contact-us','credits','en','zh','tr','ar','how-we-work','markets','news','privacy','products'])attachSeasonalFolder(path.join(dir,folder));
+attachSeasonalBrand(path.join(dir,'index.html'));
+
 console.log('Generated '+pages.length*2+' bilingual pages and sitemap.');
