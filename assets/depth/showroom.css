@@ -22,7 +22,7 @@
 .af-display .af-poster{position:relative}
 .af-spin .spin-studio{isolation:auto;position:relative;grid-template-rows:0 var(--spin-h) 44px}
 .af-spin .spin-window{width:100%;position:relative;border-radius:20px;align-self:center;z-index:1}
-.af-spin .spin-window img:not(.spin-local){transform:translate(var(--pan-x,0),var(--pan-y,0)) scale(var(--mag,1)) scale(1.075);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 83%,transparent 97%)}
+.af-spin .spin-window img:not(.spin-local){transform:translate(var(--pan-x,0),var(--pan-y,0)) scale(var(--mag,1)) scale(1.075);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 7%,#000 88%,transparent 97%)}
 .af-spin .spin-window img.spin-local{border-radius:20px}
 .af-spin .spin-source{position:absolute;inset:0 auto auto 0;z-index:3;gap:0;padding:0}
 .af-spin .spin-source a:first-child{color:#4b5051;letter-spacing:.07em;font-size:12px;padding:0 8px}
@@ -32,7 +32,7 @@
 .af-spin .spin-studio .spin-zoom{display:none;right:52px}
 .af-spin-modal[open] .spin-studio .spin-zoom{display:inline-flex}
 .af-spin-modal[open] .spin-window{touch-action:none}
-.af-spin .spin-studio .turn-orbit{position:absolute;pointer-events:none;left:5%;width:90%;height:22%;bottom:10%;z-index:0;border:1px solid #9a92855a;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#88827231,transparent 71%)}
+.af-spin .spin-studio .turn-orbit{position:absolute;pointer-events:none;left:5%;width:90%;height:22%;bottom:12%;z-index:0;border:1px solid #9a92855a;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#88827231,transparent 71%)}
 .turn-orbit i{position:absolute;inset:0;border-radius:50%;transform:rotateX(0)}
 .turn-orbit i:after{content:'';position:absolute;width:10px;height:10px;left:calc(50% + 50% * sin(var(--azimuth,0deg)));top:calc(50% + 50% * cos(var(--azimuth,0deg)));background:var(--signal);border:1px solid #fff;box-shadow:0 2px 6px #73540629;transform:translate(-50%,-50%);border-radius:50%}
 .af-spin .spin-ruler{display:flex;grid-row:3;position:relative;align-self:center;justify-content:center;width:158px;gap:6px;margin:0 auto;color:#565c5d;z-index:2}
@@ -60,6 +60,9 @@
 #site #home-categories .af-sector-grid .af-bod-sector:hover h3{text-decoration:underline;text-underline-offset:5px}
 #site .af-lookup-brands li+li{border-inline-start:0}
 #site .af-lookup-brands a{border-radius:12px}
+#site .af-lookup-brands li:has(img[src$="/epiroc.svg"]){background:transparent}
+html[dir=rtl] #site .af-welcome-links a.af-browse svg{transform:scaleX(-1)}
+html[dir=ltr] #site .af-welcome-links a.af-browse svg{transform:none}
 #site .af-lookup-brands img{max-block-size:32px}
 #site .model-bay .model-stage{background:radial-gradient(ellipse at 45% 32%,#fff, #f3f2ee 73%,#e9e8e3);border:0;border-radius:24px}
 #site .model-stage::before{bottom:4%;height:15%;background:radial-gradient(ellipse,#26282355,transparent 70%)}
@@ -74,7 +77,7 @@
  .af-welcome{text-align:center;width:100%}
  #site .af-welcome #af-title{font-size:clamp(26px,7.6vw,40px);line-height:1.38}
  [lang=en] #site .af-welcome #af-title{font-size:clamp(25px,6.65vw,38px);line-height:1.23}
- #site .af-welcome p{margin:8px auto 0;font-size:clamp(14px,3.85vw,17px);max-width:34em;line-height:1.8}
+ #site .af-welcome p{text-align:center;margin:8px auto 0;font-size:clamp(14px,3.85vw,17px);max-width:34em;line-height:1.8}
  #site .af-welcome-links{justify-content:center;gap:24px;margin-top:16px}
  #site .af-welcome-links a{min-height:44px;font-size:15px}
  .af-display{width:100%}
@@ -84,7 +87,7 @@
  .af-spin .spin-studio :is(.spin-expand,.spin-zoom){transform:scale(.94)}
  .af-spin .spin-nav{margin-top:0}
  .af-spin .spin-nav button,.af-spin .spin-nav button[aria-pressed=true]{font-size:14px;padding:6px clamp(12px,4.2vw,24px)}
- .af-spin .turn-orbit{bottom:11%}
+ .af-spin .spin-studio .turn-orbit{bottom:14%;height:18%}
  #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy{padding:12px}
  #site #home-categories .af-sector-copy p{font-size:14px}
 }

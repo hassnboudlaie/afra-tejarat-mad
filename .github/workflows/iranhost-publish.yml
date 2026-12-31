@@ -133,23 +133,32 @@ jobs:
               # Templates/catalog routes need assets first; category pages before home links;
               # publish sitemap only after the referenced static pages are present.
               if str(rel) in ('robots.txt','sitemap.xml'): return (3,0,str(rel))
-              if repair and str(rel) in ('index.html','en/index.html','ar/index.html','tr/index.html','zh/index.html'): return (1,0,str(rel))
-              if repair and p.suffix=='.html': return (2,0,str(rel))
+              if repair:
+                  name=rel.as_posix()
+                  preferred=['assets/depth/showroom.css','assets/depth/model.mjs','assets/dock.css','assets/depth/afra.css','assets/holiday-greeting.mjs','assets/site-render.mjs','assets/site.mjs','assets/depth/home.mjs']
+                  pages=['index.html','products/index.html','en/index.html','en/products/index.html','ar/index.html','tr/index.html','zh/index.html']
+                  if name in pages: return (1,pages.index(name),name)
+                  if p.suffix=='.html': return (2,0,name)
+                  return (0,preferred.index(name) if name in preferred else 10,name)
               if p.suffix!='.html': return (0,0,str(rel))
               if str(rel) in ('index.html','en/index.html','ar/index.html','tr/index.html','zh/index.html'): return (2,0,str(rel))
               return (1,-len(rel.parts),str(rel))
           verified=set()
+          different=set()
           if repair:
               def live_matches(name):
                   p=root/name
                   try:
                       req=urllib.request.Request('https://aframad.com/'+name+'?deploy='+os.environ['GITHUB_SHA'],headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
                       with urllib.request.urlopen(req,timeout=8) as response:
-                          return p if response.read()==p.read_bytes() else None
+                          if response.read()==p.read_bytes(): return p
+                          return False
                   except Exception:
                       return None
-              with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-                  verified={p for p in pool.map(live_matches,public) if p is not None}
+              with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+                  for name,result in zip(public,pool.map(live_matches,public)):
+                      if result is False: different.add(root/name)
+                      elif result is not None: verified.add(result)
               print('HTTPS preflight:',len(verified),'of',len(public),'already current')
           def transfer(targets):
               done=set()
@@ -185,7 +194,7 @@ jobs:
                                   current_dir=parent
                               data=p.read_bytes()
                               try:
-                                  if read(ftp,rel.name)==data:
+                                  if p not in different and read(ftp,rel.name)==data:
                                       done.add(p)
                                       continue
                               except ftplib.error_perm as exc:
@@ -195,10 +204,14 @@ jobs:
                                   ftp.storbinary('STOR '+temp,io.BytesIO(data))
                                   if read(ftp,temp)!=data: raise RuntimeError('Upload integrity check failed')
                                   ftp.rename(temp,rel.name)
-                                  if read(ftp,rel.name)!=data: raise RuntimeError('Published file integrity check failed')
+                                  # The bytes were checked before the atomic rename. Repair releases also
+                                  # compare every published file with its HTTPS response in the next step.
+                                  if not repair and read(ftp,rel.name)!=data: raise RuntimeError('Published file integrity check failed')
+                                  temp=None
                               finally:
-                                  try: ftp.delete(temp)
-                                  except ftplib.error_perm: pass
+                                  if temp:
+                                      try: ftp.delete(temp)
+                                      except ftplib.error_perm: pass
                               done.add(p)
                               count+=1
                           print('PASS: encrypted upload and remote byte verification;',count,'files updated. Unrelated files were not deleted.')
@@ -214,7 +227,7 @@ jobs:
               for stage in range(4):
                   batch=[p for p in pending if publish_order(p)[0]==stage]
                   if not batch: continue
-                  workers=min(3,len(batch))
+                  workers=min(2,len(batch))
                   with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
                       list(pool.map(transfer,[batch[i::workers] for i in range(workers)]))
               print('PASS: all release files checked and verified')

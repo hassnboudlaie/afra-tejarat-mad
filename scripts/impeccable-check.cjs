@@ -127,6 +127,7 @@ async function main(){
        for(const [n,prefix] of [[1,'320_NA'],[2,'MD6250']]){
         await page.locator('.spin-nav button').nth(n).click();
         await page.waitForFunction(id=>document.querySelector('.spin-window img')?.src.includes(id),prefix,{timeout:15000});
+        if(lang==='')await page.locator('.spin-body').screenshot({path:path.join(out,repo+'-machine-'+n+'.png')});
        }
        if(!lang){
         const bay=page.locator('.model-bay');await bay.scrollIntoViewIfNeeded();
