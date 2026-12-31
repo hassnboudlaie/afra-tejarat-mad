@@ -1,4 +1,4 @@
-import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-showroom-1231';
+import {renderSite,getLabels,routes,d65Reference,normalizeSearch} from './site-render.mjs?v=afra-latest-1231';
 const body=document.body,lang=document.documentElement.lang==='en'?'en':'fa',page=body.dataset.page,root=body.dataset.root||'./';
 const l=getLabels(lang),query=new URLSearchParams(location.search),categoryId=body.dataset.category||query.get('id')||'';
 const storage={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},remove:k=>{try{localStorage.removeItem(k)}catch{}}};
@@ -29,6 +29,7 @@ try{
  body.dataset.renderRefresh=changed?'changed':'unchanged';
  document.title=result.title; document.querySelector('meta[name=description]').content=result.description;
 }catch(e){console.warn('Using the pre-rendered website.',e.message);site=JSON.parse(document.getElementById('site-fallback').textContent);}finally{clearTimeout(cmsTimeout);}
+if(page==='home')import('./home-latest-news.mjs?v=2').catch(()=>{});
 
 const menuButton=document.querySelector('.menu-toggle'),nav=document.getElementById('main-nav');
 function setMenu(open){nav.classList.toggle('is-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?l.close:l.menu);}
@@ -47,6 +48,7 @@ if(gallery){
  const pause=gallery.querySelector('[data-gallery-action="pause"]'), counter=gallery.querySelector('[data-gallery-count]');
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const local=lang==='fa'; let index=0, playing=false, hovering=false, timer;
+ const disclosure=gallery.closest('details');
  pause.hidden=false; gallery.querySelector('[data-gallery-controls]').hidden=false;
  function show(next){
   index=(next+slides.length)%slides.length;
@@ -58,9 +60,10 @@ if(gallery){
   pause.dataset.playing=String(playing);
   pause.setAttribute('aria-label',playing?(local?'توقف نمایش خودکار':'Pause automatic rotation'):(local?'شروع نمایش خودکار':'Start automatic rotation'));
   box.setAttribute('aria-live',playing?'off':'polite');
-  if(playing&&!hovering&&!document.hidden)timer=setInterval(()=>show(index+1),7000);
+  if(playing&&!hovering&&!document.hidden&&(!disclosure||disclosure.open))timer=setInterval(()=>show(index+1),7000);
  }
  function stop(){if(playing){playing=false;synchronize();}}
+ disclosure?.addEventListener('toggle',()=>{if(!disclosure.open)stop();else synchronize()});
  // Remember playback state on press, before the button can receive focus.
  let wasPlaying;
  pause.addEventListener('pointerdown',()=>{wasPlaying=playing;});
