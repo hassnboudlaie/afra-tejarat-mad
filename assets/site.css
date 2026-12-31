@@ -872,3 +872,18 @@ body[data-page] #site .site-header .menu-toggle{color:var(--af-black,#141414);bo
 body[data-page] #site .site-footer{background:var(--af-graphite);color:#fff;border-top:4px solid var(--af-yellow)}
 body[data-page] #site .site-footer :is(a,p,span,h2,.footer-bottom){color:var(--af-white)!important}
 body[data-page] #site .site-footer a:hover{color:var(--af-yellow)!important}
+
+/* Mobile navigation: keep the header and close control visible, and contain menu scroll. */
+@media (max-width:1120px) {
+ html.afra-menu-open,html.afra-menu-open body{overflow:hidden;overscroll-behavior:none}
+ html.afra-menu-open #site .site-header.af-menu-active{position:sticky;top:0;z-index:90;box-shadow:0 2px 12px #14141418}
+ html.afra-menu-open #site #main-nav.is-open{display:flex;position:absolute;inset-block-start:100%;inset-inline:0;max-block-size:var(--af-menu-room,calc(100dvh - 100px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;align-items:stretch;gap:0;padding:8px max(16px,5vw) 12px;background:var(--af-white,#fff);border-block-start:1px solid var(--af-silver,#e7e8e9);border-block-end:1px solid var(--af-silver,#e7e8e9);box-shadow:0 16px 24px #14141422;scrollbar-width:thin}
+ html.afra-menu-open #site #main-nav.is-open a{min-block-size:48px;display:flex;align-items:center;padding:10px 12px;line-height:1.55;font-size:clamp(15px,3.8vw,17px);white-space:normal;overflow-wrap:anywhere;flex-shrink:0}
+ html.afra-menu-open #site .afra-dock{display:none!important}
+ #site .menu-toggle[aria-expanded=true]{position:relative;background:var(--af-black,#141414);color:#fff!important;border-color:var(--af-black,#141414)!important}
+ #site .menu-toggle[aria-expanded=true] svg{visibility:hidden}
+ #site .menu-toggle[aria-expanded=true]::before,#site .menu-toggle[aria-expanded=true]::after{content:"";position:absolute;inset:50% auto auto 50%;width:20px;height:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg);pointer-events:none}
+ #site .menu-toggle[aria-expanded=true]::after{transform:translate(-50%,-50%) rotate(-45deg)}
+ #site .menu-toggle:focus-visible,#site #main-nav a:focus-visible{outline:3px solid var(--af-yellow-ink,#6c5200)!important;outline-offset:-3px}
+}
+@media (max-width:1120px){#site .menu-toggle[aria-expanded=true]:focus-visible{outline-color:var(--af-yellow,#F5C621)!important}}
