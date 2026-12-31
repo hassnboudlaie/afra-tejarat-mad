@@ -155,19 +155,19 @@ export function renderSite(d,lang,page,root='./',credits=[],categoryId=''){
     return `<a class="af-ticker-card" href="${esc(href)}"><span class="af-ticker-topic">${esc(localized(fc,ec))}</span><span class="af-ticker-title">${esc(localized(ft,et))}</span></a>`;
    }).join('');
    // Critical CSS belongs to this small component, including the CMS render path.
-   const style=`#site .af-news-ticker{box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:7px max(2%,12px);background:#191c1b;color:#fff;min-height:56px;border-block:1px solid #363a39;overflow:hidden;font-family:inherit}
+   const style=`#site .af-news-ticker{box-sizing:border-box;display:flex;align-items:center;gap:12px;isolation:isolate;position:relative;padding:7px max(2%,12px);background:#191c1b;color:#fff;min-height:56px;border-block:1px solid #363a39;overflow:hidden;font-family:inherit}
 #site .af-news-ticker *{box-sizing:border-box}
-#site .af-ticker-label{flex:none;color:#ffd366;text-decoration:none;font-size:12px;font-weight:750;display:flex;align-items:center;white-space:nowrap;gap:7px}
+#site .af-ticker-label{flex:none;position:relative;z-index:3;color:#ffd366;text-decoration:none;font-size:12px;font-weight:750;display:flex;align-items:center;white-space:nowrap;gap:7px}
 #site .af-ticker-label::before{content:'';display:block;width:6px;height:6px;background:#ffca30;border-radius:50%;flex:none}
 #site .af-ticker-label:hover{text-decoration:underline}
-#site .af-ticker-viewport{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain}
+#site .af-ticker-viewport{flex:1;min-width:0;position:relative;z-index:0;contain:paint;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain}
 #site .af-ticker-viewport::-webkit-scrollbar{display:none}
 #site .af-ticker-track{display:flex;width:max-content;will-change:transform}
 #site .af-ticker-group{display:flex;align-items:center;gap:10px;padding-inline-end:10px;flex:none}
 #site .af-ticker-card{display:flex;flex:none;align-items:center;gap:12px;border:1px solid #565b59;min-height:39px;padding:6px 15px;color:#fff;background:transparent;text-decoration:none;white-space:nowrap;line-height:1.55;border-radius:0;font-size:14px;font-weight:550}
 #site .af-ticker-card:hover{border-color:#ffd366;color:#fff;text-decoration:underline;text-underline-offset:3px}
 #site .af-ticker-topic{font-size:11px;font-weight:700;color:#ffd366}
-#site .af-ticker-toggle{min-width:44px;min-height:44px;display:grid;place-items:center;flex:none;background:transparent;border:0;color:#ffd366;font:600 16px/1 Arial,sans-serif;cursor:pointer}
+#site .af-ticker-toggle{width:48px;height:48px;min-width:48px;min-height:48px;display:grid;place-items:center;flex:0 0 48px;position:relative;z-index:4;padding:0;margin:0;background:#191c1b;border:0;color:#ffd366;font:600 16px/1 Arial,sans-serif;cursor:pointer}
 #site .af-ticker-toggle[hidden],#site .af-ticker-group[hidden]{display:none!important}
 #site .af-news-ticker :focus-visible{outline:2px solid #ffd366;outline-offset:-2px}
 #site .af-news-ticker[data-motion=on] .af-ticker-viewport{overflow:hidden}
@@ -180,8 +180,8 @@ html[dir=rtl] #site .af-news-ticker[data-motion=on] .af-ticker-track{animation-n
 #site .af-about-details>summary{cursor:pointer;font-weight:650;font-size:15px;color:#343a39;padding:12px 0;list-style-position:inside;text-decoration:underline;text-underline-offset:4px}
 #site .af-about-details .af-gallery{margin-top:8px}
 body[data-page=home] #site .af-bod-about{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:26px;align-items:start}
-@media(max-width:840px){#site .af-news-ticker{padding:5px 8px;gap:8px;min-height:54px}#site .af-ticker-label{font-size:11px;gap:5px}#site .af-ticker-card{font-size:13px;padding:6px 11px;gap:8px;min-height:38px}#site .af-ticker-topic{font-size:10px}#site .af-ticker-toggle{min-width:44px;min-height:44px}body[data-page=home] #site .af-bod-about{grid-template-columns:1fr;gap:8px;padding-block:20px}}
-@media(prefers-reduced-motion:reduce){#site .af-news-ticker .af-ticker-track{animation:none!important}#site .af-news-ticker[data-motion=on] .af-ticker-viewport{overflow-x:auto}}`;
+@media(max-width:840px){#site .af-news-ticker{padding:5px 8px;gap:8px;min-height:54px}#site .af-ticker-label{font-size:11px;gap:5px}#site .af-ticker-card{font-size:13px;padding:6px 11px;gap:8px;min-height:38px}#site .af-ticker-topic{font-size:10px}#site .af-ticker-toggle{width:48px;height:48px;min-width:48px;min-height:48px}body[data-page=home] #site .af-bod-about{grid-template-columns:1fr;gap:8px;padding-block:20px}}
+@media(prefers-reduced-motion:reduce){#site .af-news-ticker .af-ticker-track{animation:none!important}#site .af-news-ticker[data-motion=on] .af-ticker-viewport{overflow-x:auto}}#site .af-ticker-toggle span{pointer-events:none}`;
    return `<section class="af-news-ticker" data-afra-ticker data-archive="${link('news')}" aria-label="${label}"><style>${style}</style><a class="af-ticker-label" href="${link('news')}">${label}</a><div class="af-ticker-viewport" tabindex="0" aria-label="${localized('آخرین خبرها؛ پیمایش افقی','Latest headlines; horizontal scrolling')}"><div class="af-ticker-track"><div class="af-ticker-group" data-ticker-original>${entries}</div></div></div><button class="af-ticker-toggle" type="button" aria-label="${localized('توقف حرکت خبرها','Pause headlines')}" hidden><span aria-hidden="true">Ⅱ</span></button></section>`;
   }
   const title=archive?localized('اخبار افرا و صنعت','Afra & industry news'):localized('اخبار صنعت و معدن','Industry & mining news');

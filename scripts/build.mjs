@@ -72,7 +72,7 @@ for(const folder of ['about','capabilities','contact-us','credits','en','zh','tr
 const home=path.join(dir,'index.html');fs.writeFileSync(home,retireRfq(fs.readFileSync(home,'utf8')).replace('assets/site.mjs?v=afra-studio-20261230b','assets/site.mjs?v=afra-showroom-1231').replace('</head>','<link rel="stylesheet" href="./assets/dock.css?v=1"></head>'));
 for(const homePath of ['index.html','en/index.html']){
  const file=path.join(dir,homePath);
- const html=fs.readFileSync(file,'utf8').replace(/assets\/site\.mjs\?v=[^"']+/,'assets/site.mjs?v=afra-ticker-1231');
+ const html=fs.readFileSync(file,'utf8').replace(/assets\/site\.mjs\?v=[^"']+/,'assets/site.mjs?v=afra-ticker-fix-1231');
  fs.writeFileSync(file,html);
 }
 
