@@ -1,0 +1,52 @@
+/* Editorial edition solely for the Tehran bitumen/asphalt exhibition.
+   Palette inspired by the current official BAIEX/CEMENTEX banner (asphalt, concrete, bronze).
+   Afra's global brand styles and other articles remain untouched. */
+.ag.asphalt-edition {
+  --asphalt-ink: #252729;
+  --asphalt-concrete: #f2ede4;
+  --asphalt-gold: #d5ab70;
+  --asphalt-gold-deep: #765329;
+  background: #faf8f3;
+}
+.ag.asphalt-edition .ag-editorial .ag-hero {
+  padding: clamp(18px, 4vw, 36px);
+  background: linear-gradient(135deg,#252729 0%,#34383a 100%);
+  border-block-start: 4px solid var(--asphalt-gold);
+  border-block-end: 0;
+  color: #fffaf0;
+  margin-block: 18px 22px;
+  border-radius: 4px;
+}
+.ag.asphalt-edition .ag-editorial .ag-hero h1 {
+  color: #fffaf0;
+  max-width: 20ch;
+  font-size: clamp(27px, 4.8vw, 44px);
+  line-height: 1.33;
+  text-wrap: balance;
+  margin-block: 12px 14px;
+}
+html[lang=fa] .ag.asphalt-edition .ag-editorial .ag-hero h1 { max-width: 24ch; line-height: 1.56; }
+.ag.asphalt-edition .ag-hero .ag-badge {
+  background: var(--asphalt-gold);
+  color: #252729;
+  border-radius: 3px;
+  font-weight: 780;
+}
+.ag.asphalt-edition .ag-hero .ag-meta, .ag.asphalt-edition .ag-hero .ag-meta time,
+.ag.asphalt-edition .ag-editorial .ag-hero .ag-intro { color: #f3d9b4; }
+.ag.asphalt-edition .ag-hero .evt-byline { border-color: #787570; color: #fffaf0; }
+.ag.asphalt-edition .ag-hero .evt-byline p, .ag.asphalt-edition .ag-hero .evt-byline p+p,
+.ag.asphalt-edition .ag-hero .evt-byline a { color: #fffaf0; }
+.ag.asphalt-edition .ag-hero .evt-share-trigger { background-color: #fffaf0; color: #252729; }
+.ag.asphalt-edition .ag-hero :is(a,button):focus-visible { outline: 3px solid #f5cb91; outline-offset: 3px; }
+.ag.asphalt-edition .ag-body { max-width: 45rem; color: var(--asphalt-ink); }
+.ag.asphalt-edition .ag-body>p { color: var(--asphalt-ink); }
+.ag.asphalt-edition .evt-photo img { border-radius: 4px; background: var(--asphalt-ink); }
+.ag.asphalt-edition .evt-photo figcaption { color: #504d47; }
+.ag.asphalt-edition .ag-sources { padding: clamp(16px,3vw,24px); background: var(--asphalt-concrete); border-inline-start: 4px solid #a47742; border-block-start: none; }
+.ag.asphalt-edition .ag-sources h2 { color: var(--asphalt-ink); }
+.ag.asphalt-edition .ag-sources a { color: #5b3e20; }
+@media (max-width: 420px) {
+  .ag.asphalt-edition .ag-editorial .ag-hero { padding: 18px 16px 21px; margin-block-start: 8px; }
+  .ag.asphalt-edition .ag-editorial .ag-hero h1 { font-size: clamp(25px, 6.7vw, 30px); max-width: none; }
+}

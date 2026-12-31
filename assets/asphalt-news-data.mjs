@@ -9,7 +9,7 @@ export const asphaltNews={
    'برای افرا تجارت ماد، شناخت نیازهای واقعی صنعت و مقایسه مسیرهای تأمین قطعات، فرصتی برای توسعه همکاری‌های تجاری است. مدیران خرید می‌توانند با اعلام مدل دستگاه، شماره فنی قطعه و تعداد موردنیاز، بررسی گزینه‌های تأمین را آغاز کنند.'
   ],
   author:'دکتر حسن بودلایی',role:'مشاور مدیرعامل و نماینده توسعه کسب‌وکار بین‌الملل افرا تجارت ماد',
-  date:'۱۰ دی ۱۴۰۵',label:'اخبار صنعت',by:'به قلم',source:'منبع رسمی برگزارکننده',news:'آرشیو اخبار',skip:'رفتن به متن',alt:'محل دائمی نمایشگاه‌های بین‌المللی تهران، عکس آرشیوی ۲۰۱۰',caption:'عکس آرشیوی محل نمایشگاه، ۲۰۱۰',eventTime:'۱۲ تا ۱۵ دی ۱۴۰۵، ساعت ۸ تا ۱۶'
+  date:'۱۰ دی ۱۴۰۵',label:'اخبار صنعت',by:'به قلم',source:'منبع رسمی برگزارکننده',news:'آرشیو اخبار',skip:'رفتن به متن',alt:'اجرای آسفالت با فینیشر و غلتک در کبک کانادا، تصویر موضوعی',caption:'تصویر موضوعی: آسفالت‌ریزی و کوبش در کبک، کانادا',eventTime:'۱۲ تا ۱۵ دی ۱۴۰۵، ساعت ۸ تا ۱۶'
  },
  en:{
   title:'Tehran Bitumen and Asphalt Exhibition: sourcing spare parts before machinery downtime',
@@ -20,6 +20,6 @@ export const asphaltNews={
    'For Afra Tejarat Mad, understanding the industry’s actual needs and comparing spare-part sourcing options offers an opportunity to develop commercial cooperation. Purchasing managers can begin exploring sourcing options by providing the machine model, part number and required quantity.'
   ],
   author:'Dr Hasan Boudlaie',role:'CEO Advisor and International Business Development Representative, Afra Tejarat Mad',
-  date:'31 Dec 2026',label:'Industry news',by:'By',source:'Official exhibition organiser',news:'News archive',skip:'Skip to the article',alt:'Tehran International Permanent Fairground, archival photograph from 2010',caption:'Archive venue photograph, 2010',eventTime:'2–5 January 2027, 08:00–16:00'
+  date:'31 Dec 2026',label:'Industry news',by:'By',source:'Official exhibition organiser',news:'News archive',skip:'Skip to the article',alt:'Asphalt paving and roller compaction in Quebec City, Canada; illustrative photograph',caption:'Illustrative photograph: road paving and compaction in Quebec City, Canada',eventTime:'2–5 January 2027, 08:00–16:00'
  }
 };
