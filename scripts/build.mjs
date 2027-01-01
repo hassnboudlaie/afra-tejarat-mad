@@ -105,7 +105,7 @@ function attachSeasonalBrand(file){
  if(!/<header\b[^>]*>[\s\S]*?afra-logo-industrial\.svg/.test(before) || before.includes('assets/seasonal-brand-2027.js'))return;
  const depth=path.relative(dir,file).split(path.sep).length-1;
  const prefix=depth?'../'.repeat(depth):'./';
- fs.writeFileSync(file,before.replace('</body>',`<script defer src="${prefix}assets/seasonal-brand-2027.js?v=2027-r2"></script></body>`));
+ fs.writeFileSync(file,before.replace('</body>',`<script defer src="${prefix}assets/seasonal-brand-2027.js?v=2027-r3"></script></body>`));
 }
 function attachSeasonalFolder(folder){
  for(const entry of fs.readdirSync(folder,{withFileTypes:true})){

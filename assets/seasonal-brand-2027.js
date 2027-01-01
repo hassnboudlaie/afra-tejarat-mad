@@ -13,13 +13,14 @@
   let active = true;
   const style = document.createElement('style');
   style.textContent = `
-html.af-seasonal-2027 body #site .site-header .header-inner>.brand{flex:0 1 clamp(215px,20vw,270px);max-inline-size:270px;min-inline-size:0}
-html.af-seasonal-2027 body #site .site-header .header-inner>.brand img{width:100%;height:auto;max-inline-size:100%;display:block}
+html.af-seasonal-2027 body #site .site-header .header-inner>.brand{flex:0 1 295px!important;max-inline-size:72%!important;min-inline-size:0}
+html.af-seasonal-2027 body #site .site-header .header-inner>.brand img{width:295px!important;height:auto!important;max-inline-size:100%!important;max-height:none!important;display:block}
 @media(max-width:1120px){
- html.af-seasonal-2027 body #site .site-header .header-inner>.brand{flex:0 1 255px;max-inline-size:min(78%,calc(100% - 60px))}
+ html.af-seasonal-2027 body #site .site-header .header-inner>.brand{flex:0 1 265px!important;max-inline-size:min(72%,calc(100% - 60px))!important}
+ html.af-seasonal-2027 body #site .site-header .header-inner>.brand img{width:265px!important}
 }
 html.af-seasonal-2027 body header.intl-header a:has(>img[src*="afra-logo-seasonal-2027"]),html.af-seasonal-2027 body header.ag-head a:has(>img[src*="afra-logo-seasonal-2027"]),html.af-seasonal-2027 body header.ian-header a:has(>img[src*="afra-logo-seasonal-2027"]){max-inline-size:70%;min-inline-size:0}
-html.af-seasonal-2027 body header.intl-header img[src*="afra-logo-seasonal-2027"],html.af-seasonal-2027 body header.ag-head img[src*="afra-logo-seasonal-2027"],html.af-seasonal-2027 body header.ian-header img[src*="afra-logo-seasonal-2027"]{width:clamp(200px,55vw,250px);max-inline-size:100%;height:auto}
+html.af-seasonal-2027 body header.intl-header img[src*="afra-logo-seasonal-2027"],html.af-seasonal-2027 body header.ag-head img[src*="afra-logo-seasonal-2027"],html.af-seasonal-2027 body header.ian-header img[src*="afra-logo-seasonal-2027"]{width:clamp(207px,65vw,295px);max-inline-size:100%;height:auto}
 `;
   document.head.append(style);
   document.documentElement.classList.add('af-seasonal-2027');
@@ -56,7 +57,7 @@ html.af-seasonal-2027 body header.intl-header img[src*="afra-logo-seasonal-2027"
       const src = img.getAttribute('src') || '';
       if (!regular.test(src) || failed.has(img)) continue;
       original.set(img, src);
-      const replacement = src.replace(regular, 'afra-logo-seasonal-2027.svg?v=2027-r2');
+      const replacement = src.replace(regular, 'afra-logo-seasonal-2027.svg?v=2027-r3');
       // Keep the original in place if the optional art cannot be fetched.
       img.addEventListener('error', () => {
         failed.add(img);

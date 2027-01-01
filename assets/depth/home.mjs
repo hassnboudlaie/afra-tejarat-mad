@@ -18,6 +18,13 @@ function equipment(parent,regional=false){
   zh:['矿用卡车','挖掘机','钻机','完整视图','卡特彼勒配件']
  }[lang];
  const models=['777','320','MD6250'];
+ const recovery={
+  fa:['در حال دریافت نمای ۳۶۰ درجه','نمای ۳۶۰ درجه در دسترس نیست','تلاش دوباره','نمای رسمی سازنده'],
+  en:['Loading 360° view','360° view unavailable','Retry','Manufacturer’s viewer'],
+  ar:['جارٍ تحميل العرض ٣٦٠°','العرض ٣٦٠° غير متاح','إعادة المحاولة','عرض الشركة المصنعة'],
+  tr:['360° görünüm yükleniyor','360° görünüm kullanılamıyor','Yeniden dene','Üreticinin görünümü'],
+  zh:['正在加载360°视图','360°视图暂不可用','重试','制造商视图']
+ }[lang];
  // The spin sets remain hosted by Caterpillar. Each has 36 distinct camera angles.
  const rows=[['777_05B_Off-Highway_Truck_High_',36,2],['320_NA_exterior_',35,3],['MD6250_Mining_Drill_Config1_High_',36,2]];
  const captions={
@@ -44,6 +51,11 @@ function equipment(parent,regional=false){
  const studio=$('.spin-studio',panel),toggle=$('.spin-expand',panel),range=$('.spin-ruler input',panel);
  const [prev,next]=$$('.spin-ruler button',panel);
  const orbit=$('.turn-orbit i',panel);
+ const recoveryBar=document.createElement('div');recoveryBar.className='spin-recovery';
+ const status=document.createElement('span');status.setAttribute('role','status');
+ const retry=document.createElement('button');retry.type='button';retry.textContent=recovery[2];retry.hidden=true;
+ const official=document.createElement('a');official.textContent=recovery[3];official.target='_blank';official.rel='noopener noreferrer';official.hidden=true;
+ recoveryBar.append(status);recoveryBar.append(retry);recoveryBar.append(official);studio.append(recoveryBar);
  const magnify=document.createElement('button');
  magnify.className='spin-zoom';magnify.type='button';
  const zoomLabel={fa:'بزرگ‌نمایی',en:'Zoom in',ar:'تكبير',zh:'放大',tr:'Yakınlaştır'}[lang];
@@ -78,6 +90,7 @@ function equipment(parent,regional=false){
   clearTimeout(firstTimer);
   pane.replaceChildren(img);pane.removeAttribute('aria-busy');
   studio.classList.remove('unavailable');studio.classList.add('loaded');
+  recoveryBar.hidden=true;retry.hidden=true;official.hidden=true;status.textContent='';
   shown=n;sharp=fine;
   if(firstPaint){
    firstPaint=false;
@@ -150,8 +163,8 @@ function equipment(parent,regional=false){
  }
  range.onpointerdown=takeOver;pane.onfocus=takeOver;
  function step(d){takeOver();select(index+d)}
- function show(i){
-  if(active===i)return;
+ function show(i,force=false){
+  if(active===i&&!force)return;
   clearTimeout(autoTimer);clearTimeout(firstTimer);clearTimeout(settleTimer);
   if(active!==-1)takeOver();
   sequence++;active=i;shown=-1;firstPaint=true;sharp=false;
@@ -159,23 +172,31 @@ function equipment(parent,regional=false){
   studio.classList.remove('loaded','unavailable');
   const name='Cat '+models[i]+' · '+labels[i]+' 360°';
   pane.setAttribute('aria-label',name);range.setAttribute('aria-label',name);
-  pane.setAttribute('aria-busy','true');pane.replaceChildren();
+  pane.setAttribute('aria-busy','true');
+  const photo=new Image();photo.alt=labels[i];photo.className='spin-local';
+  photo.src=media+'photos/'+['afra-cat-800','hero-excavator','drilling-rig-800'][i]+'.webp';
+  pane.replaceChildren(photo);recoveryBar.hidden=false;retry.hidden=true;official.hidden=true;
+  status.textContent=recovery[0];official.href=sources[i];
   Array.from(nav.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
   source.href=sources[i];source.textContent='CAT '+models[i];
   source.setAttribute('aria-label',labels[3]+' Cat '+models[i]+' 360°');
   firstTimer=setTimeout(()=>{
    if(shown!==-1)return;
-   const photo=new Image();photo.alt=labels[i];photo.className='spin-local';
-   photo.src=media+'photos/'+['afra-cat-800','hero-excavator','drilling-rig-800'][i]+'.webp';
-   pane.replaceChildren(photo);pane.removeAttribute('aria-busy');
-   studio.classList.add('unavailable');
-  },2300);
+   // A neighboring angle can still rescue the view when the starting frame fails.
+   for(let offset=1;offset<=7;offset++){
+    const candidate=[cycle(index+offset),cycle(index-offset)].find(n=>pictures.has(n));
+    if(candidate!==undefined){select(candidate);return}
+   }
+   pane.removeAttribute('aria-busy');studio.classList.add('unavailable');
+   status.textContent=recovery[1];retry.hidden=false;official.hidden=false;
+  },6500);
   select(i===0?22:4);
  }
  models.forEach((name,i)=>{
   const button=document.createElement('button');button.type='button';
   button.textContent=labels[i];button.onclick=()=>show(i);nav.append(button);
  });
+ retry.onclick=()=>{takeOver();show(active,true)};
  prev.onclick=()=>step(-1);next.onclick=()=>step(1);
  range.oninput=()=>{takeOver();select(Number(range.value))};
  pane.onkeydown=e=>{

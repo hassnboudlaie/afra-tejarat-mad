@@ -98,3 +98,17 @@ html[dir=ltr] #site .af-welcome-links a.af-browse svg{transform:none}
  #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy{padding:9px}
 }
 @media(prefers-reduced-motion:reduce){.af-showroom *,.af-sector-grid *{transition:none!important}}
+
+/* Never hide the real photograph during the network-dependent 360° load. */
+.af-spin .spin-studio:not(.loaded) .spin-ruler,
+.af-spin .spin-studio:not(.loaded) :is(.spin-expand,.spin-zoom){visibility:hidden}
+.af-spin .spin-studio:not(.loaded) .spin-window{cursor:auto}
+.af-spin .spin-recovery{grid-row:3;z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:0 4px;color:var(--af-muted,#4B555D);font-size:12px;line-height:1.35}
+.af-spin .spin-recovery[hidden],.af-spin .spin-recovery [hidden]{display:none!important}
+.af-spin .spin-recovery :is(button,a){color:#343D43;font:650 12px/1.4 var(--af-depth-font);min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.af-spin .spin-recovery button{padding:0 6px}
+.af-spin .spin-studio.unavailable{grid-template-rows:0 var(--spin-h) auto}
+html[dir=rtl] .af-spin .spin-recovery{direction:rtl}
+@media(max-width:480px){.af-spin .spin-recovery{gap:3px 8px}.af-spin .spin-recovery span{flex-basis:100%;text-align:center}}
+.af-spin .spin-window img.spin-local{max-width:none!important;width:100%!important;height:100%!important;inset:0;object-fit:cover;object-position:center}
+.af-spin .spin-studio:not(.loaded) .spin-source a:first-child{background:#fff;color:#202625;border-radius:0 0 12px 0;padding:0 12px;min-height:38px;text-decoration:none}

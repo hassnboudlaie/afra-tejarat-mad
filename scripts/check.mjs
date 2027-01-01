@@ -155,9 +155,9 @@ ok(!depthClient.includes("!$('.af-lookup-rfq')"),'360 viewer must not depend on 
 for(const lang of ['fa','en','ar','tr','zh']){
  function element(){return {children:[],attrs:{},style:{setProperty(){}},classList:{add(){},remove(){}},append(e){this.children.push(e)},prepend(e){this.children.unshift(e)},after(e){this.children.push(e)},setAttribute(k,v){this.attrs[k]=v},removeAttribute(k){delete this.attrs[k]},getAttribute(k){return this.attrs[k]??null},replaceChildren(...e){this.children=e}}}
  const nav=element(),pane=element(),a=element(),parts=element(),parent=element(),prev=element(),next=element(),range=element(),requests=[];
- const context={lang,parent,document:{createElement:()=>element()},navigator:{},window:{},matchMedia:()=>({matches:true}),
+ const context={lang,parent,media:'https://afra.test/assets/',document:{createElement:()=>element()},navigator:{},window:{},matchMedia:()=>({matches:true}),
   setTimeout:()=>0,clearTimeout(){},devicePixelRatio:1,
-  Image:class{set src(url){requests.push(url);this.url=url;this.onload()}},
+  Image:class{set src(url){requests.push(url);this.url=url;this.onload?.()}},
   $:(selector)=>selector==='.spin-window'?pane:selector==='.spin-nav'?nav:selector==='.spin-ruler input'?range:element(),
   $$:selector=>selector==='.spin-source a'?[a,parts]:[prev,next]};
  try{
