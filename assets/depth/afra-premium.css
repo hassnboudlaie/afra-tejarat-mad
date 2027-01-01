@@ -1,0 +1,358 @@
+/* Hallmark · brand: Afra industrial · steel and signal · purposeful product showcase · existing licensed media and wiring retained */
+:root{
+ --atm-carbon:#10171b;--atm-chrome:#1b252b;--atm-steel:#29363e;--atm-steel-2:#364650;--atm-metal:#536773;
+ --atm-ink:#17242b;--atm-muted:#435863;--atm-paper:#edf1f2;--atm-white:#fff;--atm-silver:#e1e7e9;
+ --atm-edge:#a5b4bc;--atm-edge-dark:#687c87;--atm-signal:#f5c621;--atm-signal-ink:#211a03;--atm-pale:#ffe78b;
+ --atm-light-ink:#e7eef0;--atm-glass:rgba(39,54,63,.91);--atm-clear:rgba(255,255,255,.18);
+ --atm-shadow:rgba(9,17,21,.23);--atm-radius:16px;--atm-gap:24px;--atm-gutter:clamp(16px,3.2vw,44px);
+ --atm-measure: min(1280px,calc(100% - 2*var(--atm-gutter)));
+ --atm-grid:repeat(12,minmax(0,1fr));--atm-font:var(--af-depth-font,Arial,sans-serif);
+}
+html.afra-premium,html.afra-premium body{overflow-x:clip}
+html.afra-premium body{background:var(--atm-paper)}
+html.afra-premium :is(h1,h2,h3){min-width:0;overflow-wrap:break-word}
+html.afra-premium body>.afra-languages{
+ background:var(--atm-carbon)!important;color:var(--atm-light-ink)!important;border:0!important;gap:0!important;
+ padding-inline:max(16px,calc((100% - 1280px)/2))!important;min-height:44px;align-items:center;justify-content:flex-start!important;
+}
+html.afra-premium body>.afra-languages>a{color:var(--atm-light-ink)!important;background:transparent!important;border:0;min-height:44px;min-width:44px;padding-inline:12px;position:relative;z-index:1;box-shadow:none!important}
+html.afra-premium body>.afra-languages>a[aria-current=true]{color:var(--atm-pale)!important;font-weight:800}
+html.afra-premium body>.afra-languages .af-direct{color:var(--atm-light-ink);margin-inline-start:auto}
+html.afra-premium body>.afra-languages .af-direct a{color:var(--atm-light-ink)!important;font-size:13px}
+html.afra-premium #site .site-header,html.afra-premium .intl-header{
+ background:var(--atm-chrome)!important;color:var(--atm-white)!important;border:0!important;box-shadow:none!important;position:relative;top:auto;
+}
+html.afra-premium #site .header-inner,html.afra-premium .intl-header .intl-wrap{width:var(--atm-measure);max-width:1280px;min-height:86px;gap:20px;padding-block:10px;display:flex;align-items:center;justify-content:space-between}
+html.afra-premium #site .header-inner>.brand,html.afra-premium .intl-header .intl-wrap>a{
+ flex:0 0 222px!important;max-width:222px!important;display:flex;align-items:center;justify-content:center;
+ background:var(--atm-white)!important;border-radius:8px;padding:4px 9px;min-height:64px;
+}
+html.afra-premium #site .header-inner>.brand img,html.afra-premium .intl-header .intl-wrap>a img{display:block;width:100%!important;max-width:208px;height:auto!important;max-height:78px;object-fit:contain}
+html.afra-premium #site #main-nav a,html.afra-premium .intl-header nav a{
+ color:var(--atm-white)!important;font-weight:650;text-decoration:none;line-height:1.55;white-space:normal;
+}
+html.afra-premium #site #main-nav a:hover,html.afra-premium .intl-header nav a:hover{color:var(--atm-pale)!important;text-decoration:underline;text-underline-offset:5px}
+html.afra-premium #site .menu-toggle{background:var(--atm-steel);color:var(--atm-pale);border:1px solid var(--atm-edge-dark);border-radius:12px;min-width:48px;min-height:48px}
+html.afra-premium #site .header-actions .language-switch{display:none!important}
+html.afra-premium #site .af-news-ticker{min-height:44px!important;padding:4px var(--atm-gutter)!important;background:var(--atm-steel)!important;border:0!important;color:var(--atm-white)}
+html.afra-premium #site .af-ticker-label{background:transparent!important;color:var(--atm-pale)!important;min-height:44px!important}
+html.afra-premium #site .af-ticker-card{border:0!important;border-inline-end:1px solid var(--atm-edge-dark)!important;border-radius:0!important;padding:4px 15px!important;min-height:36px!important;color:var(--atm-light-ink)!important;font-size:13px!important}
+html.afra-premium #site .af-ticker-topic{color:var(--atm-pale)!important}
+html.afra-premium #site .af-ticker-toggle{background:var(--atm-chrome)!important;color:var(--atm-pale)!important;border-radius:9px!important;min-height:44px!important;height:44px!important}
+html.afra-premium #site .af-showroom{
+ background:var(--atm-carbon)!important;color:var(--atm-white);border:0;
+ padding:32px var(--atm-gutter) 36px;
+}
+html.afra-premium #site .af-showroom-inner{
+ width:min(1280px,100%);margin:0 auto;display:grid;grid-template-columns:var(--atm-grid);gap:0;border:1px solid var(--atm-edge-dark);border-radius:var(--atm-radius);overflow:hidden;align-items:stretch;padding:0;background:var(--atm-steel)
+}
+html.afra-premium #site .af-welcome{
+ grid-column:span 5;grid-row:1;padding:clamp(28px,4vw,56px);
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;background:var(--atm-steel);color:var(--atm-white)
+}
+html.afra-premium #site .af-welcome #af-title{
+ font:850 clamp(31px,3.5vw,54px)/1.36 var(--atm-font)!important;color:var(--atm-white)!important;letter-spacing:0;margin:0;text-wrap:balance;
+}
+html.afra-premium[lang=en] #site .af-welcome #af-title{font-size:clamp(31px,3.25vw,51px)!important;line-height:1.14!important;letter-spacing:-.035em}
+html.afra-premium #site .af-welcome #af-title span{color:var(--atm-pale)!important}
+html.afra-premium #site .af-welcome p{color:var(--atm-light-ink)!important;font-size:clamp(16px,1.35vw,19px);line-height:1.8;margin:22px 0 0;max-width:30em}
+html.afra-premium #site .af-welcome-links{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;align-items:stretch}
+html.afra-premium #site .af-welcome-links a{color:var(--atm-light-ink)!important;min-height:48px;padding:8px 15px;border:1px solid var(--atm-edge-dark);border-radius:9px;font-weight:750;font-size:14px;text-align:center}
+html.afra-premium #site .af-welcome-links a.af-browse{background:var(--atm-signal)!important;color:var(--atm-signal-ink)!important;border-color:var(--atm-signal);box-shadow:none;transform:none}
+html.afra-premium #site .af-welcome-links a.af-browse svg{display:none}
+html.afra-premium #site .af-display{grid-column:span 7;grid-row:1;background:var(--atm-paper);position:relative;min-width:0;align-self:stretch;padding:0 0 12px}
+html.afra-premium #site .af-display::before{display:none}
+html.afra-premium #site .af-display .af-poster img{border-radius:0;height:clamp(320px,35vw,470px)}
+html.afra-premium #site .af-display .af-spin{--spin-h:clamp(305px,33vw,445px);padding:0;max-width:none}
+html.afra-premium .af-spin .spin-body{max-width:none;width:100%;gap:10px}
+html.afra-premium .af-spin .spin-studio{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0 var(--spin-h) auto;padding:0;gap:0;background:var(--atm-paper);border-radius:0}
+html.afra-premium .af-spin .spin-window{border-radius:0!important;mix-blend-mode:multiply}
+html.afra-premium .af-spin .spin-window img.spin-local{border-radius:0!important;object-position:center;mix-blend-mode:normal}
+html.afra-premium .af-spin .spin-source{inset:12px auto auto 12px;z-index:4}
+html.afra-premium .af-spin .spin-source a:first-child{background:var(--atm-carbon)!important;color:var(--atm-white)!important;border-radius:6px!important;min-height:36px!important;padding:4px 10px!important;letter-spacing:0!important}
+html.afra-premium .af-spin .spin-studio :is(.spin-expand,.spin-zoom){top:12px;right:12px;border:1px solid var(--atm-edge);color:var(--atm-ink);background:var(--atm-white);border-radius:10px}
+html.afra-premium .af-spin .spin-studio .spin-zoom{right:64px}
+html.afra-premium .af-spin .spin-recovery{padding:8px 12px;min-height:36px;color:var(--atm-muted);font-weight:650}
+html.afra-premium .af-spin .spin-nav{margin:0 auto;padding:4px;max-width:calc(100% - 24px);width:fit-content;gap:3px;display:flex;align-items:center;justify-content:center;border:1px solid var(--atm-edge-dark);border-radius:26px;background:var(--atm-glass);isolation:isolate;box-shadow:0 5px 12px var(--atm-shadow)}
+html.afra-premium .af-spin .spin-nav button,html.afra-premium .af-spin .spin-nav button[aria-pressed=true]{color:var(--atm-white)!important;background:transparent!important;box-shadow:none!important;border:0!important;min-height:44px;border-radius:22px;padding:6px clamp(12px,1.9vw,25px);font-weight:650;font-size:14px;position:relative;z-index:1}
+html.afra-premium .af-spin .spin-nav button[aria-pressed=true]{color:var(--atm-pale)!important;font-weight:800}
+html.afra-premium .af-spin .spin-ruler{padding:5px 0;align-self:center}
+html.afra-premium .af-spin .spin-ruler:before{color:var(--atm-muted)}
+html.afra-premium .af-spin-modal[open] .spin-studio{background:var(--atm-paper);border-radius:var(--atm-radius);padding:12px}
+html.afra-premium #site .af-lookup-brands{width:var(--atm-measure);padding-block:20px}
+html.afra-premium #site .af-lookup-brands ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border:0;background:transparent}
+html.afra-premium #site .af-lookup-brands li{background:transparent!important;min-width:0}
+html.afra-premium #site .af-lookup-brands a{min-height:50px;padding:10px 6px;border:1px solid var(--atm-edge);border-radius:9px;background:var(--atm-white)}
+html.afra-premium #site .af-lookup-brands img{max-width:100%;height:auto}
+html.afra-premium #site #home-categories{background:var(--atm-paper);padding:32px 0 42px}
+html.afra-premium #site #home-categories>.container{width:var(--atm-measure)}
+html.afra-premium #site .af-section-head{align-items:baseline;gap:14px;margin-bottom:20px}
+html.afra-premium #site .af-section-head h2{font-size:clamp(26px,2.6vw,38px);color:var(--atm-ink);line-height:1.35;margin:0}
+html.afra-premium #site .af-section-head a{color:var(--atm-muted)!important;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+html.afra-premium #site #home-categories .af-sector-grid{display:grid;grid-template-columns:var(--atm-grid);gap:16px}
+html.afra-premium #site #home-categories .af-sector-grid>*{grid-column:span 3;min-width:0}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector{border:1px solid var(--atm-edge);border-radius:10px;background:var(--atm-white);box-shadow:none;overflow:hidden}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector>img{aspect-ratio:1.5;object-fit:cover;transition:none}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector:hover>img{transform:none}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy{background:var(--atm-white);padding:15px 14px;border-top:3px solid var(--atm-signal)}
+html.afra-premium #site #home-categories .af-sector-copy h3{color:var(--atm-ink)!important;font-size:clamp(16px,1.35vw,20px)!important}
+html.afra-premium #site #home-categories .af-sector-copy p{color:var(--atm-muted)!important;font-size:14px!important}
+html.afra-premium #site .af-bod-about{width:var(--atm-measure);padding-block:36px;gap:24px}
+html.afra-premium #site .af-bod-about h2{color:var(--atm-ink)}
+html.afra-premium #site .af-bod-contact{background:var(--atm-steel)!important;padding-block:32px;color:var(--atm-white)}
+html.afra-premium #site .af-bod-contact :is(h2,p){color:var(--atm-white)!important}
+html.afra-premium #site .af-bod-contact .button{color:var(--atm-white)!important;border:1px solid var(--atm-edge)!important;border-radius:8px;padding-inline:18px}
+html.afra-premium #site .af-bod-contact .button:first-child{background:var(--atm-signal)!important;color:var(--atm-signal-ink)!important;border-color:var(--atm-signal)!important}
+html.afra-premium #site .site-footer,html.afra-premium .intl-footer{background:var(--atm-carbon)!important;color:var(--atm-light-ink)!important;border-top:1px solid var(--atm-edge-dark)!important}
+html.afra-premium #site .site-footer :is(h2,a,p,span),html.afra-premium .intl-footer :is(h2,a,p,span){color:var(--atm-light-ink)!important}
+html.afra-premium #site .footer-logo img{max-width:220px;width:100%;height:auto;background:transparent!important}
+html.afra-premium .intl-header nav{display:flex;gap:8px;align-items:center}
+html.afra-premium .intl-header nav a{padding:8px 14px;min-height:44px}
+html.afra-premium .afra-intl .intl-hero{background:var(--atm-steel)!important;color:var(--atm-white);border:1px solid var(--atm-edge-dark);border-radius:var(--atm-radius);width:var(--atm-measure);margin:28px auto;padding:clamp(20px,3vw,40px);gap:clamp(24px,3vw,40px)}
+html.afra-premium .afra-intl .intl-hero-copy h1{color:var(--atm-white);font-size:clamp(30px,3vw,46px);line-height:1.3;margin:0 0 18px}
+html.afra-premium .afra-intl .intl-hero-copy p{color:var(--atm-light-ink);font-size:clamp(15px,1.3vw,18px);line-height:1.75;margin:0 0 22px}
+html.afra-premium .afra-intl .intl-hero-copy .intl-button{font-size:14px;min-height:48px;border-radius:8px;padding:10px 15px;background:var(--atm-signal);color:var(--atm-signal-ink);display:inline-flex;align-items:center;justify-content:center;white-space:normal}
+html.afra-premium .afra-intl .intl-hero-copy .intl-outline{background:transparent;color:var(--atm-white);border:1px solid var(--atm-edge)}
+html.afra-premium .afra-intl .af-show{gap:8px}
+html.afra-premium .afra-intl .af-stage{border-radius:10px;aspect-ratio:1.55}
+html.afra-premium .afra-intl .af-stage .af-view span{background:var(--atm-carbon);font-size:14px}
+html.afra-premium .afra-intl .af-stage .af-view b{display:none}
+html.afra-premium .afra-intl .af-choices{padding:4px;border:1px solid var(--atm-edge-dark);border-radius:12px;background:var(--atm-glass)}
+html.afra-premium .afra-intl .af-choices a{border:0;border-radius:8px;min-height:44px}
+html.afra-premium .afra-intl .af-spin.regional-spin{width:var(--atm-measure);margin:0 auto 28px;padding:0 0 16px;background:var(--atm-paper);border:1px solid var(--atm-edge);border-radius:var(--atm-radius);overflow:hidden}
+html.afra-premium .afra-intl .af-spin.regional-spin .spin-body{max-width:820px}
+html.afra-premium .afra-intl .intl-section .intl-wrap{width:var(--atm-measure)}
+html.afra-premium .afra-intl :is(.intl-grid,.intl-steps,.intl-markets){grid-template-columns:var(--atm-grid);gap:16px}
+html.afra-premium .afra-intl :is(.intl-grid,.intl-markets) article{grid-column:span 3;min-width:0;border-radius:10px;background:var(--atm-white);border:1px solid var(--atm-edge)}
+html.afra-premium .afra-intl .intl-steps article{grid-column:span 4;border-radius:10px;border:1px solid var(--atm-edge)}
+/* Shared optical material is applied to real menu choices only. */
+html.afra-premium .af-optic-rail{position:relative;isolation:isolate}
+html.afra-premium .af-optic-lens{position:absolute;left:0;top:0;z-index:0;width:1px;height:1px;border-radius:22px;pointer-events:none;background:linear-gradient(153deg,var(--atm-clear),rgba(95,117,130,.32));border:1px solid var(--atm-edge);box-shadow:inset 0 2px 3px var(--atm-clear),inset 0 -2px 4px var(--atm-shadow);backdrop-filter:blur(9px) saturate(1.22);transform-origin:left top}
+html.afra-premium [data-optic-active]>.af-optic-lens{backdrop-filter:url(#af-optical-refraction) blur(6px) saturate(1.35)}
+html.afra-premium .af-optic-rail>a,html.afra-premium .af-optic-rail>button{position:relative;z-index:1}
+html.afra-premium .af-optic-rail .af-optic-lens[hidden]{display:none!important}
+html.afra-premium :is(.afra-languages,.main-nav,.intl-header nav,.afra-dock,.spin-nav,.af-choices) :focus-visible{outline:2px solid var(--atm-pale)!important;outline-offset:-3px!important}
+html.afra-premium #site .af-welcome-links a:focus-visible,html.afra-premium .intl-hero-copy a:focus-visible{outline:3px solid var(--atm-pale)!important;outline-offset:3px}
+html.afra-premium #site .afra-dock,html.afra-premium .afra-intl .afra-dock{
+ background:var(--atm-glass)!important;border:1px solid var(--atm-edge-dark)!important;border-radius:28px!important;box-shadow:0 8px 20px var(--atm-shadow)!important;
+ width:calc(100% - 20px)!important;max-width:520px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;inset-inline:10px!important;margin-inline:auto!important;padding:4px!important;backdrop-filter:blur(15px) saturate(1.25)!important;isolation:isolate
+}
+html.afra-premium :is(#site,.afra-intl) .afra-dock .afra-dock-link{background:transparent!important;border-radius:23px!important;color:var(--atm-white)!important;min-height:54px!important;font-size:11px!important;box-shadow:none!important;position:relative;z-index:1}
+html.afra-premium :is(#site,.afra-intl) .afra-dock .afra-dock-link[aria-current]{color:var(--atm-pale)!important;font-weight:800}
+html.afra-premium.afra-menu-open #site #main-nav.is-open{
+ background:var(--atm-glass)!important;color:var(--atm-white);border-color:var(--atm-edge-dark)!important;backdrop-filter:blur(18px) saturate(1.25);border-radius:0 0 14px 14px;
+}
+html.afra-premium.afra-menu-open #site #main-nav.is-open a{color:var(--atm-white)!important}
+@media(max-width:1120px){html.afra-premium #site .header-inner{gap:12px}html.afra-premium #site .header-inner>.brand{flex-basis:206px!important;max-width:206px!important}}
+@media(max-width:980px){
+ html.afra-premium #site #home-categories .af-sector-grid>*{grid-column:span 6}
+ html.afra-premium .afra-intl :is(.intl-grid,.intl-markets) article{grid-column:span 6}
+ html.afra-premium #site .af-welcome{padding:28px 24px}
+}
+@media(max-width:760px){
+ :root{--atm-gap:16px;--atm-radius:12px}
+ html.afra-premium body>.afra-languages{justify-content:center!important;padding-inline:0!important}
+ html.afra-premium body>.afra-languages .af-direct{display:none!important}
+ html.afra-premium #site .header-inner,html.afra-premium .intl-header .intl-wrap{min-height:72px;padding-block:6px;gap:10px;flex-wrap:wrap}
+ html.afra-premium #site .header-inner>.brand,html.afra-premium .intl-header .intl-wrap>a{flex-basis:195px!important;max-width:195px!important;min-height:60px;padding:4px 8px}
+ html.afra-premium #site .header-inner>.brand img,html.afra-premium .intl-header .intl-wrap>a img{max-height:61px}
+ html.afra-premium #site .af-news-ticker{padding:0 8px!important;min-height:44px!important}
+ html.afra-premium #site .af-ticker-card{font-size:12px!important;padding-inline:8px!important}
+ html.afra-premium #site .af-showroom{padding:12px 12px 18px}
+ html.afra-premium #site .af-showroom-inner{grid-template-columns:minmax(0,1fr);width:100%;display:grid}
+ html.afra-premium #site .af-display{grid-column:1;grid-row:1;padding-bottom:10px}
+ html.afra-premium #site .af-display .af-spin{--spin-h:clamp(194px,62vw,360px)}
+ html.afra-premium #site .af-welcome{grid-column:1;grid-row:2;padding:22px 18px 23px;text-align:start;align-items:flex-start}
+ html.afra-premium #site .af-welcome #af-title{font-size:clamp(27px,7.8vw,35px)!important;line-height:1.35!important}
+ html.afra-premium[lang=en] #site .af-welcome #af-title{font-size:clamp(26px,7.5vw,33px)!important;line-height:1.14!important}
+ html.afra-premium #site .af-welcome p{font-size:14px;margin:10px 0 0;text-align:start;line-height:1.7}
+ html.afra-premium #site .af-welcome-links{margin-top:15px;gap:8px}
+ html.afra-premium #site .af-welcome-links a{min-height:46px;padding:6px 10px;font-size:13px}
+ html.afra-premium .af-spin .spin-nav button,html.afra-premium .af-spin .spin-nav button[aria-pressed=true]{font-size:13px;padding-inline:12px}
+ html.afra-premium .af-spin .spin-source{inset:8px auto auto 8px}
+ html.afra-premium .af-spin .spin-source a:first-child{min-height:31px!important;font-size:10px}
+ html.afra-premium #site .af-lookup-brands{padding-block:16px}
+ html.afra-premium #site .af-lookup-brands ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ html.afra-premium #site .af-lookup-brands a{min-height:46px;padding:5px}
+ html.afra-premium #site #home-categories{padding-block:24px 30px}
+ html.afra-premium #site #home-categories .af-sector-grid{gap:12px}
+ html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy{padding:10px}
+ html.afra-premium #site #home-categories .af-sector-copy h3{font-size:15px!important}
+ html.afra-premium #site #home-categories .af-sector-copy p{font-size:12px!important}
+ html.afra-premium .intl-header .intl-wrap{justify-content:center}
+ html.afra-premium .intl-header nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-top:1px solid var(--atm-edge-dark)}
+ html.afra-premium .intl-header nav a{text-align:center;justify-content:center;min-height:42px;padding:3px 5px;font-size:13px}
+ html.afra-premium .afra-intl .intl-hero{margin:14px auto;grid-template-columns:minmax(0,1fr);padding:0;gap:0;overflow:hidden}
+ html.afra-premium .afra-intl .af-show{grid-row:1;grid-column:1;padding:12px;background:var(--atm-paper)}
+ html.afra-premium .afra-intl .intl-hero-copy{grid-row:2;grid-column:1;padding:20px 18px 24px;width:100%}
+ html.afra-premium .afra-intl .intl-hero-copy h1{font-size:clamp(27px,7vw,34px);margin:0 0 12px}
+ html.afra-premium .afra-intl .intl-hero-copy p{font-size:14px;line-height:1.75;margin:0 0 16px}
+ html.afra-premium .afra-intl .intl-hero-copy .intl-button{width:auto;min-height:44px;margin:4px 0}
+ html.afra-premium .afra-intl .af-spin.regional-spin{--spin-h:clamp(200px,60vw,340px)}
+ html.afra-premium .afra-intl .intl-section{padding-block:28px}
+ html.afra-premium .afra-intl :is(.intl-grid,.intl-steps,.intl-markets) article{grid-column:span 6}
+ html.afra-premium .afra-intl .intl-grid article img{height:110px}
+ html.afra-premium body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){
+ html.afra-premium #site .af-welcome-links a{font-size:12px}
+ html.afra-premium .af-spin .spin-nav button,html.afra-premium .af-spin .spin-nav button[aria-pressed=true]{padding-inline:8px;font-size:12px}
+ html.afra-premium #site .header-inner>.brand,html.afra-premium .intl-header .intl-wrap>a{flex-basis:180px!important;max-width:180px!important}
+}
+@media(prefers-reduced-motion:reduce){html.afra-premium .af-optic-lens{backdrop-filter:blur(9px) saturate(1.22)!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){html.afra-premium .af-optic-lens{background:Canvas;border:2px solid Highlight;backdrop-filter:none!important}}
+html.afra-premium :is(#site,.afra-intl) .afra-dock.af-optic-rail{position:fixed!important}
+@supports(d:path("M3 6 L21 6 M3 12 L21 12 M3 18 L21 18")){
+ html.afra-premium #site .menu-toggle path{d:path("M3 6 L21 6 M3 12 L21 12 M3 18 L21 18")}
+ html.afra-premium #site .menu-toggle[aria-expanded=true] path{d:path("M5 5 L19 19 M12 12 L12 12 M5 19 L19 5")}
+ @media(prefers-reduced-motion:no-preference){html.afra-premium #site .menu-toggle path{transition:d 180ms ease-out}}
+}
+/* Seasonal art stays visible on a contrast-safe plate without consuming the fold. */
+html.afra-premium.af-seasonal-2027 body #site .site-header .header-inner>.brand{flex:0 0 225px!important;max-inline-size:225px!important;min-inline-size:0!important;min-height:70px!important}
+html.afra-premium.af-seasonal-2027 body #site .site-header .header-inner>.brand img{width:207px!important;max-width:100%!important;height:auto!important;max-height:73px!important}
+html.afra-premium #site .header-inner .menu-toggle svg,html.afra-premium #site .header-inner .menu-toggle path{color:var(--atm-pale)!important;stroke:var(--atm-pale)!important}
+html.afra-premium .af-spin .spin-studio:not(.loaded) .spin-window::before{z-index:2}
+@media(max-width:760px){
+ html.afra-premium.af-seasonal-2027 body #site .site-header .header-inner>.brand{flex-basis:210px!important;max-inline-size:210px!important;min-height:58px!important}
+ html.afra-premium.af-seasonal-2027 body #site .site-header .header-inner>.brand img{width:192px!important;max-height:56px!important}
+ html.afra-premium #site .af-display .af-spin{--spin-h:clamp(185px,55vw,340px)}
+ html.afra-premium #site .af-display .af-spin .spin-body{gap:4px}
+ html.afra-premium #site .af-display .af-spin .spin-recovery{min-height:30px;padding-block:3px}
+ html.afra-premium #site .af-display .af-spin .spin-nav{margin-top:4px}
+ html.afra-premium #site .af-welcome{padding:18px 16px 19px}
+ html.afra-premium #site .af-welcome #af-title{font-size:clamp(25px,7.4vw,33px)!important}
+}
+@media(max-width:760px){
+ html.afra-premium.af-seasonal-2027 body #site .site-header .header-inner>.brand img{max-height:65px!important}
+}
+/* Regional shared contact band retains its original logo-safe light surface. */
+html.afra-premium body.afra-intl footer.af-contact-band.intl-footer{background:#f3f5f5!important;color:var(--atm-carbon)!important;border-top:4px solid var(--atm-signal)!important}
+html.afra-premium body.afra-intl footer.af-contact-band.intl-footer :is(a,p,span,small,h2){color:var(--atm-carbon)!important}
+html.afra-premium body.afra-intl footer.af-contact-band.intl-footer img{mix-blend-mode:normal!important;filter:none!important}
+html.afra-premium body.afra-intl footer.af-contact-band.intl-footer a:focus-visible{outline:3px solid var(--atm-carbon)!important;outline-offset:3px}
+@media(min-width:1121px){
+ html.afra-premium #site #main-nav.af-optic-rail{padding:5px 10px!important;border:1px solid var(--atm-edge-dark);border-radius:24px;background:var(--atm-glass);backdrop-filter:blur(12px) saturate(1.22);gap:clamp(7px,1vw,13px)}
+ html.afra-premium #site #main-nav.af-optic-rail>a{padding:5px 4px!important;font-size:clamp(12px,1.05vw,15px);min-height:44px}
+ html.afra-premium .intl-header nav.af-optic-rail{padding:4px;border:1px solid var(--atm-edge-dark);border-radius:22px;background:var(--atm-glass);backdrop-filter:blur(12px) saturate(1.22)}
+}
+/* V2 / Quarry Shift — industrial editorial, not a store. One bright machine, quiet chrome. */
+html.afra-premium{--atm-steel:#253138;--atm-chrome:#182126;--atm-carbon:#10171b;--atm-paper:#edf1f2;--atm-measure:min(1320px,calc(100% - 2*var(--atm-gutter)))}
+html.afra-premium #site .af-showroom{padding-top:20px;padding-bottom:32px;background:var(--atm-carbon)!important}
+html.afra-premium #site .af-showroom-inner{width:min(1320px,100%);border-radius:8px;grid-template-columns:var(--atm-grid);border:1px solid var(--atm-edge-dark);background:var(--atm-steel)}
+html.afra-premium #site .af-welcome{grid-column:span 5;padding:clamp(32px,4.3vw,64px);position:relative;isolation:isolate;background:var(--atm-steel)}
+html.afra-premium #site .af-welcome::before{position:absolute;inset:0;content:'';z-index:-1;background:linear-gradient(to bottom,rgba(16,23,27,.95),rgba(16,23,27,.89)),url('../photos/drilling-rig-800.webp') center/cover no-repeat;pointer-events:none}
+html.afra-premium #site .af-welcome #af-title{font-size:clamp(36px,4.2vw,62px)!important;line-height:1.25!important;font-weight:800!important;position:relative;padding-block-start:20px;max-width:16ch}
+html.afra-premium #site .af-welcome #af-title::before,html.afra-premium .intl-hero-copy h1::before{content:'';display:block;position:absolute;inset-inline-start:0;top:0;width:48px;height:4px;background:var(--atm-signal);border-radius:0}
+html.afra-premium[lang=en] #site .af-welcome #af-title{font-size:clamp(36px,4vw,58px)!important;line-height:1.1!important;letter-spacing:-.035em;max-width:16ch}
+html.afra-premium #site .af-welcome #af-title span{color:var(--atm-pale)!important}
+html.afra-premium #site .af-welcome p{font-weight:450;margin-block-start:20px;font-size:clamp(16px,1.35vw,20px)}
+html.afra-premium #site .af-welcome-links{margin-block-start:32px}
+html.afra-premium #site .af-welcome-links a{border-radius:5px;padding-inline:17px;min-height:48px}
+html.afra-premium #site .af-display{grid-column:span 7;border-inline-start:1px solid var(--atm-edge-dark);padding-bottom:16px}
+html.afra-premium #site .af-display .af-spin{--spin-h:clamp(320px,33.8vw,468px)}
+/* The original range was invisible. A real, native 36-angle scrubber exposes the actual mechanism. */
+html.afra-premium .af-spin .spin-ruler{width:min(90%,360px);display:grid;grid-template-columns:44px 1fr 44px;grid-template-rows:44px;gap:4px;padding:0;margin-block:0 8px;align-items:center;min-height:44px}
+html.afra-premium .af-spin .spin-ruler::before{content:'360°';position:absolute;left:50%;top:-8px;transform:translate(-50%,-50%);font-size:10px;font-weight:750;padding:2px 8px;background:var(--atm-paper);z-index:2;color:var(--atm-muted);pointer-events:none}
+html.afra-premium .af-spin .spin-ruler button{grid-row:1;min-width:44px;min-height:44px;border-radius:50%;color:var(--atm-ink);background:var(--atm-white);border:1px solid var(--atm-edge);order:0}
+html.afra-premium .af-spin .spin-ruler button:last-child{grid-column:3;order:0}
+html.afra-premium .af-spin .spin-ruler input{position:relative;inset:auto!important;grid-column:2;grid-row:1;display:block;opacity:1;width:100%!important;height:44px;padding:0;margin:0;appearance:none;background:transparent;cursor:ew-resize;touch-action:pan-y;accent-color:var(--atm-signal-ink)}
+html.afra-premium .af-spin .spin-ruler input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--atm-edge-dark)}
+html.afra-premium .af-spin .spin-ruler input::-moz-range-track{height:4px;border-radius:2px;background:var(--atm-edge-dark)}
+html.afra-premium .af-spin .spin-ruler input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border:2px solid var(--atm-carbon);border-radius:50%;margin-top:-10px;background:var(--atm-signal);box-shadow:0 2px 5px var(--atm-shadow);transition:transform .2s ease}
+html.afra-premium .af-spin .spin-ruler input::-moz-range-thumb{width:20px;height:20px;border:2px solid var(--atm-carbon);border-radius:50%;background:var(--atm-signal)}
+html.afra-premium .af-spin .spin-ruler input:active::-webkit-slider-thumb{transform:scale(1.13)}
+html.afra-premium .af-spin .spin-ruler input:focus-visible{outline:2px solid var(--atm-carbon)!important;outline-offset:3px;border-radius:5px}
+html.afra-premium .af-spin .spin-nav{border-radius:16px;box-shadow:none;padding:4px;gap:4px;background:var(--atm-steel)}
+html.afra-premium .af-spin .spin-nav button{border-radius:12px!important;font-size:14px}
+html.afra-premium .af-spin .spin-nav .af-optic-lens{border-radius:12px}
+/* Brand links remain a quiet row of genuine identifiers, not four marketing cards. */
+html.afra-premium #site .af-lookup-brands{padding-block:20px 16px;border-bottom:1px solid var(--atm-edge)}
+html.afra-premium #site .af-lookup-brands ul{gap:0}
+html.afra-premium #site .af-lookup-brands a{background:transparent!important;border:0!important;border-inline-end:1px solid var(--atm-edge)!important;border-radius:0!important;min-height:56px;padding:8px 16px}
+html.afra-premium #site .af-lookup-brands li:last-child a{border-inline-end:0!important}
+/* Industrial catalogue: disciplined asymmetrical image rhythm. Actual product links and alt text remain. */
+html.afra-premium #site #home-categories{padding-block:36px 48px;background:var(--atm-paper)}
+html.afra-premium #site .af-section-head{align-items:center;margin-bottom:20px;padding-block-end:12px;border-bottom:1px solid var(--atm-edge)}
+html.afra-premium #site .af-section-head h2{font-size:clamp(26px,3.1vw,42px);font-weight:750}
+html.afra-premium #site #home-categories .af-sector-grid{gap:12px}
+html.afra-premium #site #home-categories .af-sector-grid>*{grid-column:span 3;min-width:0;position:relative}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector{border-radius:5px;background:var(--atm-white);border:1px solid var(--atm-edge);overflow:hidden}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector>img{aspect-ratio:1.25;object-fit:cover;filter:saturate(.9);transition:filter 250ms ease,transform 400ms cubic-bezier(.2,.8,.2,1)}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector>img[src*=piston]{object-fit:contain;background:var(--atm-white)}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy{border-top:1px solid var(--atm-edge);padding:20px 16px 22px;position:relative}
+html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy::before{content:'';display:block;width:28px;height:3px;background:var(--atm-signal);position:absolute;inset-inline-start:16px;top:0;transition:width 250ms ease}
+html.afra-premium #site #home-categories .af-sector-arrow,html.afra-premium #site .af-section-head .text-link svg{display:none!important}
+html.afra-premium #site #home-categories .af-sector-copy h3{font-size:clamp(18px,1.6vw,23px)!important;line-height:1.4;font-weight:750}
+html.afra-premium #site #home-categories .af-sector-copy p{font-size:14px!important;line-height:1.6;margin-block-start:7px}
+html.afra-premium #site #home-categories .af-bod-sector:focus-visible{outline:3px solid var(--atm-carbon);outline-offset:3px}
+@media(hover:hover){html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector:hover>img{transform:scale(1.035);filter:saturate(1)}html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector:hover .af-sector-copy::before{width:64px}}
+/* Market and about are coherent industrial facts, not inventory. */
+html.afra-premium #site .af-bod-markets{background:var(--atm-steel)!important;color:var(--atm-white);padding:32px 0;border:0!important}
+html.afra-premium #site .af-bod-markets .af-coverage-inner{width:var(--atm-measure);align-items:center;gap:16px;position:relative}
+html.afra-premium #site .af-bod-markets h2{color:var(--atm-white)!important;font-size:clamp(26px,2.8vw,38px);line-height:1.4;margin:0 0 12px}
+html.afra-premium #site .af-bod-markets ul{gap:8px;margin:0}
+html.afra-premium #site .af-bod-markets li a{background:transparent!important;color:var(--atm-white)!important;border:1px solid var(--atm-edge-dark)!important;border-radius:5px;padding:8px 14px;min-height:44px}
+html.afra-premium #site .af-bod-markets li a:hover{background:var(--atm-carbon)!important;color:var(--atm-pale)!important}
+html.afra-premium #site .af-bod-markets .af-market-flag{display:none}
+html.afra-premium #site .af-bod-markets .text-link{color:var(--atm-pale)!important;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+html.afra-premium #site .af-bod-markets .text-link svg,html.afra-premium #site .af-bod-about>.text-link svg{display:none}
+html.afra-premium #site .af-bod-about{padding-block:48px;gap:24px;background:transparent;align-items:start}
+html.afra-premium #site .af-bod-about h2{font-size:clamp(30px,3vw,42px);line-height:1.3;font-weight:750;margin:0 0 12px}
+html.afra-premium #site .af-bod-about p{font-size:17px;line-height:1.9;color:var(--atm-muted);max-width:62ch}
+html.afra-premium #site .af-about-details{border:1px solid var(--atm-edge);border-radius:5px;overflow:hidden;background:var(--atm-white)}
+html.afra-premium #site .af-about-details summary{min-height:56px;padding:16px 20px;font-weight:700;color:var(--atm-ink);cursor:pointer;transition:background-color .2s ease}
+html.afra-premium #site .af-about-details[open] summary{background:var(--atm-steel);color:var(--atm-white)}
+html.afra-premium #site .af-about-details summary:focus-visible{outline:3px solid var(--atm-carbon);outline-offset:-4px}
+html.afra-premium #site .af-gallery-frame{border-radius:0!important}
+html.afra-premium #site .af-gallery-actions button{min-width:44px;min-height:44px}
+html.afra-premium #site .af-bod-contact{padding-block:36px;background:var(--atm-carbon)!important}
+html.afra-premium #site .af-bod-contact .container{width:var(--atm-measure)}
+html.afra-premium #site .af-bod-contact h2{font-size:clamp(26px,3vw,42px);line-height:1.35;font-weight:750}
+/* Standalone regional pages preserve their authentic photo-first hero and native links. */
+html.afra-premium .afra-intl .intl-hero{border-radius:8px;margin-block:20px 28px;background:var(--atm-steel)!important;padding:clamp(20px,3vw,40px);gap:clamp(20px,3vw,36px)}
+html.afra-premium .afra-intl .intl-hero-copy h1{font-size:clamp(32px,3.6vw,48px);line-height:1.22;position:relative;padding-block-start:20px;font-weight:750}
+html.afra-premium .afra-intl .af-stage{border-radius:5px;overflow:hidden}
+html.afra-premium .afra-intl .af-choices{border-radius:14px}
+html.afra-premium .afra-intl :is(.intl-grid,.intl-markets) article{border-radius:5px;overflow:hidden}
+html.afra-premium .afra-intl .intl-grid article img{aspect-ratio:1.25;object-fit:cover;filter:saturate(.9)}
+html.afra-premium .afra-intl .intl-grid article h3{font-size:clamp(18px,1.65vw,23px);line-height:1.35;font-weight:700}
+@media(max-width:980px){html.afra-premium #site #home-categories .af-sector-grid>*{grid-column:span 6}}
+@media(max-width:760px){
+ html.afra-premium #site .af-showroom{padding:12px 12px 20px}
+ html.afra-premium #site .af-showroom-inner{grid-template-columns:minmax(0,1fr)}
+ html.afra-premium #site .af-display{grid-column:1;grid-row:1;border-inline-start:0;padding-bottom:12px}
+ html.afra-premium #site .af-display .af-spin{--spin-h:clamp(190px,52vw,340px)}
+ html.afra-premium #site .af-welcome{grid-column:1;grid-row:2;padding:20px 16px 22px}
+ html.afra-premium #site .af-welcome #af-title{font-size:clamp(27px,7.6vw,34px)!important;line-height:1.3!important;padding-block-start:14px;max-width:none}
+ html.afra-premium[lang=en] #site .af-welcome #af-title{font-size:clamp(27px,7.6vw,34px)!important;line-height:1.15!important;max-width:none}
+ html.afra-premium #site .af-welcome p{font-size:14px;margin-block-start:10px;line-height:1.7}
+ html.afra-premium #site .af-welcome-links{margin-block-start:16px;gap:8px}
+ html.afra-premium #site .af-welcome-links a{padding-inline:10px;min-height:44px}
+ html.afra-premium .af-spin .spin-nav button{font-size:13px;min-height:44px;padding-inline:11px}
+ html.afra-premium #site .af-lookup-brands{padding-block:12px}
+ html.afra-premium #site .af-lookup-brands a{min-height:48px;padding:6px 10px}
+ html.afra-premium #site #home-categories{padding-block:28px 36px}
+ html.afra-premium #site #home-categories .af-sector-grid{gap:10px}
+ html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy{padding:14px 10px 16px}
+ html.afra-premium #site #home-categories .af-sector-grid .af-bod-sector .af-sector-copy::before{inset-inline-start:10px}
+ html.afra-premium #site #home-categories .af-sector-copy h3{font-size:15px!important}
+ html.afra-premium #site #home-categories .af-sector-copy p{font-size:12px!important;margin-block-start:4px}
+ html.afra-premium #site .af-bod-about{padding-block:32px;gap:16px}
+ html.afra-premium #site .af-bod-about p{font-size:15px;line-height:1.8}
+ html.afra-premium .afra-intl .intl-hero{padding:0;gap:0;overflow:hidden}
+ html.afra-premium .afra-intl .intl-hero-copy h1{font-size:clamp(28px,7vw,34px);line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){html.afra-premium :is(.af-bod-sector>img,.af-sector-copy::before,.spin-ruler input::-webkit-slider-thumb,.af-about-details summary){transition:none!important;animation:none!important}}
+/* The live depth-mode market area is the existing functional globe, not its static fallback. */
+html.afra-premium #site .globe-band,html.afra-premium .regional-globe{background:var(--atm-steel)!important;color:var(--atm-white)!important}
+html.afra-premium #site .globe-band .map-layout{width:var(--atm-measure);gap:32px;padding-block:36px}
+html.afra-premium #site .globe-band .gtext h2{font-size:clamp(28px,3vw,42px)!important;line-height:1.35!important;color:var(--atm-white)!important;margin-bottom:20px;font-weight:750}
+html.afra-premium :is(.globe-band,.regional-globe) .trade-select{gap:8px;padding:4px;justify-content:flex-start;align-items:stretch}
+html.afra-premium :is(.globe-band,.regional-globe) .trade-select button{padding:8px 13px;min-height:44px;color:var(--atm-light-ink);border:1px solid var(--atm-edge-dark);border-radius:7px;background:transparent;transition:background-color 170ms ease,border-color 170ms ease}
+html.afra-premium :is(.globe-band,.regional-globe) .trade-select button[aria-pressed=true]{background:var(--atm-signal);color:var(--atm-signal-ink)!important;border-color:var(--atm-signal)}
+html.afra-premium :is(.globe-band,.regional-globe) .trade-select button:focus-visible{outline:3px solid var(--atm-pale)!important;outline-offset:3px}
+html.afra-premium #site .globe-band #trade-info{color:var(--atm-light-ink);font-size:17px;line-height:1.8}
+html.afra-premium #site .globe-band .gcta a{color:var(--atm-pale)!important;min-height:44px;border-color:var(--atm-edge-dark)!important}
+@media(max-width:760px){html.afra-premium #site .globe-band .map-layout{width:var(--atm-measure);gap:12px;padding-block:24px}html.afra-premium #site .globe-band #trade-info{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html.afra-premium :is(.globe-band,.regional-globe) .trade-select button{transition:none!important}}
+html.afra-premium #site .globe-band .gcta #open-market{background:var(--atm-signal)!important;color:var(--atm-signal-ink)!important;border-color:var(--atm-signal)!important}
