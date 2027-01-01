@@ -112,3 +112,12 @@ html[dir=rtl] .af-spin .spin-recovery{direction:rtl}
 @media(max-width:480px){.af-spin .spin-recovery{gap:3px 8px}.af-spin .spin-recovery span{flex-basis:100%;text-align:center}}
 .af-spin .spin-window img.spin-local{max-width:none!important;width:100%!important;height:100%!important;inset:0;object-fit:cover;object-position:center}
 .af-spin .spin-studio:not(.loaded) .spin-source a:first-child{background:#fff;color:#202625;border-radius:0 0 12px 0;padding:0 12px;min-height:38px;text-decoration:none}
+
+/* Network-independent product presentation. The ruler and status share one
+   explicit grid cell; hidden controls must not create implicit columns. */
+.af-spin .spin-studio{grid-template-columns:minmax(0,1fr)}
+.af-spin .spin-window,.af-spin .spin-ruler,.af-spin .spin-recovery{grid-column:1 / -1;min-width:0}
+.af-spin .spin-studio:not(.loaded) .turn-orbit{display:none}
+.af-spin .spin-studio:not(.loaded) .spin-window{mix-blend-mode:normal}
+.af-spin .spin-window img.spin-local{display:block;margin:0}
+.af-spin .spin-recovery{max-width:100%;text-align:center}
