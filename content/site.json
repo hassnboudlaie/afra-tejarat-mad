@@ -75,8 +75,8 @@
         "en": "Mining & Drilling"
       },
       "description": {
-        "fa": "تجهیزات حفاری، قطعات دستگاه‌های معدنی و اقلام نگهداشت تخصصی.",
-        "en": "Drilling equipment, mining-machine components and specialist maintenance items."
+        "fa": "تجهیزات حفاری، قطعات ماشین‌آلات معدنی و اقلام نگهداری، از حسگر تا فیلتر.",
+        "en": "Drilling equipment, mining machinery parts and maintenance supplies, including sensors and filters."
       },
       "items": {
         "fa": [
@@ -93,8 +93,8 @@
         ]
       },
       "requirements": {
-        "fa": "مدل و شمارهٔ سریال دستگاه، شمارهٔ فنی قطعه و تعداد را بفرستید. اگر شمارهٔ فنی را ندارید، عکس پلاک دستگاه و شرح قطعه کمک می‌کند. قطعهٔ جایگزین پیش از تأیید باید از نظر فنی تطبیق داده شود.",
-        "en": "Send the machine model and serial number, the part number, and the quantity. If the part number is unknown, describe the part and share a photo of the machine’s data plate. Alternatives require a technical compatibility check before approval."
+        "fa": "مدل و سریال دستگاه، شماره فنی قطعه و تعداد را بفرستید. اگر شماره فنی را ندارید، عکس پلاک و شرح قطعه کافی است تا بررسی را شروع کنیم. سازگاری قطعه جایگزین پیش از تأیید بررسی می‌شود.",
+        "en": "Send the machine model, serial number, part number and quantity. If you do not have the part number, a data-plate photo and a short description are a good starting point. We check alternative parts for fitment before approval."
       }
     },
     {
@@ -123,8 +123,8 @@
         ]
       },
       "requirements": {
-        "fa": "برند، مدل و شمارهٔ سریال دستگاه، شمارهٔ فنی قطعه و تعداد را بفرستید. اگر شمارهٔ فنی را ندارید، عکس پلاک دستگاه و شرح قطعه کمک می‌کند. مشخص کنید فقط قطعهٔ اصلی می‌خواهید یا جایگزین هم قابل‌بررسی است؛ اگر مبدأ محدودیت دارد، آن را هم بنویسید.",
-        "en": "Send the equipment make, model and serial number, the part number, and the quantity. If the part number is unknown, describe the part and share a photo of the machine’s data plate. Indicate whether an alternative is acceptable and note any restrictions on country of origin."
+        "fa": "برند، مدل و سریال دستگاه، شماره فنی و تعداد را بفرستید. اگر شماره فنی را ندارید، عکس پلاک و شرح قطعه را بفرستید. بگویید قطعه اصلی می‌خواهید یا جایگزین هم قابل‌قبول است و آیا کشور سازنده برایتان اهمیت دارد.",
+        "en": "Send the machine brand, model, serial number, part number and quantity. If the part number is unknown, send a data-plate photo and a brief description. Tell us if you require an original part or will consider alternatives, and if origin matters."
       }
     },
     {
@@ -135,8 +135,8 @@
         "en": "Industrial Machinery"
       },
       "description": {
-        "fa": "اجزای مکانیکی، هیدرولیک، الکتریکی و قطعات اختصاصی دستگاه‌ها.",
-        "en": "Mechanical, hydraulic and electrical components, including machine-specific parts."
+        "fa": "قطعات مکانیکی، هیدرولیک، برق و کنترل؛ از قطعات عمومی تا قطعات اختصاصی دستگاه.",
+        "en": "Mechanical, hydraulic, electrical and control components, including machine-specific parts."
       },
       "items": {
         "fa": [
@@ -153,8 +153,8 @@
         ]
       },
       "requirements": {
-        "fa": "دیتاشیت، مشخصات عملکرد، شماره فنی و نیاز احتمالی به نرم‌افزار یا برنامه‌ریزی را مشخص کنید.",
-        "en": "Include the datasheet, operating requirements, part number and any software or programming needs."
+        "fa": "شماره فنی، دیتاشیت و شرایط کار دستگاه را بفرستید. اگر قطعه به نرم‌افزار یا برنامه‌ریزی نیاز دارد، آن را هم اعلام کنید.",
+        "en": "Send the part number, datasheet and operating requirements. Mention any software or programming needs."
       }
     },
     {
@@ -165,8 +165,8 @@
         "en": "Petrochemical & Piping"
       },
       "description": {
-        "fa": "لوله‌ها و متریال پروژه با توجه به گرید، ابعاد و الزامات مدارک.",
-        "en": "Industrial pipes and project materials matched to grades, dimensions and documentation requirements."
+        "fa": "لوله و متریال صنعتی متناسب با گرید، ابعاد و مدارک موردنیاز پروژه.",
+        "en": "Industrial pipes and project materials to your required grade, size and documentation."
       },
       "items": {
         "fa": [
@@ -195,8 +195,8 @@
         "en": "Mining Chemicals"
       },
       "description": {
-        "fa": "استعلام مواد فرآوری و فلوتاسیون با مشخصات و بسته‌بندی روشن.",
-        "en": "Process and flotation reagent sourcing with defined specifications and packaging."
+        "fa": "مواد فرآوری و فلوتاسیون با گرید و بسته‌بندی موردنیاز معدن.",
+        "en": "Process and flotation reagents to your required grade and packing."
       },
       "items": {
         "fa": [
@@ -225,8 +225,8 @@
         "en": "Refractories"
       },
       "description": {
-        "fa": "مواد نسوز فولادسازی و کاربردهای صنعتی در دمای بالا.",
-        "en": "Refractory materials for steelmaking and high-temperature industrial applications."
+        "fa": "مواد نسوز برای فولادسازی و صنایع دمای بالا.",
+        "en": "Refractories for steelmaking and high-temperature industries."
       },
       "items": {
         "fa": [
@@ -287,8 +287,8 @@
         "en": "MAHLE Engine Components"
       },
       "description": {
-        "fa": "تأمین سفارشی قطعات موتور MAHLE بر اساس شماره فنی.",
-        "en": "MAHLE engine components sourced to order by part number."
+        "fa": "قطعات موتور MAHLE بر اساس شماره فنی و مدل موتور.",
+        "en": "MAHLE engine parts sourced by part number and engine model."
       },
       "items": {
         "fa": [
@@ -315,12 +315,12 @@
       "id": "special",
       "image": "assets/photos/industrial-piping.webp",
       "title": {
-        "fa": "نیازهای خاص صنعتی",
-        "en": "Special Industrial Requirements"
+        "fa": "کالاهای خاص صنعتی",
+        "en": "Hard-to-source Industrial Items"
       },
       "description": {
-        "fa": "نیازهای پروژه‌ای و اقلامی که یافتن گزینه مناسب برای آن‌ها دشوار است.",
-        "en": "Project requirements and hard-to-source items that call for a focused supplier search."
+        "fa": "برای قطعات کمیاب و سفارش‌های ویژه پروژه، گزینه‌های تأمین را جست‌وجو می‌کنیم.",
+        "en": "We look for hard-to-source parts and special project orders."
       },
       "items": {
         "fa": [
@@ -337,8 +337,8 @@
         ]
       },
       "requirements": {
-        "fa": "کاربرد و مشخصات فنی، گزینه‌های قابل‌قبول، مقدار و اولویت تحویل را توضیح دهید.",
-        "en": "Describe the application, technical specifications, acceptable alternatives, quantity and delivery priority."
+        "fa": "کاربرد، مشخصات فنی، تعداد، زمان تحویل و نوع جایگزین قابل‌قبول را بفرستید.",
+        "en": "Send the application, specifications, quantity, required delivery date and acceptable alternatives."
       }
     }
   ],
@@ -347,107 +347,107 @@
       "icon": "globe",
       "title": {
         "fa": "تأمین بین‌المللی",
-        "en": "International Sourcing"
+        "en": "International sourcing"
       },
       "description": {
-        "fa": "جست‌وجوی تجهیزات، قطعات و مواد در بازارهای هدف.",
-        "en": "Equipment, parts and materials sourcing."
+        "fa": "تجهیزات، قطعات و مواد صنعتی را در بازارهای خارجی جست‌وجو می‌کنیم.",
+        "en": "We look for equipment, parts and materials in international markets."
       }
     },
     {
       "icon": "search",
       "title": {
-        "fa": "شناسایی تأمین‌کنندگان",
-        "en": "Supplier Identification"
+        "fa": "یافتن تأمین‌کننده",
+        "en": "Finding suppliers"
       },
       "description": {
-        "fa": "شناسایی سازندگان و فروشندگان تخصصی.",
-        "en": "Identify manufacturers and specialist suppliers."
+        "fa": "سازندگان و فروشندگان تخصصی کالای شما را پیدا و بررسی می‌کنیم.",
+        "en": "We look for manufacturers and specialist sellers for your item."
       }
     },
     {
       "icon": "layers",
       "title": {
-        "fa": "هماهنگی خرید و تدارکات",
-        "en": "Procurement Coordination"
+        "fa": "هماهنگی خرید",
+        "en": "Purchasing coordination"
       },
       "description": {
-        "fa": "تنظیم استعلام و پیگیری پیشنهادها.",
-        "en": "Prepare RFQs and follow up on offers."
+        "fa": "قیمت‌ها و پیشنهادهای فروشندگان را دریافت و پیگیری می‌کنیم.",
+        "en": "We request prices and follow up with suppliers."
       }
     },
     {
       "icon": "check",
       "title": {
-        "fa": "بررسی فنی و تجاری",
-        "en": "Technical & Commercial Evaluation"
+        "fa": "مقایسه فنی و قیمت",
+        "en": "Technical and price comparison"
       },
       "description": {
-        "fa": "مقایسه مشخصات، قیمت، مدارک و زمان تحویل.",
-        "en": "Compare specifications, price, documents and lead times."
+        "fa": "مشخصات، قیمت، مدارک و زمان تحویل پیشنهادها را با هم مقایسه می‌کنیم.",
+        "en": "We compare specifications, prices, documents and lead times."
       }
     },
     {
       "icon": "truck",
       "title": {
-        "fa": "هماهنگی لجستیک و تحویل",
-        "en": "Logistics & Delivery Coordination"
+        "fa": "بسته‌بندی و حمل",
+        "en": "Packing and freight"
       },
       "description": {
-        "fa": "هماهنگی بسته‌بندی، اسناد و تحویل.",
-        "en": "Coordinate packing, documents and delivery."
+        "fa": "بسته‌بندی، مدارک حمل و تحویل را هماهنگ می‌کنیم.",
+        "en": "We coordinate packing, shipping documents and delivery."
       }
     }
   ],
   "process": [
     {
       "title": {
-        "fa": "استعلام را آماده و ارسال کنید",
-        "en": "Prepare and send your request"
+        "fa": "نیازتان را بگویید",
+        "en": "Tell us what you need"
       },
       "description": {
-        "fa": "کالا، تعداد و مقصد را وارد کنید؛ سپس پیام را در واتس‌اپ یا ایمیل ارسال کنید.",
-        "en": "Enter item, quantity and destination, then send via WhatsApp or email."
+        "fa": "نام کالا، تعداد و محل تحویل را با هم مشخص می‌کنیم.",
+        "en": "We confirm the item, quantity and delivery location."
       }
     },
     {
       "title": {
-        "fa": "مشخصات فنی را بررسی می‌کنیم",
-        "en": "Clarify the specifications"
+        "fa": "مشخصات قطعه را بررسی می‌کنیم",
+        "en": "Check the part specifications"
       },
       "description": {
-        "fa": "شماره فنی یا مدل، سریال و عکس پلاک دستگاه را بفرستید.",
-        "en": "Send the part number, or model, serial and data-plate photo."
+        "fa": "شماره فنی را بفرستید؛ اگر ندارید، مدل، سریال و عکس پلاک دستگاه کمک می‌کند.",
+        "en": "Send the part number, or the machine model, serial number and data-plate photo."
       }
     },
     {
       "title": {
-        "fa": "گزینه‌های تأمین را پیدا می‌کنیم",
-        "en": "Identify supply options"
+        "fa": "تأمین‌کننده را پیدا می‌کنیم",
+        "en": "Find suppliers"
       },
       "description": {
-        "fa": "شناسایی تأمین‌کنندگان و پیگیری استعلام.",
-        "en": "Identify suppliers and follow up."
+        "fa": "تأمین‌کنندگان مناسب را جست‌وجو و پیشنهادهایشان را پیگیری می‌کنیم.",
+        "en": "We look for suitable suppliers and follow up on their offers."
       }
     },
     {
       "title": {
         "fa": "پیشنهادها را مقایسه می‌کنیم",
-        "en": "Compare the offers"
+        "en": "Compare offers"
       },
       "description": {
-        "fa": "مقایسه قیمت، زمان تحویل و هزینه‌های جانبی با مشخصات یکسان.",
-        "en": "Compare price, lead time and excluded costs on equal specifications."
+        "fa": "قیمت، زمان تحویل و هزینه‌های جانبی را برای مشخصات یکسان مقایسه می‌کنیم.",
+        "en": "We compare prices, lead times and additional costs for the same specifications."
       }
     },
     {
       "title": {
-        "fa": "تأمین و تحویل را هماهنگ می‌کنیم",
-        "en": "Coordinate supply & delivery"
+        "fa": "خرید و تحویل را هماهنگ می‌کنیم",
+        "en": "Arrange purchase and delivery"
       },
       "description": {
-        "fa": "پیگیری سفارش، مدارک و تحویل پس از تأیید.",
-        "en": "Coordinate order, documents and delivery after approval."
+        "fa": "پس از تأیید شما، سفارش، مدارک و تحویل را پیگیری می‌کنیم.",
+        "en": "After your approval, we coordinate the order, documents and delivery."
       }
     }
   ],
@@ -460,12 +460,12 @@
         "en": "Iran"
       },
       "role": {
-        "fa": "شناخت نیاز و هماهنگی پروژه",
-        "en": "Requirements & project coordination"
+        "fa": "هماهنگی در ایران",
+        "en": "Project coordination in Iran"
       },
       "description": {
-        "fa": "بررسی نیاز فنی و تجاری مشتریان صنعتی.",
-        "en": "Industrial customer requirements."
+        "fa": "نیاز فنی و تجاری معادن و صنایع را بررسی می‌کنیم.",
+        "en": "We review technical and commercial requirements for local projects."
       }
     },
     {
@@ -476,12 +476,12 @@
         "en": "China"
       },
       "role": {
-        "fa": "شناسایی و جست‌وجوی تأمین‌کننده",
-        "en": "Supplier discovery & sourcing"
+        "fa": "تأمین از چین",
+        "en": "Sourcing in China"
       },
       "description": {
-        "fa": "بررسی سازندگان تجهیزات، قطعات و متریال.",
-        "en": "Equipment, parts and materials manufacturers."
+        "fa": "تولیدکنندگان تجهیزات، قطعات و مواد صنعتی را بررسی می‌کنیم.",
+        "en": "We look for equipment, parts and materials manufacturers."
       }
     },
     {
@@ -492,12 +492,12 @@
         "en": "Türkiye"
       },
       "role": {
-        "fa": "تأمین و هماهنگی تحویل",
-        "en": "Sourcing & delivery coordination"
+        "fa": "تأمین از ترکیه",
+        "en": "Sourcing in Türkiye"
       },
       "description": {
-        "fa": "پیگیری استعلام و هماهنگی تحویل.",
-        "en": "Inquiry follow-up and delivery coordination."
+        "fa": "خرید و حمل قطعه را با توجه به پروژه هماهنگ می‌کنیم.",
+        "en": "We coordinate parts purchasing and freight around project needs."
       }
     },
     {
@@ -508,12 +508,12 @@
         "en": "Iraq"
       },
       "role": {
-        "fa": "ارتباطات تأمین منطقه‌ای",
-        "en": "Regional sourcing connections"
+        "fa": "همکاری تجاری با عراق",
+        "en": "Trade links in Iraq"
       },
       "description": {
-        "fa": "بررسی تأمین و تحویل منطقه‌ای.",
-        "en": "Regional sourcing and delivery options."
+        "fa": "گزینه‌های تأمین و تحویل منطقه‌ای را بررسی می‌کنیم.",
+        "en": "We review regional supply and delivery options."
       }
     }
   ],

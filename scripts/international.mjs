@@ -7,7 +7,7 @@ const locales={
     "title": "伊朗矿山机械与钻探设备备件采购 | Afra Tejarat Mad",
     "description": "伊朗德黑兰 Afra Tejarat Mad：矿山机械、钻探设备、工业备件、石化管道及工程材料采购与供应商协调。",
     "h1": "在伊朗采购矿山机械与钻探设备备件",
-    "intro": "Afra Tejarat Mad 总部位于德黑兰。我们为伊朗项目对接中国供应商，协调询价、采购、运输和交付。",
+    "intro": "我们位于伊朗德黑兰，为伊朗工业项目寻找中国供应商，协助比价、采购和运输交付。",
     "head": [
       "产品与行业",
       "贸易服务与供应商合作",
@@ -18,7 +18,7 @@ const locales={
     "cats": [
       [
         "矿山与钻探设备",
-        "钻机、矿山机械部件及专业维护用品。"
+        "钻机和矿山机械配件及维护用品。"
       ],
       [
         "重型机械与备件",
@@ -46,16 +46,16 @@ const locales={
       ],
       [
         "特殊工业需求",
-        "针对项目需求和难以采购的物料寻找合适供应商。"
+        "为项目寻找难采购的零件和材料。"
       ]
     ],
     "services": [
-      "国际采购与供应商识别",
-      "技术规格、交期及商务条件比较",
-      "订单、单证与物流交付协调"
+      "国际采购与供应商搜寻",
+      "比较规格、价格、交期及交易条件",
+      "协调订单、单证、运输和交付"
     ],
     "markets": [
-      "伊朗：项目需求与协调",
+      "伊朗：项目采购与协调",
       "中国：制造商与供应商对接",
       "土耳其：区域采购与交付协调",
       "伊拉克：区域供应合作"
@@ -78,7 +78,7 @@ const locales={
     "title": "İran’da madencilik ve sondaj yedek parça tedariki | Afra",
     "description": "Tahran, İran merkezli Afra Tejarat Mad: madencilik ekipmanı, sondaj, endüstriyel yedek parça, petrokimya boruları ve proje malzemeleri tedarik koordinasyonu.",
     "h1": "Madencilik ve sondaj makineleri için yedek parça tedariki",
-    "intro": "Afra Tejarat Mad, Tahran merkezli bir endüstriyel tedarik şirketidir. İran’daki projeler için Türkiye’deki üreticilerle teklif, satın alma, taşıma ve teslimat süreçlerini koordine ediyoruz.",
+    "intro": "Tahran merkezli Afra Tejarat Mad, İran’daki sanayi projeleri için Türkiye’de üretici ve tedarikçi araştırır; teklifleri karşılaştırır, satın alma ve teslimatı koordine eder.",
     "head": [
       "Ürünler ve sektörler",
       "Ticaret hizmetleri ve tedarikçi iş birliği",
@@ -117,16 +117,16 @@ const locales={
       ],
       [
         "Özel endüstriyel ihtiyaçlar",
-        "Proje bazlı, bulunması güç parçalar için hedefli tedarikçi araştırması."
+        "Projeleriniz için bulunması zor parçaları ve uygun tedarikçileri araştırıyoruz."
       ]
     ],
     "services": [
-      "Uluslararası tedarik ve üretici araştırması",
-      "Teknik özellik, teslim süresi ve ticari teklif karşılaştırması",
-      "Sipariş, belge ve lojistik koordinasyonu"
+      "Yurt dışından tedarik ve üretici araştırması",
+      "Teknik özellik, fiyat, teslim süresi ve teklif koşullarının karşılaştırılması",
+      "Sipariş, sevkiyat belgeleri ve teslimatın koordinasyonu"
     ],
     "markets": [
-      "İran: Proje ihtiyaçları ve koordinasyon",
+      "İran: proje tedariki ve koordinasyon",
       "Çin: Üretici ve tedarikçi araştırması",
       "Türkiye: Bölgesel tedarik ve teslimat",
       "Irak: Bölgesel tedarik bağlantıları"
@@ -149,7 +149,7 @@ const locales={
     "title": "توريد قطع غيار معدات التعدين والحفر في إيران | أفرا تجارة ماد",
     "description": "أفرا تجارت ماد في طهران، إيران: تنسيق توريد معدات التعدين والحفر وقطع غيار الآلات والمواد الصناعية والبتروكيماوية والتعاون مع الموردين الإقليميين.",
     "h1": "توريد قطع غيار معدات التعدين والحفر",
-    "intro": "أفرا تجارت ماد شركة توريد صناعي مقرها طهران. نتعاون مع المصنّعين والمورّدين في الأسواق العربية لتنسيق طلبات الأسعار والشراء والشحن والتسليم للمشاريع في إيران.",
+    "intro": "مقر أفرا تجارت ماد في طهران. نبحث عن المعدات وقطع الغيار لدى الموردين في الأسواق العربية، وننسّق الشراء والشحن للمشاريع الصناعية في إيران.",
     "head": [
       "المنتجات والقطاعات",
       "خدمات التجارة والتعاون مع المورّدين",
@@ -180,7 +180,7 @@ const locales={
       ],
       [
         "المواد الحرارية المقاومة للحرارة",
-        "مواد حرارية لصناعة الصلب والتطبيقات الصناعية ذات درجات الحرارة العالية."
+        "مواد حرارية لمصانع الصلب والصناعات ذات درجات الحرارة العالية."
       ],
       [
         "السكك الحديدية والقاطرات",
@@ -188,16 +188,16 @@ const locales={
       ],
       [
         "الاحتياجات الصناعية الخاصة",
-        "البحث عن موردين لمتطلبات المشاريع والقطع التي يصعب توفيرها."
+        "نبحث عن موردين للقطع النادرة وطلبات المشاريع الخاصة."
       ]
     ],
     "services": [
-      "التوريد الدولي والبحث عن المصنعين والموردين",
-      "مقارنة المواصفات الفنية ومدد التسليم والشروط التجارية",
-      "تنسيق الطلبات والوثائق والخدمات اللوجستية والتسليم"
+      "البحث عن المصنعين والموردين في الأسواق الدولية",
+      "مقارنة المواصفات والأسعار ومواعيد التسليم والشروط التجارية",
+      "تنسيق الطلبات والوثائق والشحن والتسليم"
     ],
     "markets": [
-      "إيران: احتياجات المشاريع والتنسيق",
+      "إيران: توريد المشاريع والتنسيق",
       "الصين: البحث عن المصنعين والموردين",
       "تركيا: التوريد الإقليمي وتنسيق التسليم",
       "العراق: علاقات التوريد الإقليمية"

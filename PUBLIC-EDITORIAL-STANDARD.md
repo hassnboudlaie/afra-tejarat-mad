@@ -11,3 +11,6 @@ Afra is a commercial B2B sourcing website, not a learning platform.
 - No fabricated stock, delivery, authorized-dealer or customer claims.
 - Mobile: heading typography one step smaller; preserve body type and desktop layout.
 - Review Persian/English and other published languages, check the customer-facing page and deployment before claiming completion.
+- Use direct, natural commercial language in every locale. Put the product, purchasing value or next action first; keep one short message per component. Replace bureaucratic phrases, generic claims, awkward translations and repeated procedural explanations with precise plain-language copy.
+- On product pages retain what a buyer really needs (part number, fitment, quantity, grade, origin or packing when relevant). Keep necessary legal, safety, source and availability qualifiers, but express them once in practical language. Never turn a sourcing review into a stock or price guarantee.
+- After editing, review the rendered customer-facing pages in each language, and keep visible copy, structured data and catalogue content consistent.
