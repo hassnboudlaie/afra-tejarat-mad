@@ -177,7 +177,7 @@ function equipment(parent,regional=false){
   photo.src=media+'photos/'+['afra-cat-800','hero-excavator','drilling-rig-800'][i]+'.webp';
   pane.replaceChildren(photo);recoveryBar.hidden=false;retry.hidden=true;official.hidden=true;
   status.textContent=recovery[0];official.href=sources[i];
-  Array.from(nav.children).filter(el=>el.getAttribute('aria-hidden')!=='true').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+  Array.from(nav.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
   source.href=sources[i];source.textContent='CAT '+models[i];
   source.setAttribute('aria-label',labels[3]+' Cat '+models[i]+' 360°');
   firstTimer=setTimeout(()=>{
